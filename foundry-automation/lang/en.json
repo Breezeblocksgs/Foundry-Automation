@@ -1,0 +1,39 @@
+{
+  "FOUNDRY_AUTOMATION": {
+    "Unsupported": "Foundry Automation requires the D&D5e system {min} or newer. Automation is disabled.",
+    "Profile": {
+      "Bandage": "Bandage — Remove Unconscious"
+    },
+    "Outcome": {
+      "Removed": "Bandage used. {target} is no longer unconscious.",
+      "NotUnconscious": "Bandage used. {target} was not unconscious.",
+      "Persisted": "Bandage used, but Unconscious is still imposed by another rule.",
+      "ExactlyOne": "Target exactly one creature.",
+      "NeedsDose": "This use requires one bandage dose.",
+      "Permission": "Target permission is required; ask your GM.",
+      "Failed": "Bandage was consumed but automation did not complete. Review the chat message."
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "Enable automation",
+        "Hint": "Run configured item automations. Requires reload."
+      },
+      "Debug": {
+        "Name": "Debug logging",
+        "Hint": "Log automation decisions to the browser console."
+      }
+    },
+    "Config": {
+      "Title": "Foundry Automation",
+      "Open": "Configure Automations",
+      "Hint": "Link item activities to supported automation profiles.",
+      "Instructions": "Choose a consumable, then enable the profile on its activity. Configuration is stored on that item only: duplicates copy it, but compendium items must be imported first and then configured. Items marked ★ are already configured.",
+      "Item": "Item",
+      "Summary": "Targets one creature, requires one native item use, removes only Unconscious, never changes HP. The activity must consume exactly 1 Item Use of this item with scaling disabled.",
+      "Incompatible": "Incompatible: activity must consume exactly 1 use of this item, without scaling.",
+      "NoActivities": "This item has no activities.",
+      "Save": "Save",
+      "Saved": "Automation saved for {item}."
+    }
+  }
+}

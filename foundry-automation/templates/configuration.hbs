@@ -1,0 +1,31 @@
+<div class="foundry-automation-config">
+  <p class="hint">{{localize "FOUNDRY_AUTOMATION.Config.Instructions"}}</p>
+
+  <div class="form-group">
+    <label for="foundry-automation-item">{{localize "FOUNDRY_AUTOMATION.Config.Item"}}</label>
+    <select id="foundry-automation-item" name="itemUuid">
+      <option value="">—</option>
+      {{#each items}}
+      <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  {{#if item}}
+  <fieldset>
+    <legend>{{localize profileLabel}}</legend>
+    <p class="hint">{{localize "FOUNDRY_AUTOMATION.Config.Summary"}}</p>
+    {{#each activities}}
+    <div class="form-group">
+      <label for="foundry-automation-{{id}}">{{name}}</label>
+      <input type="checkbox" id="foundry-automation-{{id}}" name="activity-{{id}}"
+        {{#if enabled}}checked{{/if}} {{#unless compatible}}disabled{{/unless}}>
+      {{#unless compatible}}<p class="hint incompatible">{{localize "FOUNDRY_AUTOMATION.Config.Incompatible"}}</p>{{/unless}}
+    </div>
+    {{else}}
+    <p>{{localize "FOUNDRY_AUTOMATION.Config.NoActivities"}}</p>
+    {{/each}}
+  </fieldset>
+  <button type="submit"><i class="fa-solid fa-save"></i> {{localize "FOUNDRY_AUTOMATION.Config.Save"}}</button>
+  {{/if}}
+</div>

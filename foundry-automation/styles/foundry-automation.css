@@ -1,0 +1,10 @@
+.foundry-automation .foundry-automation-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.foundry-automation .incompatible {
+  flex-basis: 100%;
+  color: var(--color-level-warning, #c08000);
+}

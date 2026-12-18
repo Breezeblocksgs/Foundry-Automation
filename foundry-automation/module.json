@@ -1,0 +1,27 @@
+{
+  "id": "foundry-automation",
+  "type": "module",
+  "title": "Foundry Automation",
+  "description": "Native activity-driven automation for D&D 5e items and effects.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.0"
+        }
+      }
+    ]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/foundry-automation.css"],
+  "languages": [
+    {"lang": "en", "name": "English", "path": "lang/en.json"},
+    {"lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json"}
+  ]
+}
