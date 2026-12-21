@@ -32,7 +32,7 @@
       "Legend": "Automação",
       "Empty": "Nenhuma ação de automação.",
       "Add": "Adicionar ação",
-      "Affects": "Afeta",
+      "Affects": "Afeta: {mode}. Definido em Ativação › Alvo (Si mesmo, ou qualquer outro para criaturas alvo).",
       "Delete": "Remover ação"
     }
   }

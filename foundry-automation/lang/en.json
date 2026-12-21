@@ -32,7 +32,7 @@
       "Legend": "Automation",
       "Empty": "No automation actions.",
       "Add": "Add action",
-      "Affects": "Affects",
+      "Affects": "Affects: {mode}. Set in Activation › Targeting (Self, or anything else for targeted creatures).",
       "Delete": "Remove action"
     }
   }

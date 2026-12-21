@@ -19,7 +19,7 @@ function fakeActor({ owner = true, statuses = ["unconscious", "prone"], sticky =
   };
 }
 
-function setup({ targets = [], self = fakeActor(), actions, relay } = {}) {
+function setup({ targets = [], self = fakeActor(), actions, relay, affects = "creature" } = {}) {
   const notes = [];
   const docs = new Map(targets.map((actor, i) => [`Token.t${i}`, { name: `T${i}`, actor, document: { uuid: `Token.t${i}` } }]));
   docs.set("Actor.self", self);
@@ -34,6 +34,7 @@ function setup({ targets = [], self = fakeActor(), actions, relay } = {}) {
   const activity = {
     id: "act1",
     uuid: "Item.i.Activity.act1",
+    target: { affects: { type: affects } },
     item: {
       uuid: "Item.i",
       actor: { uuid: "Actor.self", name: "Me" },
@@ -48,7 +49,7 @@ function setup({ targets = [], self = fakeActor(), actions, relay } = {}) {
   return { wf, activity, notes, run, relayed };
 }
 
-const remove = (conditions, affects = "targets") => ({ type: "removeConditions", affects, conditions });
+const remove = conditions => ({ type: "removeConditions", conditions });
 
 test("unconfigured activity is ignored", async () => {
   const actor = fakeActor();
@@ -58,7 +59,7 @@ test("unconfigured activity is ignored", async () => {
   assert.equal(actor.calls.length, 0);
 });
 
-test("targets action with no targets blocks the use", async () => {
+test("targeted activity with no targets blocks the use", async () => {
   const { run, notes } = setup({ actions: [remove(["poisoned"])] });
   assert.equal(await run(), "blocked");
   assert.deepEqual(notes, [["Outcome.NoTargets", undefined]]);
@@ -76,9 +77,9 @@ test("removes only present chosen conditions on every target, others kept", asyn
   assert.deepEqual(notes, [["Action.RemoveConditions.Removed", "T0"], ["Action.RemoveConditions.None", "T1"]]);
 });
 
-test("self action ignores targets and runs without any target", async () => {
+test("self-targeted activity ignores targets and runs without any target", async () => {
   const self = fakeActor({ statuses: ["frightened"] });
-  const { run, notes } = setup({ self, actions: [remove(["frightened"], "self")] });
+  const { run, notes } = setup({ self, affects: "self", actions: [remove(["frightened"])] });
   assert.equal(await run(), "done");
   assert.equal(self.statuses.has("frightened"), false);
   assert.deepEqual(notes, [["Action.RemoveConditions.Removed", "Me"]]);
@@ -119,9 +120,11 @@ test("replayed postUse hook applies once", async () => {
 test("resolveRelay: action from item flags, sender must own item actor", () => {
   const target = fakeActor({ owner: false });
   const owner = { id: "u1" };
+  let affects = "creature";
   const item = {
+    system: { activities: new Map([["act1", { get target() { return { affects: { type: affects } }; } }]]) },
     actor: { testUserPermission: (user, level) => user === owner && level === "OWNER" },
-    flags: { [MOD]: { schemaVersion: 2, activities: { act1: { actions: [remove(["poisoned"]), remove(["prone"], "self")] } } } }
+    flags: { [MOD]: { schemaVersion: 2, activities: { act1: { actions: [remove(["poisoned"])] } } } }
   };
   const deps = {
     getUser: id => (id === "u1" ? owner : { id }),
@@ -133,7 +136,8 @@ test("resolveRelay: action from item flags, sender must own item actor", () => {
   assert.equal(ok.actor, target);
   assert.deepEqual(ok.action.conditions, ["poisoned"]);
   assert.throws(() => resolveRelay(req, "u2", deps));
-  assert.throws(() => resolveRelay({ ...req, index: 1 }, "u1", deps)); // self actions never relay
   assert.throws(() => resolveRelay({ ...req, index: 5 }, "u1", deps));
   assert.throws(() => resolveRelay({ ...req, targetUuid: "Token.missing" }, "u1", deps));
+  affects = "self"; // self-targeted activities never relay
+  assert.throws(() => resolveRelay(req, "u1", deps));
 });

@@ -12,7 +12,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 
 - **Works on any activity** — items, spells and features; Utility, Attack, Save, Heal, or any other activity type.
 - **Remove Conditions** — choose one or more conditions to remove on use. Leveled conditions such as Exhaustion are cleared entirely.
-- **Targeted creatures or Self** — each action chooses who it affects. Targeted actions apply to every targeted creature.
+- **Uses your activity's targeting** — actions follow *Activation › Targeting*: *Self* affects the user, anything else affects every targeted creature. Nothing to set twice.
 - **Honest results** — a condition still imposed by another effect or rule is reported, never silently deleted.
 - **Players can affect allies** — changes to creatures a player doesn't own are applied by the connected GM's client.
 - **Native flow** — actions run after the activity is used and paid for through dnd5e's own usage and consumption.
@@ -33,20 +33,19 @@ Then enable **Foundry Automation** in your world's module list.
 **Adding an automation (GM)**
 Open any item, spell or feature, open one of its activities, and go to the **Effect** tab. At the bottom is the **Automation** section:
 - **Add action** — pick an action type and click **+**.
-- **Affects** — *Targeted creatures* or *Self*.
 - **Configure the action** — for Remove Conditions, choose the conditions to remove.
 
-Changes save immediately. The configuration is stored on the item, so duplicates keep it; compendium items must be imported first. Only GMs see the Automation section.
+Who is affected comes from the activity's own *Activation › Targeting*: *Self* affects the user; any other target type affects the creatures you target. Changes save immediately. The configuration is stored on the item, so duplicates keep it; compendium items must be imported first. Only GMs see the Automation section.
 
 **Using it in play**
-Target the creatures (T) when an action affects *Targeted creatures*, then use the activity normally.
+Target the creatures (T) unless the activity targets *Self*, then use the activity normally.
 
 | Situation | Result |
 |---|---|
 | Target has a chosen condition | Condition removed |
 | Target has none of them | Nothing changes, you're told so |
 | Condition imposed by another effect or rule | It stays, with a warning |
-| No target for a *Targeted creatures* action | Use blocked, nothing spent |
+| No target, activity not targeting *Self* | Use blocked, nothing spent |
 | Target you don't own, GM online | Applied by the GM's client |
 | Target you don't own, no GM online | Warning, nothing changes on that creature |
 

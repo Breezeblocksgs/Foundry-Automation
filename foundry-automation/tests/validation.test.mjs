@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readActivityActions, sanitizeAction, buildFlagScope } from "../scripts/engine/validation.mjs";
+import { readActivityActions, sanitizeAction, buildFlagScope, recipientMode } from "../scripts/engine/validation.mjs";
 import { actionTypes } from "../scripts/actions/registry.mjs";
 
 const MOD = "foundry-automation";
@@ -8,7 +8,7 @@ const v2 = activities => ({ [MOD]: { schemaVersion: 2, activities } });
 
 test("reads schema 1 Bandage profile as Remove Unconscious", () => {
   const flags = { [MOD]: { schemaVersion: 1, activities: { a: { enabled: true, profile: "bandage.remove-unconscious" }, b: { enabled: false, profile: "bandage.remove-unconscious" } } } };
-  assert.deepEqual(readActivityActions(flags, "a", actionTypes), [{ type: "removeConditions", affects: "targets", conditions: ["unconscious"] }]);
+  assert.deepEqual(readActivityActions(flags, "a", actionTypes), [{ type: "removeConditions", conditions: ["unconscious"] }]);
   assert.deepEqual(readActivityActions(flags, "b", actionTypes), []);
 });
 
@@ -22,9 +22,16 @@ test("sanitizeAction drops unknown types and junk fields", () => {
   assert.equal(sanitizeAction({ type: "runScript", code: "x" }, actionTypes), null);
   assert.deepEqual(
     sanitizeAction({ type: "removeConditions", affects: "everyone", conditions: ["poisoned", "poisoned", 3, "<b>"], extra: 1 }, actionTypes),
-    { type: "removeConditions", affects: "targets", conditions: ["poisoned"] }
+    { type: "removeConditions", conditions: ["poisoned"] }
   );
-  assert.equal(sanitizeAction({ type: "removeConditions", affects: "self" }, actionTypes).affects, "self");
+});
+
+test("recipientMode follows the activity's own targeting", () => {
+  assert.equal(recipientMode({ target: { affects: { type: "self" } } }), "self");
+  for (const type of ["creature", "ally", "enemy", "", undefined]) {
+    assert.equal(recipientMode({ target: { affects: { type } } }), "targets");
+  }
+  assert.equal(recipientMode({}), "targets");
 });
 
 test("buildFlagScope migrates other activities and keeps cleared lists as []", () => {

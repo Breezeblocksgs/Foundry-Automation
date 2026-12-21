@@ -1,7 +1,6 @@
 // Pure decision logic. No Foundry globals: unit-tested with node:test.
 import { MODULE_ID, SCHEMA_VERSION } from "../constants.mjs";
 
-export const AFFECTS = ["targets", "self"];
 const LEGACY_BANDAGE = "bandage.remove-unconscious";
 
 /** Known type + allowed fields only, or null. Used for stored flags and for anything relayed to the GM. */
@@ -10,7 +9,12 @@ export function sanitizeAction(raw, types) {
   if (!type) return null;
   const config = type.sanitize(raw);
   if (!config) return null;
-  return { type: type.id, affects: AFFECTS.includes(raw.affects) ? raw.affects : "targets", ...config };
+  return { type: type.id, ...config };
+}
+
+/** Who the activity's actions affect, from its own Activation > Targeting: "self" or the user's "targets". */
+export function recipientMode(activity) {
+  return activity?.target?.affects?.type === "self" ? "self" : "targets";
 }
 
 /** Actions configured for an activity. Reads schema 1 (0.1.0 Bandage profile) as Remove Unconscious. */
@@ -20,7 +24,7 @@ export function readActivityActions(flags, activityId, types) {
   if (!entry) return [];
   if (scope.schemaVersion === 1) {
     return entry.enabled === true && entry.profile === LEGACY_BANDAGE
-      ? [{ type: "removeConditions", affects: "targets", conditions: ["unconscious"] }]
+      ? [{ type: "removeConditions", conditions: ["unconscious"] }]
       : [];
   }
   if (scope.schemaVersion !== SCHEMA_VERSION || !Array.isArray(entry.actions)) return [];

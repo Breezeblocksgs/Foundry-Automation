@@ -3,6 +3,7 @@
 ## 0.2.1
 
 - Declare verified compatibility: Foundry 14.371, dnd5e 6.1.2.
+- Actions follow the activity's own Activation › Targeting (Self or targeted creatures); removed the redundant per-action Affects choice.
 
 ## 0.2.0
 

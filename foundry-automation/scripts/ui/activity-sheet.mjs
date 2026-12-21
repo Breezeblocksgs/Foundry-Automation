@@ -1,6 +1,6 @@
 import { MODULE_ID, I18N } from "../constants.mjs";
 import { actionTypes } from "../actions/registry.mjs";
-import { AFFECTS, buildFlagScope, readActivityActions } from "../engine/validation.mjs";
+import { buildFlagScope, readActivityActions, recipientMode } from "../engine/validation.mjs";
 
 const localize = key => game.i18n.localize(key);
 const L = key => localize(`${I18N}.${key}`);
@@ -19,12 +19,11 @@ export function onRenderActivitySheet(app, element) {
 
   const fieldset = document.createElement("fieldset");
   fieldset.className = `${MODULE_ID}-actions`;
-  fieldset.innerHTML = render(readActivityActions(item.flags, activity.id, actionTypes));
+  fieldset.innerHTML = render(readActivityActions(item.flags, activity.id, actionTypes), recipientMode(activity));
   tab.append(fieldset);
 
   const readAll = () => Array.from(fieldset.querySelectorAll("[data-action-index]"), el => ({
     type: el.dataset.type,
-    affects: el.querySelector("[data-field=affects]").value,
     ...actionTypes.get(el.dataset.type).readConfig(el)
   }));
   const save = actions => item.update({ [`flags.${MODULE_ID}`]: buildFlagScope(item.flags, activity.id, actions, actionTypes) });
@@ -40,7 +39,7 @@ export function onRenderActivitySheet(app, element) {
     const actions = readAll();
     if (button.dataset.fa === "add") {
       const type = actionTypes.get(fieldset.querySelector("[data-field=new-type]").value);
-      actions.push({ type: type.id, affects: "targets", ...type.defaults() });
+      actions.push({ type: type.id, ...type.defaults() });
     } else {
       actions.splice(Number(button.dataset.index), 1);
     }
@@ -48,16 +47,14 @@ export function onRenderActivitySheet(app, element) {
   });
 }
 
-function render(actions) {
+function render(actions, mode) {
   const rows = actions.map((action, index) => {
     const type = actionTypes.get(action.type);
-    const affects = AFFECTS.map(v => `<option value="${v}" ${action.affects === v ? "selected" : ""}>${esc(L(`Affects.${v}`))}</option>`).join("");
     return `
       <div class="${MODULE_ID}-action" data-action-index="${index}" data-type="${esc(action.type)}">
         <div class="form-group">
           <label>${esc(localize(type.label))}</label>
           <div class="form-fields">
-            <select data-field="affects" aria-label="${esc(L("Sheet.Affects"))}">${affects}</select>
             <button type="button" data-fa="delete" data-index="${index}" aria-label="${esc(L("Sheet.Delete"))}" data-tooltip="${esc(L("Sheet.Delete"))}">
               <i class="fa-solid fa-trash" inert></i>
             </button>
@@ -69,6 +66,7 @@ function render(actions) {
   const types = [...actionTypes.values()].map(t => `<option value="${esc(t.id)}">${esc(localize(t.label))}</option>`).join("");
   return `
     <legend>${esc(L("Sheet.Legend"))}</legend>
+    <p class="hint">${esc(game.i18n.format(`${I18N}.Sheet.Affects`, { mode: L(`Affects.${mode}`) }))}</p>
     ${rows || `<p class="hint">${esc(L("Sheet.Empty"))}</p>`}
     <div class="form-group">
       <label>${esc(L("Sheet.Add"))}</label>

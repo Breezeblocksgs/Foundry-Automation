@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../constants.mjs";
-import { readActivityActions } from "./validation.mjs";
+import { readActivityActions, recipientMode } from "./validation.mjs";
 
 const CHANNEL = `module.${MODULE_ID}`;
 const TIMEOUT_MS = 15000;
@@ -17,7 +17,8 @@ export function resolveRelay(request, senderId, { getUser, resolveUuid, actionTy
   const item = typeof request?.itemUuid === "string" ? resolveUuid(request.itemUuid) : null;
   if (!user || !item?.actor?.testUserPermission(user, "OWNER")) throw relayError("Outcome.Failed");
   const action = readActivityActions(item.flags, request.activityId, actionTypes)[request.index];
-  if (action?.affects !== "targets") throw relayError("Outcome.Failed");
+  // Self-targeted activities only affect the user's own actor, which never needs the GM.
+  if (!action || recipientMode(item.system?.activities?.get(request.activityId)) !== "targets") throw relayError("Outcome.Failed");
   const doc = typeof request.targetUuid === "string" ? resolveUuid(request.targetUuid) : null;
   const actor = doc?.actor ?? doc;
   if (!actor) throw relayError("Outcome.Failed");

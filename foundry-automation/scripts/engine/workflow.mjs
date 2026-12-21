@@ -1,4 +1,4 @@
-import { readActivityActions } from "./validation.mjs";
+import { readActivityActions, recipientMode } from "./validation.mjs";
 
 /**
  * dnd5e activity hook handlers. Hooks fire only on the initiating client, so one writer per use.
@@ -15,18 +15,14 @@ export function createWorkflow({ actionTypes, getTargets, resolveUuid, relay, no
     const item = activity?.item;
     const actions = item ? readActivityActions(item.flags, activity.id, actionTypes) : [];
     if (!actions.length) return;
-    const targets = Array.from(getTargets()).filter(t => t?.actor);
-    if (!targets.length && actions.some(a => a.affects === "targets")) {
+    const recipients = recipientMode(activity) === "self"
+      ? (item.actor ? [{ uuid: item.actor.uuid, name: item.actor.name }] : [])
+      : Array.from(getTargets()).filter(t => t?.actor).map(t => ({ uuid: t.document.uuid, name: t.name }));
+    if (!recipients.length) {
       notify("warn", "Outcome.NoTargets");
       return false;
     }
-    pending.set(usageConfig, {
-      itemUuid: item.uuid,
-      activityId: activity.id,
-      actions,
-      self: item.actor ? [{ uuid: item.actor.uuid, name: item.actor.name }] : [],
-      targets: targets.map(t => ({ uuid: t.document.uuid, name: t.name }))
-    });
+    pending.set(usageConfig, { itemUuid: item.uuid, activityId: activity.id, actions, recipients });
     log("prepared", activity.uuid, actions);
   }
 
@@ -36,7 +32,7 @@ export function createWorkflow({ actionTypes, getTargets, resolveUuid, relay, no
     pending.delete(usageConfig); // delete before await: a replayed hook finds nothing
     for (const [index, action] of ctx.actions.entries()) {
       const type = actionTypes.get(action.type);
-      for (const recipient of action.affects === "self" ? ctx.self : ctx.targets) {
+      for (const recipient of ctx.recipients) {
         await apply(ctx, index, action, type, recipient);
       }
     }
