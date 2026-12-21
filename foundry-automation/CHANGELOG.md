@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Bandage — Remove Unconscious profile.
 - GM configuration panel (settings menu) linking item activities to profiles via item flags.
