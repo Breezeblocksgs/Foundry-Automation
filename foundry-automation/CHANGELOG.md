@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Automation section on every activity's Effect tab (GM only), with modular action types.
+- Remove Conditions action: one or more conditions, affecting targeted creatures or self.
+- Multiple targets supported.
+- Creatures you do not own are handled by the connected GM's client (socket relay).
+- Removed the Configure Automations settings panel and the one-dose consumption requirement.
+- 0.1.0 Bandage configuration is read automatically as Remove Conditions: Unconscious.
+
 ## 0.1.0
 
 - Bandage — Remove Unconscious profile.

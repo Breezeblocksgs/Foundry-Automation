@@ -1,81 +1,63 @@
-import { checkActivityConsumption, consumeSelected, doseState, dosesConsumed, readActivityProfile } from "./validation.mjs";
-
-const OUTCOME = {
-  "removed": ["info", "Outcome.Removed"],
-  "already-conscious": ["info", "Outcome.NotUnconscious"],
-  "condition-persisted": ["warn", "Outcome.Persisted"],
-  "permission-denied": ["warn", "Outcome.Permission"]
-};
+import { readActivityActions } from "./validation.mjs";
 
 /**
  * dnd5e activity hook handlers. Hooks fire only on the initiating client, so one writer per use.
  * Correlation: dnd5e passes the same usageConfig object through every hook of one use() call,
  * so it keys the pending context. WeakMap entries for cancelled uses are garbage-collected.
  *
- * deps: { profiles, getTargets(), resolveUuid(uuid), notify(level, key, data), log(...args) }
+ * deps: { actionTypes, getTargets(), resolveUuid(uuid), relay(request) -> result, notify(level, key, data), log(...args) }
+ * relay runs an action on an actor this user does not own, via the GM (see socket.mjs).
  */
-export function createWorkflow({ profiles, getTargets, resolveUuid, notify, log = () => {} }) {
+export function createWorkflow({ actionTypes, getTargets, resolveUuid, relay, notify, log = () => {} }) {
   const pending = new WeakMap();
 
   function preUse(activity, usageConfig) {
     const item = activity?.item;
-    const profileId = item && readActivityProfile(item.flags, activity.id, profiles);
-    if (!profileId) return;
-    const check = checkActivityConsumption(activity);
-    if (!check.ok) return block("Outcome.NeedsDose");
-    const targets = Array.from(getTargets());
-    if (targets.length !== 1 || !targets[0]?.actor) return block("Outcome.ExactlyOne");
-    const [token] = targets;
-    // shortcut: unowned targets are blocked before payment; GM review route is not implemented yet.
-    if (!token.actor.isOwner) return block("Outcome.Permission");
+    const actions = item ? readActivityActions(item.flags, activity.id, actionTypes) : [];
+    if (!actions.length) return;
+    const targets = Array.from(getTargets()).filter(t => t?.actor);
+    if (!targets.length && actions.some(a => a.affects === "targets")) {
+      notify("warn", "Outcome.NoTargets");
+      return false;
+    }
     pending.set(usageConfig, {
-      profile: profiles.get(profileId),
-      itemId: item.id,
-      index: check.index,
-      baseline: doseState(item),
-      targetUuid: token.document.uuid,
-      targetName: token.name,
-      paid: false
+      itemUuid: item.uuid,
+      activityId: activity.id,
+      actions,
+      self: item.actor ? [{ uuid: item.actor.uuid, name: item.actor.name }] : [],
+      targets: targets.map(t => ({ uuid: t.document.uuid, name: t.name }))
     });
-    log("prepared", activity.uuid, token.document.uuid);
-  }
-
-  function preConsume(activity, usageConfig) {
-    const ctx = pending.get(usageConfig);
-    if (!ctx) return;
-    if (consumeSelected(usageConfig.consume, ctx.index)) return;
-    pending.delete(usageConfig);
-    return block("Outcome.NeedsDose");
-  }
-
-  function postConsume(activity, usageConfig, messageConfig, updates) {
-    const ctx = pending.get(usageConfig);
-    if (!ctx) return;
-    ctx.paid = dosesConsumed(ctx.baseline, ctx.itemId, updates) === 1;
-    log("payment", ctx.paid, updates);
+    log("prepared", activity.uuid, actions);
   }
 
   async function postUse(activity, usageConfig) {
     const ctx = pending.get(usageConfig);
     if (!ctx) return;
     pending.delete(usageConfig); // delete before await: a replayed hook finds nothing
-    if (!ctx.paid) return void notify("error", "Outcome.Failed");
-    const target = resolveUuid(ctx.targetUuid)?.actor;
-    if (!target) return void notify("error", "Outcome.Failed");
-    try {
-      const { status } = await ctx.profile.execute({ target });
-      const [level, key] = OUTCOME[status] ?? ["error", "Outcome.Failed"];
-      notify(level, key, { target: ctx.targetName });
-    } catch (err) {
-      console.error(err);
-      notify("error", "Outcome.Failed");
+    for (const [index, action] of ctx.actions.entries()) {
+      const type = actionTypes.get(action.type);
+      for (const recipient of action.affects === "self" ? ctx.self : ctx.targets) {
+        await apply(ctx, index, action, type, recipient);
+      }
     }
   }
 
-  function block(key) {
-    notify("warn", key);
-    return false;
+  async function apply(ctx, index, action, type, { uuid, name }) {
+    try {
+      const doc = resolveUuid(uuid);
+      const actor = doc?.actor ?? doc; // token document or actor
+      if (!actor) return void notify("error", "Outcome.Failed", { target: name });
+      const result = actor.isOwner
+        ? await type.execute(actor, action)
+        : await relay({ itemUuid: ctx.itemUuid, activityId: ctx.activityId, index, targetUuid: uuid });
+      log("applied", action.type, uuid, result);
+      const [level, key, data] = type.summarize(result);
+      notify(level, key, { ...data, target: name });
+    } catch (err) {
+      console.error(err);
+      notify(err.notifyLevel ?? "error", err.notifyKey ?? "Outcome.Failed", { target: name });
+    }
   }
 
-  return { preUse, preConsume, postConsume, postUse };
+  return { preUse, postUse };
 }

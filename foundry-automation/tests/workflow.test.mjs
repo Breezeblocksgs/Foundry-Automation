@@ -1,139 +1,139 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createWorkflow } from "../scripts/engine/workflow.mjs";
-import { profiles } from "../scripts/engine/registry.mjs";
+import { resolveRelay } from "../scripts/engine/socket.mjs";
+import { actionTypes } from "../scripts/actions/registry.mjs";
 
-function fakeActor({ owner = true, unconscious = true, sticky = false } = {}) {
-  const statuses = new Set(unconscious ? ["unconscious", "prone"] : ["prone"]);
+const MOD = "foundry-automation";
+
+function fakeActor({ owner = true, statuses = ["unconscious", "prone"], sticky = [] } = {}) {
+  const set = new Set(statuses);
   return {
     isOwner: owner,
-    statuses,
+    statuses: set,
     calls: [],
     async toggleStatusEffect(id, opts) {
       this.calls.push([id, opts]);
-      if (opts.active === false && !sticky) statuses.delete(id);
+      if (opts.active === false && !sticky.includes(id)) set.delete(id);
     }
   };
 }
 
-function setup({ targets, flagged = true, quantity = 3 } = {}) {
+function setup({ targets = [], self = fakeActor(), actions, relay } = {}) {
   const notes = [];
-  const tokens = new Map(targets.map((actor, i) => [`Token.t${i}`, { name: `T${i}`, actor, document: { uuid: `Token.t${i}` } }]));
+  const docs = new Map(targets.map((actor, i) => [`Token.t${i}`, { name: `T${i}`, actor, document: { uuid: `Token.t${i}` } }]));
+  docs.set("Actor.self", self);
+  const relayed = [];
   const wf = createWorkflow({
-    profiles,
-    getTargets: () => new Set(tokens.values()),
-    resolveUuid: uuid => tokens.get(uuid)?.document && { actor: tokens.get(uuid).actor },
-    notify: (level, key) => notes.push(key)
+    actionTypes,
+    getTargets: () => new Set([...docs.entries()].filter(([k]) => k.startsWith("Token")).map(([, v]) => v)),
+    resolveUuid: uuid => uuid === "Actor.self" ? self : docs.get(uuid) && { actor: docs.get(uuid).actor },
+    relay: relay ?? (async req => { relayed.push(req); return { removed: ["unconscious"], persisted: [] }; }),
+    notify: (level, key, data) => notes.push([key, data?.target])
   });
   const activity = {
     id: "act1",
     uuid: "Item.i.Activity.act1",
     item: {
-      id: "item1",
-      flags: flagged ? { "foundry-automation": { schemaVersion: 1, activities: { act1: { enabled: true, profile: "bandage.remove-unconscious" } } } } : {},
-      system: { quantity, uses: { max: 1, spent: 0, autoDestroy: true } }
-    },
-    consumption: { targets: [{ type: "itemUses", target: "", value: "1" }], scaling: { allowed: false } }
+      uuid: "Item.i",
+      actor: { uuid: "Actor.self", name: "Me" },
+      flags: actions ? { [MOD]: { schemaVersion: 2, activities: { act1: { actions } } } } : {}
+    }
   };
-  const paidUpdates = { item: [{ _id: "item1", "system.uses.spent": 0, "system.quantity": quantity - 1 }], delete: [] };
-  async function run(usageConfig = { consume: { resources: [0] } }, updates = paidUpdates) {
-    if (wf.preUse(activity, usageConfig) === false) return "blocked-pre";
-    if (wf.preConsume(activity, usageConfig) === false) return "blocked-consume";
-    wf.postConsume(activity, usageConfig, {}, updates);
+  async function run(usageConfig = {}) {
+    if (wf.preUse(activity, usageConfig) === false) return "blocked";
     await wf.postUse(activity, usageConfig, {});
     return "done";
   }
-  return { wf, activity, notes, run, tokens };
+  return { wf, activity, notes, run, relayed };
 }
 
-test("unflagged item is ignored", async () => {
+const remove = (conditions, affects = "targets") => ({ type: "removeConditions", affects, conditions });
+
+test("unconfigured activity is ignored", async () => {
   const actor = fakeActor();
-  const { run, notes } = setup({ targets: [actor], flagged: false });
+  const { run, notes } = setup({ targets: [actor] });
   assert.equal(await run(), "done");
   assert.deepEqual(notes, []);
   assert.equal(actor.calls.length, 0);
 });
 
-test("zero or multiple targets block before payment", async () => {
-  assert.equal(await setup({ targets: [] }).run(), "blocked-pre");
-  assert.equal(await setup({ targets: [fakeActor(), fakeActor()] }).run(), "blocked-pre");
+test("targets action with no targets blocks the use", async () => {
+  const { run, notes } = setup({ actions: [remove(["poisoned"])] });
+  assert.equal(await run(), "blocked");
+  assert.deepEqual(notes, [["Outcome.NoTargets", undefined]]);
 });
 
-test("unowned target blocks before payment", async () => {
+test("removes only present chosen conditions on every target, others kept", async () => {
+  const a = fakeActor({ statuses: ["poisoned", "frightened", "prone"] });
+  const b = fakeActor({ statuses: ["prone"] });
+  const { run, notes } = setup({ targets: [a, b], actions: [remove(["poisoned", "frightened"])] });
+  await run();
+  assert.deepEqual(a.calls.map(c => c[0]), ["poisoned", "frightened"]);
+  assert.deepEqual(a.calls[0][1], { active: false, levels: -Infinity });
+  assert.ok(a.statuses.has("prone"));
+  assert.equal(b.calls.length, 0);
+  assert.deepEqual(notes, [["Action.RemoveConditions.Removed", "T0"], ["Action.RemoveConditions.None", "T1"]]);
+});
+
+test("self action ignores targets and runs without any target", async () => {
+  const self = fakeActor({ statuses: ["frightened"] });
+  const { run, notes } = setup({ self, actions: [remove(["frightened"], "self")] });
+  assert.equal(await run(), "done");
+  assert.equal(self.statuses.has("frightened"), false);
+  assert.deepEqual(notes, [["Action.RemoveConditions.Removed", "Me"]]);
+});
+
+test("condition imposed elsewhere is reported, not faked", async () => {
+  const actor = fakeActor({ sticky: ["unconscious"] });
+  const { run, notes } = setup({ targets: [actor], actions: [remove(["unconscious"])] });
+  await run();
+  assert.deepEqual(notes, [["Action.RemoveConditions.Persisted", "T0"]]);
+});
+
+test("unowned target is relayed with indexes, not the action payload", async () => {
   const actor = fakeActor({ owner: false });
-  const { run, notes } = setup({ targets: [actor] });
-  assert.equal(await run(), "blocked-pre");
-  assert.deepEqual(notes, ["Outcome.Permission"]);
-});
-
-test("unconscious target: exactly one set-inactive call, other statuses kept", async () => {
-  const actor = fakeActor();
-  const { run, notes } = setup({ targets: [actor] });
-  await run();
-  assert.deepEqual(actor.calls, [["unconscious", { active: false }]]);
-  assert.ok(actor.statuses.has("prone"));
-  assert.deepEqual(notes, ["Outcome.Removed"]);
-});
-
-test("conscious target: no status operation", async () => {
-  const actor = fakeActor({ unconscious: false });
-  const { run, notes } = setup({ targets: [actor] });
+  const { run, relayed, notes } = setup({ targets: [actor], actions: [remove(["unconscious"])] });
   await run();
   assert.equal(actor.calls.length, 0);
-  assert.deepEqual(notes, ["Outcome.NotUnconscious"]);
+  assert.deepEqual(relayed, [{ itemUuid: "Item.i", activityId: "act1", index: 0, targetUuid: "Token.t0" }]);
+  assert.deepEqual(notes, [["Action.RemoveConditions.Removed", "T0"]]);
 });
 
-test("status imposed elsewhere is reported, not faked", async () => {
-  const actor = fakeActor({ sticky: true });
-  const { run, notes } = setup({ targets: [actor] });
+test("relay failure surfaces its key", async () => {
+  const relay = async () => { throw Object.assign(new Error(), { notifyKey: "Outcome.NoGM", notifyLevel: "warn" }); };
+  const { run, notes } = setup({ targets: [fakeActor({ owner: false })], actions: [remove(["unconscious"])], relay });
   await run();
-  assert.deepEqual(notes, ["Outcome.Persisted"]);
-});
-
-test("deselected consumption blocks before payment", async () => {
-  const actor = fakeActor();
-  const { run } = setup({ targets: [actor] });
-  assert.equal(await run({ consume: { resources: [] } }), "blocked-consume");
-  assert.equal(await run({ consume: false }), "blocked-consume");
-  assert.equal(actor.calls.length, 0);
-});
-
-test("unverified payment does not apply", async () => {
-  const actor = fakeActor();
-  const { run, notes } = setup({ targets: [actor] });
-  await run(undefined, { item: [], delete: [] });
-  assert.equal(actor.calls.length, 0);
-  assert.deepEqual(notes, ["Outcome.Failed"]);
+  assert.deepEqual(notes, [["Outcome.NoGM", "T0"]]);
 });
 
 test("replayed postUse hook applies once", async () => {
-  const a = fakeActor();
-  const { wf, activity } = setup({ targets: [a] });
-  const cfg = { consume: true };
+  const actor = fakeActor({ statuses: ["poisoned"] });
+  const { wf, activity } = setup({ targets: [actor], actions: [remove(["poisoned"])] });
+  const cfg = {};
   wf.preUse(activity, cfg);
-  wf.preConsume(activity, cfg);
-  wf.postConsume(activity, cfg, {}, { item: [{ _id: "item1", "system.quantity": 2, "system.uses.spent": 0 }], delete: [] });
-  await Promise.all([wf.postUse(activity, cfg, {}), wf.postUse(activity, cfg, {})]);
-  assert.equal(a.calls.length, 1);
+  await Promise.all([wf.postUse(activity, cfg), wf.postUse(activity, cfg)]);
+  assert.equal(actor.calls.length, 1);
 });
 
-test("two pending uses of the same activity do not alias", async () => {
-  const a = fakeActor();
-  const { wf, activity } = setup({ targets: [a] });
-  const c1 = { consume: true }, c2 = { consume: true };
-  wf.preUse(activity, c1);
-  wf.preUse(activity, c2);
-  wf.preConsume(activity, c1);
-  wf.postConsume(activity, c1, {}, { item: [{ _id: "item1", "system.quantity": 2, "system.uses.spent": 0 }], delete: [] });
-  await wf.postUse(activity, c2, {}); // c2 never paid
-  assert.equal(a.calls.length, 0);
-  await wf.postUse(activity, c1, {});
-  assert.equal(a.calls.length, 1);
-});
-
-test("last dose deleted still applies once", async () => {
-  const actor = fakeActor();
-  const { run, notes } = setup({ targets: [actor], quantity: 1 });
-  await run(undefined, { item: [], delete: ["item1"] });
-  assert.deepEqual(notes, ["Outcome.Removed"]);
+test("resolveRelay: action from item flags, sender must own item actor", () => {
+  const target = fakeActor({ owner: false });
+  const owner = { id: "u1" };
+  const item = {
+    actor: { testUserPermission: (user, level) => user === owner && level === "OWNER" },
+    flags: { [MOD]: { schemaVersion: 2, activities: { act1: { actions: [remove(["poisoned"]), remove(["prone"], "self")] } } } }
+  };
+  const deps = {
+    getUser: id => (id === "u1" ? owner : { id }),
+    resolveUuid: uuid => ({ "Item.i": item, "Token.t": { actor: target } })[uuid],
+    actionTypes
+  };
+  const req = { itemUuid: "Item.i", activityId: "act1", index: 0, targetUuid: "Token.t" };
+  const ok = resolveRelay(req, "u1", deps);
+  assert.equal(ok.actor, target);
+  assert.deepEqual(ok.action.conditions, ["poisoned"]);
+  assert.throws(() => resolveRelay(req, "u2", deps));
+  assert.throws(() => resolveRelay({ ...req, index: 1 }, "u1", deps)); // self actions never relay
+  assert.throws(() => resolveRelay({ ...req, index: 5 }, "u1", deps));
+  assert.throws(() => resolveRelay({ ...req, targetUuid: "Token.missing" }, "u1", deps));
 });

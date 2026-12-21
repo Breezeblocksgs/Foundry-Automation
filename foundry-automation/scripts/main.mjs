@@ -1,7 +1,9 @@
 import { MODULE_ID, MIN_DND5E, I18N } from "./constants.mjs";
 import { registerSettings } from "./settings.mjs";
-import { profiles } from "./engine/registry.mjs";
+import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
+import { registerSocket } from "./engine/socket.mjs";
+import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 
 Hooks.once("init", registerSettings);
 
@@ -15,15 +17,15 @@ Hooks.once("ready", () => {
   if (!game.settings.get(MODULE_ID, "enabled")) return;
 
   const workflow = createWorkflow({
-    profiles,
+    actionTypes,
     getTargets: () => game.user.targets,
     resolveUuid: uuid => fromUuidSync(uuid),
+    relay: registerSocket(actionTypes),
     notify: (level, key, data) => ui.notifications[level](game.i18n.format(`${I18N}.${key}`, data ?? {})),
     log: (...args) => game.settings.get(MODULE_ID, "debug") && console.debug(`${MODULE_ID} |`, ...args)
   });
   Hooks.on("dnd5e.preUseActivity", workflow.preUse);
-  Hooks.on("dnd5e.preActivityConsumption", workflow.preConsume);
-  Hooks.on("dnd5e.postActivityConsumption", workflow.postConsume);
   Hooks.on("dnd5e.postUseActivity", workflow.postUse);
-  console.log(`${MODULE_ID} | ready: ${profiles.size} profile(s), dnd5e ${game.system.version}`);
+  Hooks.on("renderActivitySheet", onRenderActivitySheet);
+  console.log(`${MODULE_ID} | ready: ${actionTypes.size} action type(s), dnd5e ${game.system.version}`);
 });

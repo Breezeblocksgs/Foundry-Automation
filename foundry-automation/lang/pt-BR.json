@@ -1,17 +1,10 @@
 {
   "FOUNDRY_AUTOMATION": {
     "Unsupported": "Foundry Automation requer o sistema D&D5e {min} ou mais recente. Automação desativada.",
-    "Profile": {
-      "Bandage": "Bandagem — Remover Inconsciente"
-    },
     "Outcome": {
-      "Removed": "Bandagem usada. {target} não está mais inconsciente.",
-      "NotUnconscious": "Bandagem usada. {target} não estava inconsciente.",
-      "Persisted": "Bandagem usada, mas Inconsciente ainda é imposto por outra regra.",
-      "ExactlyOne": "Selecione exatamente uma criatura como alvo.",
-      "NeedsDose": "Este uso requer uma dose de bandagem.",
-      "Permission": "É necessária permissão sobre o alvo; peça ao seu Mestre.",
-      "Failed": "A bandagem foi consumida, mas a automação não foi concluída. Verifique a mensagem no chat."
+      "NoTargets": "Selecione ao menos uma criatura como alvo.",
+      "NoGM": "Um Mestre precisa estar online para afetar {target}.",
+      "Failed": "A automação não foi concluída para {target}. Verifique o console."
     },
     "Settings": {
       "Enabled": {
@@ -23,17 +16,24 @@
         "Hint": "Registra as decisões da automação no console do navegador."
       }
     },
-    "Config": {
-      "Title": "Foundry Automation",
-      "Open": "Configurar Automações",
-      "Hint": "Vincule atividades de itens a perfis de automação suportados.",
-      "Instructions": "Escolha um consumível e ative o perfil na atividade. A configuração fica salva apenas neste item: cópias a herdam, mas itens de compêndio precisam ser importados e então configurados. Itens marcados com ★ já estão configurados.",
-      "Item": "Item",
-      "Summary": "Alvo: uma criatura; exige um uso nativo do item; remove apenas Inconsciente; nunca altera PV. A atividade deve consumir exatamente 1 Uso deste item, sem escalonamento.",
-      "Incompatible": "Incompatível: a atividade deve consumir exatamente 1 uso deste item, sem escalonamento.",
-      "NoActivities": "Este item não tem atividades.",
-      "Save": "Salvar",
-      "Saved": "Automação salva para {item}."
+    "Action": {
+      "RemoveConditions": {
+        "Label": "Remover Condições",
+        "Removed": "{target}: {conditions} removido(s).",
+        "None": "{target} não tinha nenhuma das condições.",
+        "Persisted": "{target}: {conditions} ainda imposto(s) por outro efeito ou regra."
+      }
+    },
+    "Affects": {
+      "targets": "Criaturas alvo",
+      "self": "Si mesmo"
+    },
+    "Sheet": {
+      "Legend": "Automação",
+      "Empty": "Nenhuma ação de automação.",
+      "Add": "Adicionar ação",
+      "Affects": "Afeta",
+      "Delete": "Remover ação"
     }
   }
 }

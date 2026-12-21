@@ -1,10 +1,7 @@
-.foundry-automation .foundry-automation-config {
+.foundry-automation-actions .foundry-automation-action {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-}
-
-.foundry-automation .incompatible {
-  flex-basis: 100%;
-  color: var(--color-level-warning, #c08000);
+  gap: 0.25rem;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #0002);
 }
