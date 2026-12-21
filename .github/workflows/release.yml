@@ -25,7 +25,7 @@ jobs:
           URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/foundry-automation.zip"
           jq --arg v "$VERSION" --arg u "$URL" '.version=$v | .download=$u' module.json > module.tmp && mv module.tmp module.json
       - name: Build zip
-        run: zip -r ../foundry-automation.zip module.json scripts styles templates lang README.md CHANGELOG.md
+        run: zip -r ../foundry-automation.zip module.json scripts styles lang README.md CHANGELOG.md
       - uses: softprops/action-gh-release@v2
         with:
           files: |
