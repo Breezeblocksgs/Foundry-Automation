@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Declare verified compatibility: Foundry 14.371, dnd5e 6.1.2.
+
 ## 0.2.0
 
 - Automation section on every activity's Effect tab (GM only), with modular action types.
