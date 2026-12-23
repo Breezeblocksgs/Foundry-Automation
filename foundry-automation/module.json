@@ -3,10 +3,10 @@
   "type": "module",
   "title": "Foundry Automation",
   "description": "Native activity-driven automation for D&D 5e items and effects.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "url": "https://github.com/Breezeblocksgs/Foundry-Automation",
   "manifest": "https://github.com/Breezeblocksgs/Foundry-Automation/releases/latest/download/module.json",
-  "download": "https://github.com/Breezeblocksgs/Foundry-Automation/releases/download/v0.3.0/foundry-automation.zip",
+  "download": "https://github.com/Breezeblocksgs/Foundry-Automation/releases/download/v0.4.0/foundry-automation.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"

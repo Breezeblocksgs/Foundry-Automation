@@ -17,6 +17,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Players can affect allies** — changes to creatures a player doesn't own are applied by the connected GM's client.
 - **Native flow** — actions run after the activity is used and paid for through dnd5e's own usage and consumption.
 - **Elevation on level change** — the *Change Level* region behavior also sets the token's elevation: the new level's minimum, average or maximum.
+- **Stop on level change denial** — optionally send a token back out of the region when its player declines to change level.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -52,6 +53,9 @@ Target the creatures (T) unless the activity targets *Self*, then use the activi
 
 **Changing elevation with the level (GM)**
 Open a region's *Change Level* behavior and pick **Elevation on Level Change**. For a 10–20 ft level: *Minimum* (default) gives 10, *Average* 15, *Maximum* 20. Levels with no maximum elevation, such as roofs, always use the minimum.
+
+**Stopping tokens that decline (GM)**
+In the same place, turn on **Stop on Level Change Denial** (off by default). The token can't move while the prompt is open, and choosing *Don't Move* or closing the prompt returns it to the last space outside the region, so entering again prompts again. On gridless scenes it returns to the last waypoint outside the region, usually where the move started.
 
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.

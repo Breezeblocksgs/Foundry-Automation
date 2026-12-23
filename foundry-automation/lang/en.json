@@ -29,7 +29,9 @@
       "Hint": "Elevation the token gets on the new level. Average and Maximum use the minimum if the level has no maximum elevation.",
       "minimum": "Minimum",
       "average": "Average",
-      "maximum": "Maximum"
+      "maximum": "Maximum",
+      "DenyLabel": "Stop on Level Change Denial",
+      "DenyHint": "Hold the token while the prompt is open. If the level change is denied, return it to the last space outside the region."
     },
     "Affects": {
       "targets": "Targeted creatures",

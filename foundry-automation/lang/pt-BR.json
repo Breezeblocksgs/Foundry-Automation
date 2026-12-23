@@ -29,7 +29,9 @@
       "Hint": "Elevação que o token recebe no novo nível. Média e Máxima usam a mínima se o nível não tiver elevação máxima.",
       "minimum": "Mínima",
       "average": "Média",
-      "maximum": "Máxima"
+      "maximum": "Máxima",
+      "DenyLabel": "Parar ao Recusar Mudança de Nível",
+      "DenyHint": "Segura o token enquanto a pergunta está aberta. Se a mudança de nível for recusada, ele volta ao último espaço fora da região."
     },
     "Affects": {
       "targets": "Criaturas alvo",

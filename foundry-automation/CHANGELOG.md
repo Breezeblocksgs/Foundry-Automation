@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Change Level region behavior: *Stop on Level Change Denial* option (off by default) holds the token while the prompt is open and returns it outside the region if denied.
+
 ## 0.3.0
 
 - Change Level region behavior: tokens get the new level's elevation, with a Minimum (default), Average or Maximum option. Works with Baileywiki Better Levels.
