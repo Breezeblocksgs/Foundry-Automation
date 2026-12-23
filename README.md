@@ -17,7 +17,8 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Players can affect allies** — changes to creatures a player doesn't own are applied by the connected GM's client.
 - **Native flow** — actions run after the activity is used and paid for through dnd5e's own usage and consumption.
 - **Elevation on level change** — the *Change Level* region behavior also sets the token's elevation: the new level's minimum, average or maximum.
-- **Stop on level change denial** — optionally send a token back out of the region when its player declines to change level.
+- **Stop on level change denial** — optionally send a token back out of the region when its player declines to change level, in a direction you choose.
+- **Block drag and drop** — optionally make tokens enter a level change region with the movement keys only.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -56,6 +57,11 @@ Open a region's *Change Level* behavior and pick **Elevation on Level Change**. 
 
 **Stopping tokens that decline (GM)**
 In the same place, turn on **Stop on Level Change Denial** (off by default). The token can't move while the prompt is open, and choosing *Don't Move* or closing the prompt returns it to the last space outside the region, so entering again prompts again. On gridless scenes it returns to the last waypoint outside the region, usually where the move started.
+
+If that space is a bad spot, such as inside a wall, set **Return Direction on Denial**. The token then goes to the first space outside the region in that direction, counted from where it stopped. Walls are ignored, so pick an open side.
+
+**Blocking drag and drop (GM)**
+Turn on **Block Drag and Drop** (off by default) to refuse any drag that would enter the region, with a warning. Tokens can still enter with the movement keys. This applies to GMs too.
 
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.

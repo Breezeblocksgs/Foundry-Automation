@@ -25,13 +25,27 @@
       }
     },
     "ChangeLevel": {
-      "Label": "Elevação ao Mudar de Nível",
-      "Hint": "Elevação que o token recebe no novo nível. Média e Máxima usam a mínima se o nível não tiver elevação máxima.",
+      "ElevationLabel": "Elevação ao Mudar de Nível",
+      "ElevationHint": "Elevação que o token recebe no novo nível. Média e Máxima usam a mínima se o nível não tiver elevação máxima.",
       "minimum": "Mínima",
       "average": "Média",
       "maximum": "Máxima",
       "DenyLabel": "Parar ao Recusar Mudança de Nível",
-      "DenyHint": "Segura o token enquanto a pergunta está aberta. Se a mudança de nível for recusada, ele volta ao último espaço fora da região."
+      "DenyHint": "Segura o token enquanto a pergunta está aberta. Se a mudança de nível for recusada, ele volta ao último espaço fora da região.",
+      "DirectionLabel": "Direção de Retorno ao Recusar",
+      "DirectionHint": "Onde Parar ao Recusar Mudança de Nível coloca o token: o primeiro espaço fora da região nesta direção, ignorando paredes. Automática usa o último espaço de onde ele veio.",
+      "automatic": "Automática",
+      "UP": "Cima",
+      "DOWN": "Baixo",
+      "LEFT": "Esquerda",
+      "RIGHT": "Direita",
+      "UP_LEFT": "Cima e Esquerda",
+      "UP_RIGHT": "Cima e Direita",
+      "DOWN_LEFT": "Baixo e Esquerda",
+      "DOWN_RIGHT": "Baixo e Direita",
+      "DragLabel": "Bloquear Arrastar e Soltar",
+      "DragHint": "Tokens não podem entrar nesta região arrastando e soltando, apenas com as teclas de movimento. Vale também para Mestres.",
+      "DragBlocked": "{token} não pode entrar em uma área de mudança de nível arrastando e soltando. Use as teclas de movimento."
     },
     "Affects": {
       "targets": "Criaturas alvo",

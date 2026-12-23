@@ -25,13 +25,27 @@
       }
     },
     "ChangeLevel": {
-      "Label": "Elevation on Level Change",
-      "Hint": "Elevation the token gets on the new level. Average and Maximum use the minimum if the level has no maximum elevation.",
+      "ElevationLabel": "Elevation on Level Change",
+      "ElevationHint": "Elevation the token gets on the new level. Average and Maximum use the minimum if the level has no maximum elevation.",
       "minimum": "Minimum",
       "average": "Average",
       "maximum": "Maximum",
       "DenyLabel": "Stop on Level Change Denial",
-      "DenyHint": "Hold the token while the prompt is open. If the level change is denied, return it to the last space outside the region."
+      "DenyHint": "Hold the token while the prompt is open. If the level change is denied, return it to the last space outside the region.",
+      "DirectionLabel": "Return Direction on Denial",
+      "DirectionHint": "Where Stop on Level Change Denial puts the token: the first space outside the region in this direction, ignoring walls. Automatic uses the last space it came from.",
+      "automatic": "Automatic",
+      "UP": "Up",
+      "DOWN": "Down",
+      "LEFT": "Left",
+      "RIGHT": "Right",
+      "UP_LEFT": "Up Left",
+      "UP_RIGHT": "Up Right",
+      "DOWN_LEFT": "Down Left",
+      "DOWN_RIGHT": "Down Right",
+      "DragLabel": "Block Drag and Drop",
+      "DragHint": "Tokens can't enter this region by drag and drop, only with the movement keys. Applies to GMs too.",
+      "DragBlocked": "{token} can't enter a level change area by drag and drop. Use the movement keys."
     },
     "Affects": {
       "targets": "Targeted creatures",

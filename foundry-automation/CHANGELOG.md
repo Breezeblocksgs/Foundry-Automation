@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Change Level region behavior: *Return Direction on Denial* option (8 directions, or Automatic by default) sets where a denied token lands.
+- Change Level region behavior: *Block Drag and Drop* option (off by default) refuses drags into the region with a warning.
+
 ## 0.4.0
 
 - Change Level region behavior: *Stop on Level Change Denial* option (off by default) holds the token while the prompt is open and returns it outside the region if denied.
