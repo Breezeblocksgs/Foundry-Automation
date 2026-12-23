@@ -16,6 +16,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Honest results** — a condition still imposed by another effect or rule is reported, never silently deleted.
 - **Players can affect allies** — changes to creatures a player doesn't own are applied by the connected GM's client.
 - **Native flow** — actions run after the activity is used and paid for through dnd5e's own usage and consumption.
+- **Elevation on level change** — the *Change Level* region behavior also sets the token's elevation: the new level's minimum, average or maximum.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -49,6 +50,9 @@ Target the creatures (T) unless the activity targets *Self*, then use the activi
 | Target you don't own, GM online | Applied by the GM's client |
 | Target you don't own, no GM online | Warning, nothing changes on that creature |
 
+**Changing elevation with the level (GM)**
+Open a region's *Change Level* behavior and pick **Elevation on Level Change**. For a 10–20 ft level: *Minimum* (default) gives 10, *Average* 15, *Maximum* 20. Levels with no maximum elevation, such as roofs, always use the minimum.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -65,7 +69,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 - **Foundry VTT**: v14 (verified for 14.371).
 - **Game system**: D&D 5e 6.1.0 or newer (verified for 6.1.2).
-- Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`) and the activity sheet render hook, with no monkey-patching.
+- Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`) and sheet render hooks. The only core code wrapped is the *Change Level* region handler, in a way that works alongside Baileywiki Better Levels.
 - **Trust**: the GM relay only applies actions stored on the item, for a player who owns that item's actor. Players can edit flags on items they own, so this assumes a trusted table.
 
 ## Development

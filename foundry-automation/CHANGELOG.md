@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Change Level region behavior: tokens get the new level's elevation, with a Minimum (default), Average or Maximum option. Works with Baileywiki Better Levels.
+
 ## 0.2.1
 
 - Declare verified compatibility: Foundry 14.371, dnd5e 6.1.2.

@@ -24,6 +24,13 @@
         "Persisted": "{target}: {conditions} still imposed by another effect or rule."
       }
     },
+    "ChangeLevel": {
+      "Label": "Elevation on Level Change",
+      "Hint": "Elevation the token gets on the new level. Average and Maximum use the minimum if the level has no maximum elevation.",
+      "minimum": "Minimum",
+      "average": "Average",
+      "maximum": "Maximum"
+    },
     "Affects": {
       "targets": "Targeted creatures",
       "self": "Self"

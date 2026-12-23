@@ -24,6 +24,13 @@
         "Persisted": "{target}: {conditions} ainda imposto(s) por outro efeito ou regra."
       }
     },
+    "ChangeLevel": {
+      "Label": "Elevação ao Mudar de Nível",
+      "Hint": "Elevação que o token recebe no novo nível. Média e Máxima usam a mínima se o nível não tiver elevação máxima.",
+      "minimum": "Mínima",
+      "average": "Média",
+      "maximum": "Máxima"
+    },
     "Affects": {
       "targets": "Criaturas alvo",
       "self": "Si mesmo"

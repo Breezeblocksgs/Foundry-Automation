@@ -3,9 +3,13 @@ import { registerSettings } from "./settings.mjs";
 import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
+import { registerChangeLevel } from "./regions/change-level.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 
-Hooks.once("init", registerSettings);
+Hooks.once("init", () => {
+  registerSettings();
+  if (game.settings.get(MODULE_ID, "enabled")) registerChangeLevel();
+});
 
 Hooks.once("ready", () => {
   const supported = game.system.id === "dnd5e"
