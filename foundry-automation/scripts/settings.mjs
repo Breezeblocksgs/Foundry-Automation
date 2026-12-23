@@ -10,6 +10,15 @@ export function registerSettings() {
     default: true,
     requiresReload: true
   });
+  game.settings.register(MODULE_ID, "weaponMastery", {
+    name: `${I18N}.Settings.WeaponMastery.Name`,
+    hint: `${I18N}.Settings.WeaponMastery.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "debug", {
     name: `${I18N}.Settings.Debug.Name`,
     hint: `${I18N}.Settings.Debug.Hint`,

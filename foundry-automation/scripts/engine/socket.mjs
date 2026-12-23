@@ -25,8 +25,11 @@ export function resolveRelay(request, senderId, { getUser, resolveUuid, actionTy
   return { actor, action, type: actionTypes.get(action.type) };
 }
 
-/** Registers the socket listener; returns relay(request) -> Promise<result> for the workflow. */
-export function registerSocket(actionTypes) {
+/**
+ * Registers the socket listener; returns relay(request) -> Promise<result>.
+ * handlers: extra GM-side request kinds, { [request.handler]: async (request, senderId) -> result }.
+ */
+export function registerSocket(actionTypes, handlers = {}) {
   const waiting = new Map();
 
   game.socket.on(CHANNEL, async (message, senderId) => {
@@ -34,12 +37,16 @@ export function registerSocket(actionTypes) {
       if (!game.users.activeGM?.isSelf) return; // exactly one GM handles each request
       let reply;
       try {
-        const { actor, action, type } = resolveRelay(message.request, senderId, {
-          getUser: id => game.users.get(id),
-          resolveUuid: uuid => fromUuidSync(uuid),
-          actionTypes
-        });
-        reply = { result: await type.execute(actor, action) };
+        const name = message.request?.handler;
+        if (Object.hasOwn(handlers, name)) reply = { result: await handlers[name](message.request, senderId) };
+        else {
+          const { actor, action, type } = resolveRelay(message.request, senderId, {
+            getUser: id => game.users.get(id),
+            resolveUuid: uuid => fromUuidSync(uuid),
+            actionTypes
+          });
+          reply = { result: await type.execute(actor, action) };
+        }
       } catch (err) {
         console.error(`${MODULE_ID} |`, err);
         reply = { error: err.notifyKey ?? "Outcome.Failed" };

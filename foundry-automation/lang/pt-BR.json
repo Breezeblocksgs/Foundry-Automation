@@ -11,6 +11,10 @@
         "Name": "Ativar automação",
         "Hint": "Executa as automações configuradas nos itens. Requer recarregar."
       },
+      "WeaponMastery": {
+        "Name": "Lembretes de Maestria em Arma",
+        "Hint": "Após um ataque com uma arma dominada, envia uma mensagem no chat com um botão para aplicar a maestria. Requer recarregar."
+      },
       "Debug": {
         "Name": "Log de depuração",
         "Hint": "Registra as decisões da automação no console do navegador."
@@ -46,6 +50,50 @@
       "DragLabel": "Bloquear Arrastar e Soltar",
       "DragHint": "Tokens não podem entrar nesta região arrastando e soltando, apenas com as teclas de movimento. Vale também para Mestres.",
       "DragBlocked": "{token} não pode entrar em uma área de mudança de nível arrastando e soltando. Use as teclas de movimento."
+    },
+    "Mastery": {
+      "ExtraAttack": "Ataque extra",
+      "Done": "Aplicado",
+      "NickNoWeapon": "Nenhuma outra arma Leve equipada.",
+      "Failed": "Não foi possível aplicar a maestria. Verifique o console.",
+      "Used": "Já usado neste turno.",
+      "CleaveTarget": "Selecione como alvo apenas a segunda criatura e tente de novo.",
+      "Applied": "{mastery}: {target}.",
+      "NoDamage": "{target}: sem dano, o modificador de atributo não é positivo.",
+      "Grazed": "{target}: {amount} de dano {type}, antes das resistências.",
+      "Pushed": "{target} foi empurrado(a).",
+      "PushBlocked": "{target} não pode ser empurrado(a): o caminho está bloqueado.",
+      "PushTooLarge": "{target} é grande demais para ser empurrado(a).",
+      "PushNoToken": "{target} não pode ser empurrado(a): os dois tokens precisam estar na mesma cena.",
+      "PushScene": "{target} não pode ser empurrado(a): o Mestre precisa estar vendo essa cena.",
+      "Immune": "{target} é imune a Caído.",
+      "Resisted": "{target} passou na salvaguarda.",
+      "Toppled": "{target} falhou na salvaguarda e está Caído(a).",
+      "SaveRequested": "A salvaguarda de Constituição foi pedida a {target} no chat.",
+      "Button": {
+        "cleave": "Atacar segundo alvo",
+        "graze": "Aplicar dano",
+        "nick": "Ataque extra: {weapon}",
+        "push": "Empurrar 3 metros (10 pés)",
+        "sap": "Aplicar Desvantagem",
+        "slow": "Reduzir Deslocamento",
+        "topple": "Pedir salvaguarda de Constituição",
+        "save": "Rolar salvaguarda de Constituição",
+        "vex": "Aplicar Vantagem",
+        "damage": "Rolar dano"
+      },
+      "Hint": {
+        "cleave": "Ao acertar um ataque corpo a corpo, ataque uma segunda criatura a até 5 pés da primeira e dentro do seu alcance. Uma vez por turno. Selecione-a como alvo antes.",
+        "graze": "Ao errar, cause dano igual ao modificador de atributo usado no ataque.",
+        "nick": "Faça o ataque extra da propriedade Leve como parte da ação Atacar em vez de uma Ação Bônus. Uma vez por turno. Selecione um alvo antes.",
+        "push": "Ao acertar, empurre uma criatura Grande ou menor até 10 pés em linha reta para longe.",
+        "sap": "Ao acertar, o alvo tem Desvantagem na próxima jogada de ataque antes do início do próximo turno do atacante.",
+        "slow": "Ao acertar e causar dano, o Deslocamento do alvo é reduzido em 10 pés até o início do próximo turno do atacante.",
+        "topple": "Ao acertar, o alvo faz uma salvaguarda de Constituição ou fica Caído.",
+        "save": "{target} precisa fazer uma salvaguarda de Constituição ou ficará Caído(a).",
+        "vex": "Ao acertar e causar dano, o atacante tem Vantagem na próxima jogada de ataque contra esse alvo antes do fim do próximo turno dele.",
+        "damage": "Role se o ataque extra acertou. O modificador de atributo só entra se for negativo."
+      }
     },
     "Affects": {
       "targets": "Criaturas alvo",

@@ -11,6 +11,10 @@
         "Name": "Enable automation",
         "Hint": "Run configured item automations. Requires reload."
       },
+      "WeaponMastery": {
+        "Name": "Weapon Mastery reminders",
+        "Hint": "After an attack with a mastered weapon, post a chat message with a button to apply its mastery. Requires reload."
+      },
       "Debug": {
         "Name": "Debug logging",
         "Hint": "Log automation decisions to the browser console."
@@ -46,6 +50,50 @@
       "DragLabel": "Block Drag and Drop",
       "DragHint": "Tokens can't enter this region by drag and drop, only with the movement keys. Applies to GMs too.",
       "DragBlocked": "{token} can't enter a level change area by drag and drop. Use the movement keys."
+    },
+    "Mastery": {
+      "ExtraAttack": "Extra attack",
+      "Done": "Applied",
+      "NickNoWeapon": "No other Light weapon equipped.",
+      "Failed": "The mastery could not be applied. Check the console.",
+      "Used": "Already used this turn.",
+      "CleaveTarget": "Target only the second creature, then try again.",
+      "Applied": "{mastery}: {target}.",
+      "NoDamage": "{target}: no damage, the ability modifier is not positive.",
+      "Grazed": "{target}: {amount} {type} damage, before resistances.",
+      "Pushed": "{target} was pushed.",
+      "PushBlocked": "{target} can't be pushed: the way is blocked.",
+      "PushTooLarge": "{target} is too large to be pushed.",
+      "PushNoToken": "{target} can't be pushed: both tokens must be on the same scene.",
+      "PushScene": "{target} can't be pushed: the GM must be viewing that scene.",
+      "Immune": "{target} is immune to Prone.",
+      "Resisted": "{target} succeeded on the save.",
+      "Toppled": "{target} failed the save and is Prone.",
+      "SaveRequested": "{target} was asked in chat for a Constitution save.",
+      "Button": {
+        "cleave": "Attack second target",
+        "graze": "Apply Graze damage",
+        "nick": "Extra attack: {weapon}",
+        "push": "Push 10 feet",
+        "sap": "Apply Sap",
+        "slow": "Apply Slow",
+        "topple": "Request Constitution save",
+        "save": "Roll Constitution save",
+        "vex": "Apply Vex",
+        "damage": "Roll damage"
+      },
+      "Hint": {
+        "cleave": "On a melee hit, attack a second creature within 5 feet of the first and within your reach. Once per turn. Target it first.",
+        "graze": "On a miss, deal damage equal to the ability modifier used for the attack.",
+        "nick": "Make the extra attack of the Light property as part of the Attack action instead of a Bonus Action. Once per turn. Target a creature first.",
+        "push": "On a hit, push a Large or smaller creature up to 10 feet straight away.",
+        "sap": "On a hit, the target has Disadvantage on its next attack roll before the start of the attacker's next turn.",
+        "slow": "On a hit that deals damage, the target's Speed is reduced by 10 feet until the start of the attacker's next turn.",
+        "topple": "On a hit, the target makes a Constitution save or has the Prone condition.",
+        "save": "{target} must make a Constitution saving throw or have the Prone condition.",
+        "vex": "On a hit that deals damage, the attacker has Advantage on the next attack roll against that target before the end of their next turn.",
+        "damage": "Roll this if the extra attack hit. The ability modifier is added only if it is negative."
+      }
     },
     "Affects": {
       "targets": "Targeted creatures",

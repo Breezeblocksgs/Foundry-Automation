@@ -4,7 +4,9 @@ import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
+import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
+import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
@@ -20,16 +22,21 @@ Hooks.once("ready", () => {
   }
   if (!game.settings.get(MODULE_ID, "enabled")) return;
 
+  const relay = registerSocket(actionTypes, { mastery: handleMasteryRelay, masterySave: handleSaveRelay });
   const workflow = createWorkflow({
     actionTypes,
     getTargets: () => game.user.targets,
     resolveUuid: uuid => fromUuidSync(uuid),
-    relay: registerSocket(actionTypes),
+    relay,
     notify: (level, key, data) => ui.notifications[level](game.i18n.format(`${I18N}.${key}`, data ?? {})),
     log: (...args) => game.settings.get(MODULE_ID, "debug") && console.debug(`${MODULE_ID} |`, ...args)
   });
   Hooks.on("dnd5e.preUseActivity", workflow.preUse);
   Hooks.on("dnd5e.postUseActivity", workflow.postUse);
   Hooks.on("renderActivitySheet", onRenderActivitySheet);
+  if (game.settings.get(MODULE_ID, "weaponMastery")) {
+    registerWeaponMastery(relay);
+    registerNPCMasteries();
+  }
   console.log(`${MODULE_ID} | ready: ${actionTypes.size} action type(s), dnd5e ${game.system.version}`);
 });

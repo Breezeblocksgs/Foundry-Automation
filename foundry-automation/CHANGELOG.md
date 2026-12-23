@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Weapon Mastery: attacks with a mastered weapon post a chat reminder with a button that applies the mastery (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex). *Weapon Mastery reminders* setting, on by default.
+- NPC sheet: *Weapon Mastery* section, with a cog to choose which masteries the NPC can use.
+- Topple asks for the Constitution save in chat; the target's player or a GM rolls it.
+
 ## 0.5.0
 
 - Change Level region behavior: *Return Direction on Denial* option (8 directions, or Automatic by default) sets where a denied token lands.

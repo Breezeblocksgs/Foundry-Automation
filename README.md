@@ -19,6 +19,9 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Elevation on level change** — the *Change Level* region behavior also sets the token's elevation: the new level's minimum, average or maximum.
 - **Stop on level change denial** — optionally send a token back out of the region when its player declines to change level, in a direction you choose.
 - **Block drag and drop** — optionally make tokens enter a level change region with the movement keys only.
+- **Weapon Mastery** — attacks with a mastered weapon post a reminder in chat, with a button that applies the mastery. All eight 2024 masteries are covered.
+- **Weapon Mastery for NPCs** — choose an NPC's masteries on its sheet, the same way as its vulnerabilities.
+- **Saves stay with the players** — a mastery that needs a save asks for it in chat; nothing is rolled for them.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -63,6 +66,27 @@ If that space is a bad spot, such as inside a wall, set **Return Direction on De
 **Blocking drag and drop (GM)**
 Turn on **Block Drag and Drop** (off by default) to refuse any drag that would enter the region, with a warning. Tokens can still enter with the movement keys. This applies to GMs too.
 
+**Weapon Mastery**
+When a character attacks with a weapon they have mastery in (set on the character sheet), a chat message explains the mastery and offers a button. It only appears if the mastery can apply to the result, or always when players can't see hits and misses. Target creatures before attacking. Only the attacker or a GM can use the button.
+
+| Mastery | Button |
+|---|---|
+| Cleave | Rolls an attack on the second creature you target, then offers damage. Once per turn. |
+| Graze | Deals the ability modifier as damage |
+| Nick | Rolls an off-hand attack with another equipped Light weapon, then offers damage. Once per turn. |
+| Push | Pushes a Large or smaller target 10 feet, stopping at walls |
+| Sap | Disadvantage on the target's next attack |
+| Slow | -10 feet of Speed, never cumulative |
+| Topple | Asks in chat for the target's Constitution save. Its player, or the GM, rolls it; Prone on a failure |
+| Vex | Advantage on your next attack against that target |
+
+Sap, Slow and Vex end by themselves at the right turn. Check yourself that damage was dealt (Slow, Vex) and that the second creature is in range (Cleave). Changes to creatures a player doesn't own need a GM online, and Push needs the GM to be viewing the scene.
+
+For Topple, the attacker's button posts a second message with **Roll Constitution save**. Only the target's player or a GM can use it. It opens the normal save dialog, a failure applies Prone, and the message then shows the result. Closing the dialog leaves the request open.
+
+**Weapon Mastery for NPCs (GM)**
+Open the NPC sheet in edit mode, click the cog next to **Weapon Mastery** in the sidebar and choose its masteries. They work with any of its weapons that have that mastery: each weapon's own mastery is set in the weapon's **Details** tab. Natural attacks may have none. Outside edit mode the section only shows when the NPC has masteries.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -73,14 +97,15 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 | Setting | Description |
 |---|---|
 | Enable automation | Turns all automations on or off. Requires reloading the application after changing. |
+| Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 
 ## Compatibility
 
 - **Foundry VTT**: v14 (verified for 14.371).
 - **Game system**: D&D 5e 6.1.0 or newer (verified for 6.1.2).
-- Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`) and sheet render hooks. The only core code wrapped is the *Change Level* region handler, in a way that works alongside Baileywiki Better Levels.
-- **Trust**: the GM relay only applies actions stored on the item, for a player who owns that item's actor. Players can edit flags on items they own, so this assumes a trusted table.
+- Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`, `dnd5e.preRollAttackV2`), chat message hooks and sheet render hooks. The only core code wrapped is the *Change Level* region handler, in a way that works alongside Baileywiki Better Levels.
+- **Trust**: the GM relay only applies actions stored on the item, or the mastery of an attack the player rolled, for a player who owns that actor. Players can edit flags on items they own, so this assumes a trusted table.
 
 ## Development
 
