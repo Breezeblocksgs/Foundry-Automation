@@ -778,6 +778,8 @@
       "PathHint": "The sound this token makes.",
       "RadiusLabel": "Radius",
       "RadiusHint": "How far the sound reaches from the token's center, in the scene's distance units.",
+      "ShowRadiusLabel": "Show Radius",
+      "ShowRadiusHint": "Outline on the scene how far the sound reaches, cut by walls like an ambient sound. Only GMs see it.",
       "VolumeLabel": "Maximum Volume",
       "VolumeHint": "Volume at the token itself, or everywhere in the radius without Volume Easing.",
       "EasingLabel": "Volume Easing",

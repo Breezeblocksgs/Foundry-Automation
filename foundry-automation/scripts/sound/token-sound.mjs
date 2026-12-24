@@ -1,4 +1,5 @@
 import { MODULE_ID, I18N } from "../constants.mjs";
+import { registerRadiusGizmos } from "./radius-gizmo.mjs";
 
 export const SOUND_FLAG = "sound";
 const CHANNEL = `module.${MODULE_ID}`;
@@ -6,7 +7,7 @@ const MIN_FOUNDRY = "14.368"; // first version where a PointSoundSource plays wi
 
 const EFFECT = { type: "", intensity: 5 };
 const DEFAULTS = {
-  enabled: false, continuous: true, path: "", radius: 30, volume: 0.5, easing: true, walls: true,
+  enabled: false, continuous: true, path: "", radius: 30, showRadius: false, volume: 0.5, easing: true, walls: true,
   darkness: { min: 0, max: 1 }, effects: { base: EFFECT, muffled: EFFECT }
 };
 
@@ -113,7 +114,7 @@ export async function promptPlay(token) {
 export function registerTokenSounds() {
   Hooks.once("ready", () => game.socket.on(CHANNEL, (message, senderId) => onPlayMessage(message, senderId)));
   if (foundry.utils.isNewerVersion(MIN_FOUNDRY, game.version)) {
-    console.warn(`${MODULE_ID} | continuous token sounds need Foundry ${MIN_FOUNDRY} or newer`);
+    console.warn(`${MODULE_ID} | continuous token sounds and their radius need Foundry ${MIN_FOUNDRY} or newer`);
     return;
   }
   const syncAll = () => canvas.tokens?.placeables.forEach(syncSource);
@@ -130,4 +131,5 @@ export function registerTokenSounds() {
   Hooks.on("refreshToken", followToken);
   Hooks.on("updateToken", document => document.rendered && syncSource(document.object));
   Hooks.on("destroyToken", removeSource);
+  registerRadiusGizmos();
 }

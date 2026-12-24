@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { hasSound, isEmitting, onPlayMessage, readSound } from "../scripts/sound/token-sound.mjs";
+import { showsRadius } from "../scripts/sound/radius-gizmo.mjs";
 
 const token = (sound, extra) => ({ flags: { "foundry-automation": { sound } }, ...extra });
 const on = { enabled: true, path: "growl.ogg" };
@@ -38,4 +39,11 @@ test("a play message only works for a token the sender owns", () => {
   assert.equal(played.length, 0);
   send({ kind: "playSound", tokenUuid: "t" }, "owner");
   assert.deepEqual(played, [owned]);
+});
+
+test("the radius shows only when asked, even for a hidden token without a file", () => {
+  assert.equal(showsRadius(token(on)), false);
+  assert.equal(showsRadius(token({ enabled: false, showRadius: true })), false);
+  assert.equal(showsRadius(token({ enabled: true, showRadius: true, radius: 0 })), false);
+  assert.equal(showsRadius(token({ enabled: true, showRadius: true }, { hidden: true })), true);
 });

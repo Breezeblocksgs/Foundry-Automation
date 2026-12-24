@@ -778,6 +778,8 @@
       "PathHint": "O som que este token faz.",
       "RadiusLabel": "Raio",
       "RadiusHint": "Até onde o som chega a partir do centro do token, na unidade de distância da cena.",
+      "ShowRadiusLabel": "Mostrar Raio",
+      "ShowRadiusHint": "Contorna na cena até onde o som chega, cortado por paredes como um som ambiente. Só o Mestre vê.",
       "VolumeLabel": "Volume Máximo",
       "VolumeHint": "Volume no próprio token, ou em todo o raio sem Suavização de Volume.",
       "EasingLabel": "Suavização de Volume",

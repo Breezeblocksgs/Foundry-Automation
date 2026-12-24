@@ -101,6 +101,7 @@ Replace placeholders such as `ID` after inserting. To change the key, go to **Co
 Open a token's settings, go to the **Sound** tab, turn on **Enable Sound** and choose an audio file. The other settings are those of Foundry's ambient sounds: radius, volume, easing, walls, darkness range and effects. The tab is also in the prototype token, so new tokens can start with a sound.
 - **Play Continuously** (on by default) loops the sound around the token, wherever it goes. Players hear it when their tokens are in the radius. A hidden token is silent.
 - **Play Sound**, the speaker button on the token's right-click menu, in its settings window and on its actor's sheet, asks for confirmation and plays the sound once. Any owner of the token can use it. The GM always hears it; players hear it if their tokens can. It works on hidden tokens and ignores the darkness range.
+- **Show Radius** (off by default) outlines how far the sound reaches. Like the outline of an ambient sound, it is cut by walls and closed doors while *Constrained by Walls* is on. It follows the token, stays visible while the token is hidden or silent, and only GMs see it.
 
 For a sound that only plays on demand, turn **Play Continuously** off. Volume follows each user's *Ambient* slider.
 
@@ -119,7 +120,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 ## Compatibility
 
-- **Foundry VTT**: v14 (verified for 14.371). Continuous token sounds need 14.368 or newer.
+- **Foundry VTT**: v14 (verified for 14.371). Continuous token sounds and *Show Radius* need 14.368 or newer.
 - **Game system**: D&D 5e 6.1.0 or newer (verified for 6.1.2).
 - Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`, `dnd5e.preRollAttackV2`), chat message hooks and sheet render hooks. The only core code wrapped is the *Change Level* region handler, in a way that works alongside Baileywiki Better Levels.
 - **Trust**: the GM relay only applies actions stored on the item, or the mastery of an attack the player rolled, for a player who owns that actor. Players can edit flags on items they own, so this assumes a trusted table.

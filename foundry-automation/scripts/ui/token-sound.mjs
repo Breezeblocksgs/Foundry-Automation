@@ -32,6 +32,7 @@ function createFields(token, disabled) {
     field(createCheckboxInput, "continuous", "Continuous"),
     field(config => HTMLFilePickerElement.create(config), "path", "Path", { type: "audio" }),
     field(createNumberInput, "radius", "Radius", { min: 0, step: "any" }),
+    field(createCheckboxInput, "showRadius", "ShowRadius"),
     field(range, "volume", "Volume", unit),
     field(createCheckboxInput, "easing", "Easing"),
     field(createCheckboxInput, "walls", "Walls"),
