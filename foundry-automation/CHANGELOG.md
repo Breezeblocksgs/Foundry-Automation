@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1
 
 - Sound on Demand: *Show Radius* option (off by default) outlines on the scene how far a token's sound reaches. Walls and doors cut the outline, and it follows the token. GM only.
 
