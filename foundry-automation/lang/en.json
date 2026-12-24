@@ -105,6 +105,664 @@
       "Add": "Add action",
       "Affects": "Affects: {mode}. Set in Activation › Targeting (Self, or anything else for targeted creatures).",
       "Delete": "Remove action"
+    },
+    "Commands": {
+      "Title": "Text Commands",
+      "Open": "Text Commands",
+      "KeyHint": "Open or close the window that lists the text commands and inserts them where you are typing.",
+      "Search": "Search commands",
+      "Example": "Example",
+      "Empty": "No commands found.",
+      "NoTarget": "Click inside a text you are editing first, then choose the command.",
+      "Category": {
+        "rolls": "Dice Rolls",
+        "dice": "Dice Modifiers",
+        "attack": "Attack, Damage & Healing",
+        "check": "Checks & Saving Throws",
+        "item": "Items & Awards",
+        "reference": "Rules References",
+        "lookup": "Creature Values",
+        "itemLookup": "Item & Activity Values",
+        "link": "Links & Embeds"
+      },
+      "List": {
+        "rollButton": {
+          "Name": "Roll button",
+          "Hint": "Shows the formula as a button. Each click makes a new roll in chat. Write any dice formula after /roll."
+        },
+        "rollImmediate": {
+          "Name": "Immediate roll",
+          "Hint": "Rolls by itself and shows only the result. In a description or journal it is rolled again every time the text is shown, so it fits chat messages best."
+        },
+        "rollLabel": {
+          "Name": "Roll button with custom text",
+          "Hint": "Shows your text on the button instead of the formula. Write the text between the curly braces. Labels also work on most other commands."
+        },
+        "rollFlavor": {
+          "Name": "Roll with a description",
+          "Hint": "Adds a description to the chat message of the roll. Write it after the # sign."
+        },
+        "rollDiceFlavor": {
+          "Name": "Roll with named dice",
+          "Hint": "Names each part of the roll, shown when the roll is expanded in chat. Write the name in square brackets right after the dice."
+        },
+        "rollData": {
+          "Name": "Roll with a character value",
+          "Hint": "Uses a value from the creature in the formula. Write @ and the path of the value; the paths are listed in the Creature Values category."
+        },
+        "rollParenthesis": {
+          "Name": "Variable number of dice",
+          "Hint": "Whatever is in parentheses is calculated first, so the number of dice or faces can be a value or another roll."
+        },
+        "rollMath": {
+          "Name": "Roll with math functions",
+          "Hint": "Applies a math function to the roll. Available: floor (round down), ceil (round up), round, abs (no negative sign), min and max."
+        },
+        "rollPool": {
+          "Name": "Dice pool",
+          "Hint": "Rolls several formulas and combines them. Separate them with commas inside curly braces; kh keeps the highest total and kl the lowest."
+        },
+        "rollPublic": {
+          "Name": "Public roll",
+          "Hint": "A roll button whose result everyone sees, whatever roll mode is selected in chat."
+        },
+        "rollGm": {
+          "Name": "GM roll",
+          "Hint": "A roll button whose result only the GM and whoever clicked can see."
+        },
+        "rollBlind": {
+          "Name": "Blind roll",
+          "Hint": "A roll button whose result only the GM can see. Not even the player who clicked sees it."
+        },
+        "rollSelf": {
+          "Name": "Self roll",
+          "Hint": "A roll button whose result only the person who clicked can see."
+        },
+        "diceAdv": {
+          "Name": "Advantage",
+          "Hint": "Rolls the dice twice and keeps the higher result. Write adv right after the dice. A number adds extra rolls: 1d20adv2 rolls three times."
+        },
+        "diceDis": {
+          "Name": "Disadvantage",
+          "Hint": "Rolls the dice twice and keeps the lower result. Write dis right after the dice."
+        },
+        "diceKh": {
+          "Name": "Keep highest",
+          "Hint": "Keeps only the highest dice. The number after kh is how many to keep; without it, one is kept."
+        },
+        "diceKl": {
+          "Name": "Keep lowest",
+          "Hint": "Keeps only the lowest dice. The number after kl is how many to keep; without it, one is kept."
+        },
+        "diceDh": {
+          "Name": "Drop highest",
+          "Hint": "Discards the highest dice. The number after dh is how many to discard; without it, one is discarded."
+        },
+        "diceDl": {
+          "Name": "Drop lowest",
+          "Hint": "Discards the lowest dice. The number after dl is how many to discard; without it, one is discarded."
+        },
+        "diceR": {
+          "Name": "Reroll once",
+          "Hint": "Rerolls each die that meets the condition, one time, and keeps the new result. Write a number or a comparison (=, <, <=, >, >=) after r."
+        },
+        "diceRr": {
+          "Name": "Reroll until it stops matching",
+          "Hint": "Rerolls each die that meets the condition again and again, until it no longer does. Write a number or a comparison after rr."
+        },
+        "diceX": {
+          "Name": "Exploding dice",
+          "Hint": "Rolls one more die for each die that meets the condition, and the new dice can explode too. Without a condition, the highest face explodes."
+        },
+        "diceXo": {
+          "Name": "Explode once",
+          "Hint": "Like exploding dice, but the extra dice cannot explode again."
+        },
+        "diceXn": {
+          "Name": "Explode a limited number of times",
+          "Hint": "Exploding dice with a limit. The number after x is the limit, and a full condition such as =6 or >=9 must follow it."
+        },
+        "diceMin": {
+          "Name": "Minimum per die",
+          "Hint": "Any die below the number counts as that number."
+        },
+        "diceMax": {
+          "Name": "Maximum per die",
+          "Hint": "Any die above the number counts as that number."
+        },
+        "diceCs": {
+          "Name": "Count successes",
+          "Hint": "Shows how many dice meet the condition instead of adding them up."
+        },
+        "diceCf": {
+          "Name": "Count failures",
+          "Hint": "Shows how many dice meet the failure condition instead of adding them up."
+        },
+        "diceDf": {
+          "Name": "Deduct failures",
+          "Hint": "Each die that meets the condition takes 1 away from the result. Usually written after cs, to subtract failures from successes."
+        },
+        "diceSf": {
+          "Name": "Subtract failed dice",
+          "Hint": "The value of each die that meets the condition is subtracted instead of added."
+        },
+        "diceMs": {
+          "Name": "Margin of success",
+          "Hint": "Subtracts the target number from the dice, showing by how much the roll passed or failed."
+        },
+        "diceEven": {
+          "Name": "Count even dice",
+          "Hint": "Shows how many dice rolled an even number."
+        },
+        "diceOdd": {
+          "Name": "Count odd dice",
+          "Hint": "Shows how many dice rolled an odd number."
+        },
+        "diceCoin": {
+          "Name": "Flip coins",
+          "Hint": "Flips coins and counts heads. The number before dc is how many. Add c1 to count heads or c0 to count tails."
+        },
+        "diceFate": {
+          "Name": "Fate dice",
+          "Hint": "Rolls Fate/Fudge dice, whose faces are plus, minus or blank. The number before df is how many."
+        },
+        "attack": {
+          "Name": "Attack roll of this item",
+          "Hint": "Shows the attack bonus as a button that rolls the attack. Use it in the description of an item that has an attack activity; the bonus follows the item's owner."
+        },
+        "attackExtended": {
+          "Name": "Full attack line",
+          "Hint": "Writes the whole attack line of a stat block, such as \"Melee Attack Roll: +5, reach 5 ft\". Use it in the description of an item that has an attack activity."
+        },
+        "attackBonus": {
+          "Name": "Attack with a fixed bonus",
+          "Hint": "An attack button with the bonus you write. It needs no item, so it fits traps and journals."
+        },
+        "attackMode": {
+          "Name": "Attack in a specific mode",
+          "Hint": "Rolls the item's attack in one mode: oneHanded, twoHanded, offhand, ranged, thrown or thrown-offhand. The item's weapon must support that mode."
+        },
+        "attackActivity": {
+          "Name": "Attack from a specific activity",
+          "Hint": "For items with more than one attack. Replace ID with the activity's ID, which you copy from the button in the header of the activity's window."
+        },
+        "damage": {
+          "Name": "Damage of this item",
+          "Hint": "Shows the item's damage as a button that rolls it. Use it in the description of an item with an attack, damage or save activity."
+        },
+        "damageAverage": {
+          "Name": "Average damage of this item",
+          "Hint": "Shows the item's average damage followed by the dice, such as \"7 (2d6) fire\". Clicking the dice rolls them."
+        },
+        "damageExtended": {
+          "Name": "Full damage line",
+          "Hint": "Writes the \"Hit: 7 (2d6) fire damage\" line of a stat block. Usually placed right after the full attack line."
+        },
+        "damageFormula": {
+          "Name": "Damage with a formula",
+          "Hint": "A damage button with your own dice and type. Types: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing, thunder."
+        },
+        "damageFormulaAverage": {
+          "Name": "Damage formula with average",
+          "Hint": "Same as damage with a formula, showing the average first: \"7 (2d6) fire\". Write average=5 to show a number of your own."
+        },
+        "damageLong": {
+          "Name": "Damage with the word \"damage\"",
+          "Hint": "Adds the word \"damage\" after the type, so you do not have to write it."
+        },
+        "damageModifier": {
+          "Name": "Damage with an ability modifier",
+          "Hint": "Adds a value of the item's owner to the damage. Use str, dex, con, int, wis or cha."
+        },
+        "damageChoice": {
+          "Name": "Damage with a choice of type",
+          "Hint": "Whoever rolls picks one of the damage types in the roll window. List the types separated by spaces."
+        },
+        "damageMultiple": {
+          "Name": "Several damages in one roll",
+          "Hint": "Rolls different damages together, each with its own type. Separate them with &."
+        },
+        "damageMode": {
+          "Name": "Damage in a specific mode",
+          "Hint": "Shows the item's damage in one attack mode, such as twoHanded for Versatile weapons. Modes: oneHanded, twoHanded, offhand, ranged, thrown, thrown-offhand."
+        },
+        "damageActivity": {
+          "Name": "Damage from a specific activity",
+          "Hint": "For items with more than one damaging activity. Replace ID with the activity's ID, copied from the header of the activity's window."
+        },
+        "heal": {
+          "Name": "Healing of this item",
+          "Hint": "Shows the item's healing as a button that rolls it. Use it in the description of an item with a heal activity."
+        },
+        "healFormula": {
+          "Name": "Healing with a formula",
+          "Hint": "A healing button with your own dice. Add average to show the average first."
+        },
+        "healTemp": {
+          "Name": "Temporary hit points",
+          "Hint": "A button that gives temporary hit points. Write a number or dice before temp."
+        },
+        "healMaximum": {
+          "Name": "Hit point maximum",
+          "Hint": "A button that changes the hit point maximum instead of the current hit points. Write a number or dice before type."
+        },
+        "check": {
+          "Name": "Ability check",
+          "Hint": "A button that rolls an ability check with the character of whoever clicks. Abilities: str, dex, con, int, wis, cha."
+        },
+        "checkDc": {
+          "Name": "Ability check with DC",
+          "Hint": "Same as an ability check, with a DC. The DC is shown in the text, and chat marks the roll as a success or failure."
+        },
+        "checkLong": {
+          "Name": "Check with the word \"check\"",
+          "Hint": "Adds the word \"check\" to the text, as in \"DC 15 Dexterity check\". Also works with skills and tools."
+        },
+        "checkFormulaDc": {
+          "Name": "Check with a calculated DC",
+          "Hint": "The DC comes from the item's owner. @abilities.con.dc is 8 + proficiency + Constitution modifier. Use quotation marks if the formula has spaces. Dice are not allowed."
+        },
+        "checkActivity": {
+          "Name": "Check of this item",
+          "Hint": "Uses the ability, skill and DC of the item's check activity. For a specific one, write activity= and its ID."
+        },
+        "skill": {
+          "Name": "Skill check",
+          "Hint": "A button that rolls a skill check. Skills: acrobatics, animalHandling, arcana, athletics, deception, history, insight, intimidation, investigation, medicine, nature, perception, performance, persuasion, religion, sleightOfHand, stealth, survival."
+        },
+        "skillDc": {
+          "Name": "Skill check with DC",
+          "Hint": "Same as a skill check, with a DC that is shown in the text and checked in chat."
+        },
+        "skillAbility": {
+          "Name": "Skill check with another ability",
+          "Hint": "Rolls the skill with the ability you write instead of its usual one."
+        },
+        "skillChoice": {
+          "Name": "Choice of skills",
+          "Hint": "Offers more than one skill for the same check, each with its own button. List the skills separated by spaces."
+        },
+        "skillPassive": {
+          "Name": "Passive score",
+          "Hint": "Shows a passive score with a DC instead of a roll. The tooltip compares it with the members of the primary party."
+        },
+        "tool": {
+          "Name": "Tool check",
+          "Hint": "A button that rolls a tool check. Some tool IDs: thief, disg, forg, herb, pois, navg, alchemist, brewer, cook, jeweler, smith, tinker, lute, dice, card."
+        },
+        "skillTool": {
+          "Name": "Skill check using a tool",
+          "Hint": "Rolls a skill check with a tool. In the 2024 rules, being proficient in both gives Advantage. skill takes the three-letter code, such as slt or sur."
+        },
+        "save": {
+          "Name": "Saving throw",
+          "Hint": "A button that rolls a saving throw with the character of whoever clicks. Abilities: str, dex, con, int, wis, cha."
+        },
+        "saveDc": {
+          "Name": "Saving throw with DC",
+          "Hint": "Same as a saving throw, with a DC that is shown in the text and checked in chat."
+        },
+        "saveLong": {
+          "Name": "Saving throw with the full text",
+          "Hint": "Writes the whole phrase, as in \"DC 15 Dexterity saving throw\"."
+        },
+        "saveFormulaDc": {
+          "Name": "Saving throw with a calculated DC",
+          "Hint": "The DC comes from the item's owner. Use @abilities.con.dc for a feature DC, or @attributes.spell.dc for the spell save DC."
+        },
+        "saveChoice": {
+          "Name": "Choice of saving throws",
+          "Hint": "Offers more than one ability for the same saving throw. List them separated by spaces."
+        },
+        "saveItem": {
+          "Name": "Saving throw of this item",
+          "Hint": "Uses the ability and DC of the item's save activity. Use it in that item's description."
+        },
+        "saveActivity": {
+          "Name": "Saving throw from a specific activity",
+          "Hint": "For items with more than one save activity. Replace ID with the activity's ID, copied from the header of the activity's window."
+        },
+        "concentration": {
+          "Name": "Concentration save",
+          "Hint": "A button that rolls a saving throw to keep Concentration. The number is the DC and is optional."
+        },
+        "concentrationAbility": {
+          "Name": "Concentration with another ability",
+          "Hint": "Rolls the concentration save with an ability other than Constitution."
+        },
+        "item": {
+          "Name": "Use an item by name",
+          "Hint": "A button that uses the item with that name, owned by the selected token or by your character. The name must match exactly."
+        },
+        "itemActivity": {
+          "Name": "Use one activity of an item",
+          "Hint": "Uses that activity directly, without asking which one. Use quotation marks if the activity's name has spaces."
+        },
+        "itemSelf": {
+          "Name": "Use this item",
+          "Hint": "A button that uses the item whose description it is in."
+        },
+        "itemRelative": {
+          "Name": "Use an item by ID",
+          "Hint": "Uses another item of the same creature, even if it is renamed. Replace ID with the item's ID, copied from the header of the item's window."
+        },
+        "itemUuid": {
+          "Name": "Use an item of a specific creature",
+          "Hint": "Always uses that creature's item, whatever token is selected. Replace it with the item's UUID, copied from the header of the item's window."
+        },
+        "award": {
+          "Name": "Award currency",
+          "Hint": "Shows the amount and a button for the GM to hand it out. Codes: pp, gp, ep, sp, cp. Amounts can be dice. The total is split among the characters."
+        },
+        "awardXp": {
+          "Name": "Award experience",
+          "Hint": "Shows the XP and a button for the GM to hand it out. It can be combined with currency."
+        },
+        "awardEach": {
+          "Name": "Award to each character",
+          "Hint": "Each character gets the full amount instead of a share."
+        },
+        "awardParty": {
+          "Name": "Award to the party",
+          "Hint": "Sends the award straight to the primary party's group sheet, without opening the window."
+        },
+        "refCondition": {
+          "Name": "Condition",
+          "Hint": "Links to the condition, with its rules in the tooltip and a button that applies it to the selected tokens. IDs: blinded, charmed, deafened, exhaustion, frightened, grappled, incapacitated, invisible, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious."
+        },
+        "refConditionNoApply": {
+          "Name": "Condition without the apply button",
+          "Hint": "Links to the condition with its tooltip, but without the button that applies it. Use the same IDs as Condition."
+        },
+        "refRule": {
+          "Name": "Rule",
+          "Hint": "Links to a rule, with its text in the tooltip. Some rules: Heroic Inspiration, Falling, Suffocating, Bright Light, Dim Light, Darkness, Blindsight, Darkvision, Tremorsense, Truesight, Surprise, Dash, Disengage, Dodge, Hide, Grappling, Half Cover, Total Cover, Short Rest, Long Rest, Attunement."
+        },
+        "refAbility": {
+          "Name": "Ability",
+          "Hint": "Links to the rules of an ability: strength, dexterity, constitution, intelligence, wisdom or charisma."
+        },
+        "refSkill": {
+          "Name": "Skill",
+          "Hint": "Links to the rules of a skill. Use the skill names of the Skill check command."
+        },
+        "refDamage": {
+          "Name": "Damage type",
+          "Hint": "Links to a damage type: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing or thunder."
+        },
+        "refCreature": {
+          "Name": "Creature type",
+          "Hint": "Links to a creature type: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant or undead."
+        },
+        "refArea": {
+          "Name": "Area of effect",
+          "Hint": "Links to an area shape: cone, cube, line, sphere and others the system defines."
+        },
+        "refSchool": {
+          "Name": "School of magic",
+          "Hint": "Links to a school: abjuration, conjuration, divination, enchantment, evocation, illusion, necromancy or transmutation."
+        },
+        "refComponent": {
+          "Name": "Spell component or tag",
+          "Hint": "Links to verbal, somatic, material, concentration or ritual."
+        },
+        "refMastery": {
+          "Name": "Weapon mastery",
+          "Hint": "Links to a weapon mastery: cleave, graze, nick, push, sap, slow, topple or vex."
+        },
+        "refLabel": {
+          "Name": "Reference with custom text",
+          "Hint": "Shows your text instead of the rule's name. Write it between the curly braces."
+        },
+        "language": {
+          "Name": "Language",
+          "Hint": "Shows a language, with a tooltip listing which party members understand it. Some IDs: common, sign, draconic, dwarvish, elvish, giant, gnomish, goblin, halfling, orc, abyssal, celestial, deep, druidic, infernal, primordial, sylvan, cant, undercommon."
+        },
+        "name": {
+          "Name": "Creature name",
+          "Hint": "Shows the name of the creature that owns the text, so a copied feature always has the right name."
+        },
+        "nameLowercase": {
+          "Name": "Creature name in lowercase",
+          "Hint": "Shows the name in lowercase, as in \"the adult white dragon\". lowercase works with any lookup."
+        },
+        "nameUppercase": {
+          "Name": "Creature name in uppercase",
+          "Hint": "Shows the name in capital letters. uppercase works with any lookup."
+        },
+        "nameCapitalize": {
+          "Name": "Creature name with a capital first letter",
+          "Hint": "Makes the first letter a capital. capitalize works with any lookup."
+        },
+        "lookupFallback": {
+          "Name": "Value with a fallback text",
+          "Hint": "Shows the text between the curly braces when the value does not exist, such as on an item that nobody owns."
+        },
+        "hpValue": {
+          "Name": "Current hit points",
+          "Hint": "Shows the creature's current hit points, not counting temporary ones."
+        },
+        "hpMax": {
+          "Name": "Maximum hit points",
+          "Hint": "Shows the creature's hit point maximum."
+        },
+        "hpTemp": {
+          "Name": "Current temporary hit points",
+          "Hint": "Shows the creature's temporary hit points. Add a fallback such as {0} for when it has none."
+        },
+        "hitDice": {
+          "Name": "Hit Dice",
+          "Hint": "Shows the remaining Hit Dice. Use hd.max for the total."
+        },
+        "ac": {
+          "Name": "Armor Class",
+          "Hint": "Shows the creature's final Armor Class."
+        },
+        "initiative": {
+          "Name": "Initiative",
+          "Hint": "Shows the creature's final initiative modifier."
+        },
+        "speed": {
+          "Name": "Speed",
+          "Hint": "Shows a speed of the creature. Replace walk with burrow, climb, fly or swim for the others."
+        },
+        "senses": {
+          "Name": "Senses",
+          "Hint": "Shows the range of a sense. Replace darkvision with blindsight, tremorsense or truesight for the others."
+        },
+        "proficiency": {
+          "Name": "Proficiency Bonus",
+          "Hint": "Shows the creature's Proficiency Bonus."
+        },
+        "abilityValue": {
+          "Name": "Ability score",
+          "Hint": "Shows an ability score. Use str, dex, con, int, wis or cha."
+        },
+        "abilityMod": {
+          "Name": "Ability modifier",
+          "Hint": "Shows an ability modifier. Use str, dex, con, int, wis or cha."
+        },
+        "abilitySave": {
+          "Name": "Saving throw modifier",
+          "Hint": "Shows the modifier the creature adds to a saving throw. Use str, dex, con, int, wis or cha."
+        },
+        "abilityDc": {
+          "Name": "Feature DC of an ability",
+          "Hint": "Shows 8 + proficiency + ability modifier. Use str, dex, con, int, wis or cha."
+        },
+        "skillPassiveValue": {
+          "Name": "Passive skill value",
+          "Hint": "Shows a passive skill value. Codes: acr, ani, arc, ath, dec, his, ins, itm, inv, med, nat, prc, prf, per, rel, slt, ste, sur."
+        },
+        "skillTotal": {
+          "Name": "Skill modifier",
+          "Hint": "Shows the total modifier of a skill. Use the same codes as Passive skill value."
+        },
+        "spellDc": {
+          "Name": "Spell save DC",
+          "Hint": "Shows the creature's spell save DC, from its spellcasting ability."
+        },
+        "spellAttack": {
+          "Name": "Spell attack bonus",
+          "Hint": "Shows the creature's spell attack bonus."
+        },
+        "spellMod": {
+          "Name": "Spellcasting ability modifier",
+          "Hint": "Shows the modifier of the creature's spellcasting ability."
+        },
+        "spellSlots": {
+          "Name": "Spell slots",
+          "Hint": "Shows the remaining spell slots of a level. Use spell1 to spell9, or pact for Pact Magic. Use max instead of value for the total."
+        },
+        "creatureType": {
+          "Name": "Creature type of the owner",
+          "Hint": "Shows the creature's type, such as Dragon or Humanoid."
+        },
+        "level": {
+          "Name": "Character level",
+          "Hint": "Shows the character's total level. For NPCs, use Challenge Rating."
+        },
+        "cr": {
+          "Name": "Challenge Rating",
+          "Hint": "Shows the NPC's Challenge Rating."
+        },
+        "xp": {
+          "Name": "Experience points",
+          "Hint": "Shows a character's total XP, or how much XP an NPC is worth."
+        },
+        "classLevel": {
+          "Name": "Level in a class",
+          "Hint": "Shows the character's level in one class. Replace fighter with the class's identifier, found in the class item's details."
+        },
+        "scale": {
+          "Name": "Class scale value",
+          "Hint": "Shows a value that grows with level, such as Sneak Attack dice. Write the class's identifier, a dot, and the scale value's identifier."
+        },
+        "currency": {
+          "Name": "Money carried",
+          "Hint": "Shows how much of a coin the creature has. Use pp, gp, ep, sp or cp."
+        },
+        "exhaustion": {
+          "Name": "Exhaustion level",
+          "Hint": "Shows the creature's exhaustion level, from 0 to 6."
+        },
+        "attunement": {
+          "Name": "Attuned items",
+          "Hint": "Shows how many items the character is attuned to. Use max instead of value for the limit."
+        },
+        "resource": {
+          "Name": "Sheet resource",
+          "Hint": "Shows one of the character's three resources: primary, secondary or tertiary. Use max instead of value for the total."
+        },
+        "lookupAny": {
+          "Name": "Any other value",
+          "Hint": "Shows any value of the creature. Replace path with the value's path. To see every path, select a token and run this in the F12 console: _token.actor.getRollData()"
+        },
+        "itemName": {
+          "Name": "Item name",
+          "Hint": "Shows the name of the item whose description it is in."
+        },
+        "itemUses": {
+          "Name": "Item uses",
+          "Hint": "Shows the item's remaining uses. Use max instead of value for the total."
+        },
+        "itemLevel": {
+          "Name": "Spell level as a number",
+          "Hint": "Shows the spell's level as a number. Only for spells."
+        },
+        "labelLevel": {
+          "Name": "Spell level as text",
+          "Hint": "Shows the spell's level as text, such as \"1st Level\". Only for spells."
+        },
+        "labelSchool": {
+          "Name": "Spell school name",
+          "Hint": "Shows the spell's school. Only for spells."
+        },
+        "labelActivation": {
+          "Name": "Casting time",
+          "Hint": "Shows the spell's casting time, such as \"Action\". On other items, add activity= and the ID of the activity."
+        },
+        "labelDuration": {
+          "Name": "Duration",
+          "Hint": "Shows the spell's duration, such as \"1 minute\". On other items, add activity= and the ID of the activity."
+        },
+        "labelRange": {
+          "Name": "Range",
+          "Hint": "Shows the spell's range, such as \"120 feet\". On other items, add activity= and the ID of the activity."
+        },
+        "labelTemplate": {
+          "Name": "Area",
+          "Hint": "Shows the spell's area, such as \"20-foot Sphere\". On other items, add activity= and the ID of the activity."
+        },
+        "labelAffects": {
+          "Name": "Targets",
+          "Hint": "Shows who the spell affects, such as \"each creature\". On other items, add activity= and the ID of the activity."
+        },
+        "activitySaveDc": {
+          "Name": "Save DC of an activity",
+          "Hint": "Shows the save DC of an activity of this item. Replace ID with the activity's ID, copied from the header of the activity's window."
+        },
+        "activityToHit": {
+          "Name": "Attack bonus of an activity",
+          "Hint": "Shows the attack bonus of an attack activity of this item as plain text, without a roll button. Replace ID with the activity's ID."
+        },
+        "uuid": {
+          "Name": "Link to a document",
+          "Hint": "A link that opens an actor, item, scene, journal, table and so on. Dragging the document into the text writes this for you. Leave out {Name} to always show its current name."
+        },
+        "uuidCompendium": {
+          "Name": "Link to a compendium entry",
+          "Hint": "A link to something inside a compendium, which does not need to be imported. The easiest way is to drag the entry from the compendium into the text."
+        },
+        "uuidSection": {
+          "Name": "Link to a journal section",
+          "Hint": "Opens a journal page at one heading. Dragging the heading from the journal's sidebar into the text writes this for you."
+        },
+        "uuidMacro": {
+          "Name": "Macro button",
+          "Hint": "A link that runs the macro when clicked. Replace ID with the macro's ID, or drag the macro into the text."
+        },
+        "embed": {
+          "Name": "Embed a document",
+          "Hint": "Shows the content of a journal page, item, actor or table inside this text. Drag the document in to create a link, then change @UUID to @Embed."
+        },
+        "embedInline": {
+          "Name": "Embed without a frame",
+          "Hint": "Shows only the content, with no caption, source link or frame around it."
+        },
+        "embedOptions": {
+          "Name": "Embed with caption options",
+          "Hint": "caption=false hides the caption, cite=false hides the link to the source, and captionPosition=top puts the caption above. Use the ones you need."
+        },
+        "embedNameStyle": {
+          "Name": "Embed with the name as a title",
+          "Hint": "Shows the name of an actor, item or activity as a heading above the text (h1 to h6), or at the start of the first paragraph with nameStyle=inline."
+        },
+        "embedStatblock": {
+          "Name": "NPC stat block",
+          "Hint": "Shows the NPC's complete stat block. Add classes=\"double-column\" for two columns, or rules=2014 for the old layout."
+        },
+        "embedSpell": {
+          "Name": "Spell with details",
+          "Hint": "Shows the spell with its level, school, casting time, range, components and duration above the description."
+        },
+        "embedActivity": {
+          "Name": "Embed an activity of this item",
+          "Hint": "Shows the description of one of this item's activities. Replace ID with the activity's ID. It keeps working when the item is copied."
+        },
+        "embedTable": {
+          "Name": "Rollable table",
+          "Hint": "Shows the table with a button to roll on it. Without rollable, it only shows the table."
+        },
+        "embedTableLabels": {
+          "Name": "Table with custom headers",
+          "Hint": "Changes the headers of the table's two columns. Add description to show the table's description too."
+        },
+        "embedSpellList": {
+          "Name": "Spell list",
+          "Hint": "Shows a spell list journal page as a table. grouping can be none, alphabetical, level or school. Leave out table for a plain list."
+        }
+      }
     }
   }
 }

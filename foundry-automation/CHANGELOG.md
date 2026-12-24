@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Text Commands window: every Foundry and dnd5e text command by category, with search, descriptions and examples. Click one to insert it where you are typing. Opens with F8 (changeable in *Configure Controls*) or the new button in the text editor's toolbar.
+
 ## 0.6.0
 
 - Weapon Mastery: attacks with a mastered weapon post a chat reminder with a button that applies the mastery (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex). *Weapon Mastery reminders* setting, on by default.

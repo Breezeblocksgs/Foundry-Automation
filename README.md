@@ -22,6 +22,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Weapon Mastery** — attacks with a mastered weapon post a reminder in chat, with a button that applies the mastery. All eight 2024 masteries are covered.
 - **Weapon Mastery for NPCs** — choose an NPC's masteries on its sheet, the same way as its vulnerabilities.
 - **Saves stay with the players** — a mastery that needs a save asks for it in chat; nothing is rolled for them.
+- **Text Commands window** — press F8 while editing a text to search every command, such as `[[/attack extended]]`, and insert it with a click.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -87,6 +88,14 @@ For Topple, the attacker's button posts a second message with **Roll Constitutio
 **Weapon Mastery for NPCs (GM)**
 Open the NPC sheet in edit mode, click the cog next to **Weapon Mastery** in the sidebar and choose its masteries. They work with any of its weapons that have that mastery: each weapon's own mastery is set in the weapon's **Details** tab. Natural attacks may have none. Outside edit mode the section only shows when the NPC has masteries.
 
+**Text Commands**
+While editing a description, journal or other text, press **F8** or click the **</>** button in the editor's toolbar. The window lists the text commands of Foundry and dnd5e by category:
+- **Click a name** to insert the command where you were typing. Selected text is replaced. The window stays open for the next one.
+- **Click the arrow** to see what the command does, how to use it and an example.
+- **Search** by name, code or description.
+
+Replace placeholders such as `ID` after inserting. To change the key, go to **Configure Controls → Foundry Automation**. Inside a text, a key that types a character only works together with Ctrl or Alt.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -96,7 +105,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, and the Text Commands window, on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 

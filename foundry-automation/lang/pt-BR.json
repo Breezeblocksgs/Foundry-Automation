@@ -105,6 +105,664 @@
       "Add": "Adicionar ação",
       "Affects": "Afeta: {mode}. Definido em Ativação › Alvo (Si mesmo, ou qualquer outro para criaturas alvo).",
       "Delete": "Remover ação"
+    },
+    "Commands": {
+      "Title": "Comandos de Texto",
+      "Open": "Comandos de Texto",
+      "KeyHint": "Abre ou fecha a janela que lista os comandos de texto e os insere onde você está digitando.",
+      "Search": "Buscar comandos",
+      "Example": "Exemplo",
+      "Empty": "Nenhum comando encontrado.",
+      "NoTarget": "Clique primeiro dentro de um texto que você está editando e depois escolha o comando.",
+      "Category": {
+        "rolls": "Rolagens de Dados",
+        "dice": "Modificadores de Dados",
+        "attack": "Ataque, Dano e Cura",
+        "check": "Testes e Salvaguardas",
+        "item": "Itens e Recompensas",
+        "reference": "Referências de Regras",
+        "lookup": "Valores da Criatura",
+        "itemLookup": "Valores de Itens e Atividades",
+        "link": "Links e Conteúdo Incorporado"
+      },
+      "List": {
+        "rollButton": {
+          "Name": "Botão de rolagem",
+          "Hint": "Mostra a fórmula como um botão. Cada clique faz uma nova rolagem no chat. Escreva qualquer fórmula de dados depois de /roll."
+        },
+        "rollImmediate": {
+          "Name": "Rolagem imediata",
+          "Hint": "Rola sozinho e mostra só o resultado. Em descrições e diários, rola de novo toda vez que o texto é exibido, então funciona melhor em mensagens de chat."
+        },
+        "rollLabel": {
+          "Name": "Botão de rolagem com texto próprio",
+          "Hint": "Mostra o seu texto no botão em vez da fórmula. Escreva o texto entre as chaves. O texto próprio também funciona na maioria dos outros comandos."
+        },
+        "rollFlavor": {
+          "Name": "Rolagem com descrição",
+          "Hint": "Adiciona uma descrição à mensagem da rolagem no chat. Escreva-a depois do sinal #."
+        },
+        "rollDiceFlavor": {
+          "Name": "Rolagem com dados nomeados",
+          "Hint": "Dá um nome a cada parte da rolagem, visível ao expandir a rolagem no chat. Escreva o nome entre colchetes logo depois dos dados."
+        },
+        "rollData": {
+          "Name": "Rolagem com valor do personagem",
+          "Hint": "Usa um valor da criatura na fórmula. Escreva @ e o caminho do valor; os caminhos estão na categoria Valores da Criatura."
+        },
+        "rollParenthesis": {
+          "Name": "Quantidade variável de dados",
+          "Hint": "O que está entre parênteses é calculado primeiro, então a quantidade de dados ou de faces pode ser um valor ou outra rolagem."
+        },
+        "rollMath": {
+          "Name": "Rolagem com funções matemáticas",
+          "Hint": "Aplica uma função matemática à rolagem. Disponíveis: floor (arredonda para baixo), ceil (arredonda para cima), round, abs (sem sinal negativo), min e max."
+        },
+        "rollPool": {
+          "Name": "Conjunto de rolagens",
+          "Hint": "Rola várias fórmulas e as combina. Separe-as com vírgulas entre chaves; kh mantém o maior total e kl o menor."
+        },
+        "rollPublic": {
+          "Name": "Rolagem pública",
+          "Hint": "Um botão de rolagem cujo resultado todos veem, seja qual for o modo de rolagem escolhido no chat."
+        },
+        "rollGm": {
+          "Name": "Rolagem para o Mestre",
+          "Hint": "Um botão de rolagem cujo resultado só o Mestre e quem clicou podem ver."
+        },
+        "rollBlind": {
+          "Name": "Rolagem às cegas",
+          "Hint": "Um botão de rolagem cujo resultado só o Mestre vê. Nem o jogador que clicou consegue ver."
+        },
+        "rollSelf": {
+          "Name": "Rolagem para si mesmo",
+          "Hint": "Um botão de rolagem cujo resultado só quem clicou pode ver."
+        },
+        "diceAdv": {
+          "Name": "Vantagem",
+          "Hint": "Rola os dados duas vezes e mantém o maior resultado. Escreva adv logo depois dos dados. Um número acrescenta rolagens: 1d20adv2 rola três vezes."
+        },
+        "diceDis": {
+          "Name": "Desvantagem",
+          "Hint": "Rola os dados duas vezes e mantém o menor resultado. Escreva dis logo depois dos dados."
+        },
+        "diceKh": {
+          "Name": "Manter os maiores",
+          "Hint": "Mantém só os dados mais altos. O número depois de kh é quantos manter; sem ele, mantém um."
+        },
+        "diceKl": {
+          "Name": "Manter os menores",
+          "Hint": "Mantém só os dados mais baixos. O número depois de kl é quantos manter; sem ele, mantém um."
+        },
+        "diceDh": {
+          "Name": "Descartar os maiores",
+          "Hint": "Descarta os dados mais altos. O número depois de dh é quantos descartar; sem ele, descarta um."
+        },
+        "diceDl": {
+          "Name": "Descartar os menores",
+          "Hint": "Descarta os dados mais baixos. O número depois de dl é quantos descartar; sem ele, descarta um."
+        },
+        "diceR": {
+          "Name": "Rolar novamente uma vez",
+          "Hint": "Rola de novo, uma vez, cada dado que cumpre a condição e mantém o novo resultado. Escreva um número ou uma comparação (=, <, <=, >, >=) depois de r."
+        },
+        "diceRr": {
+          "Name": "Rolar novamente até deixar de cumprir",
+          "Hint": "Rola de novo cada dado que cumpre a condição, repetidamente, até deixar de cumprir. Escreva um número ou uma comparação depois de rr."
+        },
+        "diceX": {
+          "Name": "Dados explosivos",
+          "Hint": "Rola mais um dado para cada dado que cumpre a condição, e os novos também podem explodir. Sem condição, explode a maior face."
+        },
+        "diceXo": {
+          "Name": "Explodir uma vez",
+          "Hint": "Como os dados explosivos, mas os dados extras não explodem de novo."
+        },
+        "diceXn": {
+          "Name": "Explodir um número limitado de vezes",
+          "Hint": "Dados explosivos com limite. O número depois de x é o limite, e uma condição completa, como =6 ou >=9, precisa vir em seguida."
+        },
+        "diceMin": {
+          "Name": "Mínimo por dado",
+          "Hint": "Qualquer dado abaixo do número conta como esse número."
+        },
+        "diceMax": {
+          "Name": "Máximo por dado",
+          "Hint": "Qualquer dado acima do número conta como esse número."
+        },
+        "diceCs": {
+          "Name": "Contar sucessos",
+          "Hint": "Mostra quantos dados cumprem a condição em vez de somá-los."
+        },
+        "diceCf": {
+          "Name": "Contar falhas",
+          "Hint": "Mostra quantos dados cumprem a condição de falha em vez de somá-los."
+        },
+        "diceDf": {
+          "Name": "Deduzir falhas",
+          "Hint": "Cada dado que cumpre a condição tira 1 do resultado. Normalmente vem depois de cs, para subtrair falhas dos sucessos."
+        },
+        "diceSf": {
+          "Name": "Subtrair dados falhos",
+          "Hint": "O valor de cada dado que cumpre a condição é subtraído em vez de somado."
+        },
+        "diceMs": {
+          "Name": "Margem de sucesso",
+          "Hint": "Subtrai o número alvo dos dados, mostrando por quanto a rolagem passou ou falhou."
+        },
+        "diceEven": {
+          "Name": "Contar dados pares",
+          "Hint": "Mostra quantos dados deram um número par."
+        },
+        "diceOdd": {
+          "Name": "Contar dados ímpares",
+          "Hint": "Mostra quantos dados deram um número ímpar."
+        },
+        "diceCoin": {
+          "Name": "Jogar moedas",
+          "Hint": "Joga moedas e conta as caras. O número antes de dc é quantas. Acrescente c1 para contar caras ou c0 para contar coroas."
+        },
+        "diceFate": {
+          "Name": "Dados Fate",
+          "Hint": "Rola dados Fate/Fudge, com faces de mais, menos ou vazias. O número antes de df é quantos."
+        },
+        "attack": {
+          "Name": "Rolagem de ataque do item",
+          "Hint": "Mostra o bônus de ataque como um botão que rola o ataque. Use na descrição de um item que tenha uma atividade de ataque; o bônus acompanha o dono do item."
+        },
+        "attackExtended": {
+          "Name": "Linha de ataque completa",
+          "Hint": "Escreve a linha de ataque completa de uma ficha de monstro, como \"Rolagem de Ataque Corpo a Corpo: +5, alcance 5 pés\". Use na descrição de um item que tenha uma atividade de ataque."
+        },
+        "attackBonus": {
+          "Name": "Ataque com bônus fixo",
+          "Hint": "Um botão de ataque com o bônus que você escrever. Não precisa de item, então serve para armadilhas e diários."
+        },
+        "attackMode": {
+          "Name": "Ataque em um modo específico",
+          "Hint": "Rola o ataque do item em um modo: oneHanded, twoHanded, offhand, ranged, thrown ou thrown-offhand. A arma precisa permitir esse modo."
+        },
+        "attackActivity": {
+          "Name": "Ataque de uma atividade específica",
+          "Hint": "Para itens com mais de um ataque. Troque ID pelo ID da atividade, copiado no botão do cabeçalho da janela da atividade."
+        },
+        "damage": {
+          "Name": "Dano do item",
+          "Hint": "Mostra o dano do item como um botão que o rola. Use na descrição de um item com uma atividade de ataque, dano ou salvaguarda."
+        },
+        "damageAverage": {
+          "Name": "Dano médio do item",
+          "Hint": "Mostra o dano médio do item seguido dos dados, como \"7 (2d6) de fogo\". Clicar nos dados faz a rolagem."
+        },
+        "damageExtended": {
+          "Name": "Linha de dano completa",
+          "Hint": "Escreve a linha \"Acerto: 7 (2d6) de dano de fogo\" de uma ficha de monstro. Normalmente vem logo depois da linha de ataque completa."
+        },
+        "damageFormula": {
+          "Name": "Dano com fórmula",
+          "Hint": "Um botão de dano com os dados e o tipo que você escolher. Tipos: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing, thunder."
+        },
+        "damageFormulaAverage": {
+          "Name": "Fórmula de dano com média",
+          "Hint": "Igual ao dano com fórmula, mostrando antes a média: \"7 (2d6) de fogo\". Escreva average=5 para mostrar um número seu."
+        },
+        "damageLong": {
+          "Name": "Dano com a palavra \"dano\"",
+          "Hint": "Acrescenta a palavra \"dano\" ao texto, então você não precisa escrevê-la."
+        },
+        "damageModifier": {
+          "Name": "Dano com modificador de atributo",
+          "Hint": "Soma ao dano um valor do dono do item. Use str, dex, con, int, wis ou cha."
+        },
+        "damageChoice": {
+          "Name": "Dano com escolha de tipo",
+          "Hint": "Quem rola escolhe um dos tipos de dano na janela de rolagem. Liste os tipos separados por espaços."
+        },
+        "damageMultiple": {
+          "Name": "Vários danos em uma rolagem",
+          "Hint": "Rola danos diferentes juntos, cada um com seu tipo. Separe-os com &."
+        },
+        "damageMode": {
+          "Name": "Dano em um modo específico",
+          "Hint": "Mostra o dano do item em um modo de ataque, como twoHanded para armas Versáteis. Modos: oneHanded, twoHanded, offhand, ranged, thrown, thrown-offhand."
+        },
+        "damageActivity": {
+          "Name": "Dano de uma atividade específica",
+          "Hint": "Para itens com mais de uma atividade de dano. Troque ID pelo ID da atividade, copiado no cabeçalho da janela da atividade."
+        },
+        "heal": {
+          "Name": "Cura do item",
+          "Hint": "Mostra a cura do item como um botão que a rola. Use na descrição de um item com uma atividade de cura."
+        },
+        "healFormula": {
+          "Name": "Cura com fórmula",
+          "Hint": "Um botão de cura com os dados que você escolher. Acrescente average para mostrar antes a média."
+        },
+        "healTemp": {
+          "Name": "Pontos de vida temporários",
+          "Hint": "Um botão que dá pontos de vida temporários. Escreva um número ou dados antes de temp."
+        },
+        "healMaximum": {
+          "Name": "Máximo de pontos de vida",
+          "Hint": "Um botão que altera o máximo de pontos de vida em vez dos pontos atuais. Escreva um número ou dados antes de type."
+        },
+        "check": {
+          "Name": "Teste de atributo",
+          "Hint": "Um botão que rola um teste de atributo com o personagem de quem clica. Atributos: str, dex, con, int, wis, cha."
+        },
+        "checkDc": {
+          "Name": "Teste de atributo com CD",
+          "Hint": "Igual ao teste de atributo, com uma CD. A CD aparece no texto, e o chat marca a rolagem como sucesso ou falha."
+        },
+        "checkLong": {
+          "Name": "Teste com a palavra \"teste\"",
+          "Hint": "Acrescenta a palavra \"teste\" ao texto, como em \"teste de Destreza CD 15\". Também funciona com perícias e ferramentas."
+        },
+        "checkFormulaDc": {
+          "Name": "Teste com CD calculada",
+          "Hint": "A CD vem do dono do item. @abilities.con.dc é 8 + proficiência + modificador de Constituição. Use aspas se a fórmula tiver espaços. Dados não são permitidos."
+        },
+        "checkActivity": {
+          "Name": "Teste do item",
+          "Hint": "Usa o atributo, a perícia e a CD da atividade de teste do item. Para uma específica, escreva activity= e o ID dela."
+        },
+        "skill": {
+          "Name": "Teste de perícia",
+          "Hint": "Um botão que rola um teste de perícia. Perícias: acrobatics, animalHandling, arcana, athletics, deception, history, insight, intimidation, investigation, medicine, nature, perception, performance, persuasion, religion, sleightOfHand, stealth, survival."
+        },
+        "skillDc": {
+          "Name": "Teste de perícia com CD",
+          "Hint": "Igual ao teste de perícia, com uma CD que aparece no texto e é conferida no chat."
+        },
+        "skillAbility": {
+          "Name": "Teste de perícia com outro atributo",
+          "Hint": "Rola a perícia com o atributo que você escrever em vez do habitual."
+        },
+        "skillChoice": {
+          "Name": "Escolha de perícias",
+          "Hint": "Oferece mais de uma perícia para o mesmo teste, cada uma com seu botão. Liste as perícias separadas por espaços."
+        },
+        "skillPassive": {
+          "Name": "Valor passivo",
+          "Hint": "Mostra um valor passivo com CD em vez de uma rolagem. A dica de tela compara com os membros do grupo principal."
+        },
+        "tool": {
+          "Name": "Teste de ferramenta",
+          "Hint": "Um botão que rola um teste de ferramenta. Alguns IDs de ferramentas: thief, disg, forg, herb, pois, navg, alchemist, brewer, cook, jeweler, smith, tinker, lute, dice, card."
+        },
+        "skillTool": {
+          "Name": "Teste de perícia com ferramenta",
+          "Hint": "Rola um teste de perícia usando uma ferramenta. Nas regras de 2024, ser proficiente nas duas dá Vantagem. skill recebe o código de três letras, como slt ou sur."
+        },
+        "save": {
+          "Name": "Salvaguarda",
+          "Hint": "Um botão que rola uma salvaguarda com o personagem de quem clica. Atributos: str, dex, con, int, wis, cha."
+        },
+        "saveDc": {
+          "Name": "Salvaguarda com CD",
+          "Hint": "Igual à salvaguarda, com uma CD que aparece no texto e é conferida no chat."
+        },
+        "saveLong": {
+          "Name": "Salvaguarda com o texto completo",
+          "Hint": "Escreve a frase inteira, como em \"salvaguarda de Destreza CD 15\"."
+        },
+        "saveFormulaDc": {
+          "Name": "Salvaguarda com CD calculada",
+          "Hint": "A CD vem do dono do item. Use @abilities.con.dc para a CD de uma característica ou @attributes.spell.dc para a CD de magia."
+        },
+        "saveChoice": {
+          "Name": "Escolha de salvaguardas",
+          "Hint": "Oferece mais de um atributo para a mesma salvaguarda. Liste-os separados por espaços."
+        },
+        "saveItem": {
+          "Name": "Salvaguarda do item",
+          "Hint": "Usa o atributo e a CD da atividade de salvaguarda do item. Use na descrição desse item."
+        },
+        "saveActivity": {
+          "Name": "Salvaguarda de uma atividade específica",
+          "Hint": "Para itens com mais de uma atividade de salvaguarda. Troque ID pelo ID da atividade, copiado no cabeçalho da janela da atividade."
+        },
+        "concentration": {
+          "Name": "Salvaguarda de concentração",
+          "Hint": "Um botão que rola uma salvaguarda para manter a Concentração. O número é a CD e é opcional."
+        },
+        "concentrationAbility": {
+          "Name": "Concentração com outro atributo",
+          "Hint": "Rola a salvaguarda de concentração com um atributo diferente de Constituição."
+        },
+        "item": {
+          "Name": "Usar um item pelo nome",
+          "Hint": "Um botão que usa o item com esse nome, do token selecionado ou do seu personagem. O nome precisa ser idêntico."
+        },
+        "itemActivity": {
+          "Name": "Usar uma atividade de um item",
+          "Hint": "Usa essa atividade diretamente, sem perguntar qual. Use aspas se o nome da atividade tiver espaços."
+        },
+        "itemSelf": {
+          "Name": "Usar este item",
+          "Hint": "Um botão que usa o próprio item em cuja descrição ele está."
+        },
+        "itemRelative": {
+          "Name": "Usar um item pelo ID",
+          "Hint": "Usa outro item da mesma criatura, mesmo que ele mude de nome. Troque ID pelo ID do item, copiado no cabeçalho da janela do item."
+        },
+        "itemUuid": {
+          "Name": "Usar o item de uma criatura específica",
+          "Hint": "Usa sempre o item daquela criatura, seja qual for o token selecionado. Substitua pelo UUID do item, copiado no cabeçalho da janela do item."
+        },
+        "award": {
+          "Name": "Conceder moedas",
+          "Hint": "Mostra a quantia e um botão para o Mestre distribuí-la. Códigos: pp, gp, ep, sp, cp. A quantia pode ser em dados. O total é dividido entre os personagens."
+        },
+        "awardXp": {
+          "Name": "Conceder experiência",
+          "Hint": "Mostra o XP e um botão para o Mestre distribuí-lo. Pode ser combinado com moedas."
+        },
+        "awardEach": {
+          "Name": "Recompensa para cada personagem",
+          "Hint": "Cada personagem recebe a quantia inteira em vez de uma parte."
+        },
+        "awardParty": {
+          "Name": "Recompensa para o grupo",
+          "Hint": "Envia a recompensa direto para a ficha do grupo principal, sem abrir a janela."
+        },
+        "refCondition": {
+          "Name": "Condição",
+          "Hint": "Cria um link para a condição, com as regras na dica de tela e um botão que a aplica aos tokens selecionados. IDs: blinded, charmed, deafened, exhaustion, frightened, grappled, incapacitated, invisible, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious."
+        },
+        "refConditionNoApply": {
+          "Name": "Condição sem o botão de aplicar",
+          "Hint": "Cria um link para a condição com a dica de tela, mas sem o botão que a aplica. Use os mesmos IDs de Condição."
+        },
+        "refRule": {
+          "Name": "Regra",
+          "Hint": "Cria um link para uma regra, com o texto na dica de tela. Algumas regras: Heroic Inspiration, Falling, Suffocating, Bright Light, Dim Light, Darkness, Blindsight, Darkvision, Tremorsense, Truesight, Surprise, Dash, Disengage, Dodge, Hide, Grappling, Half Cover, Total Cover, Short Rest, Long Rest, Attunement."
+        },
+        "refAbility": {
+          "Name": "Atributo",
+          "Hint": "Cria um link para as regras de um atributo: strength, dexterity, constitution, intelligence, wisdom ou charisma."
+        },
+        "refSkill": {
+          "Name": "Perícia",
+          "Hint": "Cria um link para as regras de uma perícia. Use os nomes do comando Teste de perícia."
+        },
+        "refDamage": {
+          "Name": "Tipo de dano",
+          "Hint": "Cria um link para um tipo de dano: acid, bludgeoning, cold, fire, force, lightning, necrotic, piercing, poison, psychic, radiant, slashing ou thunder."
+        },
+        "refCreature": {
+          "Name": "Tipo de criatura",
+          "Hint": "Cria um link para um tipo de criatura: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant ou undead."
+        },
+        "refArea": {
+          "Name": "Área de efeito",
+          "Hint": "Cria um link para um formato de área: cone, cube, line, sphere e outros que o sistema define."
+        },
+        "refSchool": {
+          "Name": "Escola de magia",
+          "Hint": "Cria um link para uma escola: abjuration, conjuration, divination, enchantment, evocation, illusion, necromancy ou transmutation."
+        },
+        "refComponent": {
+          "Name": "Componente ou marcador de magia",
+          "Hint": "Cria um link para verbal, somatic, material, concentration ou ritual."
+        },
+        "refMastery": {
+          "Name": "Maestria em arma",
+          "Hint": "Cria um link para uma maestria em arma: cleave, graze, nick, push, sap, slow, topple ou vex."
+        },
+        "refLabel": {
+          "Name": "Referência com texto próprio",
+          "Hint": "Mostra o seu texto em vez do nome da regra. Escreva-o entre as chaves."
+        },
+        "language": {
+          "Name": "Idioma",
+          "Hint": "Mostra um idioma, com uma dica de tela que lista quem do grupo o entende. Alguns IDs: common, sign, draconic, dwarvish, elvish, giant, gnomish, goblin, halfling, orc, abyssal, celestial, deep, druidic, infernal, primordial, sylvan, cant, undercommon."
+        },
+        "name": {
+          "Name": "Nome da criatura",
+          "Hint": "Mostra o nome da criatura dona do texto, então uma característica copiada sempre fica com o nome certo."
+        },
+        "nameLowercase": {
+          "Name": "Nome da criatura em minúsculas",
+          "Hint": "Mostra o nome em minúsculas, como em \"o dragão branco adulto\". lowercase funciona com qualquer lookup."
+        },
+        "nameUppercase": {
+          "Name": "Nome da criatura em maiúsculas",
+          "Hint": "Mostra o nome em letras maiúsculas. uppercase funciona com qualquer lookup."
+        },
+        "nameCapitalize": {
+          "Name": "Nome da criatura com inicial maiúscula",
+          "Hint": "Deixa a primeira letra maiúscula. capitalize funciona com qualquer lookup."
+        },
+        "lookupFallback": {
+          "Name": "Valor com texto alternativo",
+          "Hint": "Mostra o texto entre as chaves quando o valor não existe, como em um item sem dono."
+        },
+        "hpValue": {
+          "Name": "Pontos de vida atuais",
+          "Hint": "Mostra os pontos de vida atuais da criatura, sem contar os temporários."
+        },
+        "hpMax": {
+          "Name": "Pontos de vida máximos",
+          "Hint": "Mostra o máximo de pontos de vida da criatura."
+        },
+        "hpTemp": {
+          "Name": "Pontos de vida temporários atuais",
+          "Hint": "Mostra os pontos de vida temporários da criatura. Acrescente um texto alternativo, como {0}, para quando não houver nenhum."
+        },
+        "hitDice": {
+          "Name": "Dados de Vida",
+          "Hint": "Mostra os Dados de Vida restantes. Use hd.max para o total."
+        },
+        "ac": {
+          "Name": "Classe de Armadura",
+          "Hint": "Mostra a Classe de Armadura final da criatura."
+        },
+        "initiative": {
+          "Name": "Iniciativa",
+          "Hint": "Mostra o modificador final de iniciativa da criatura."
+        },
+        "speed": {
+          "Name": "Deslocamento",
+          "Hint": "Mostra um deslocamento da criatura. Troque walk por burrow, climb, fly ou swim para os outros."
+        },
+        "senses": {
+          "Name": "Sentidos",
+          "Hint": "Mostra o alcance de um sentido. Troque darkvision por blindsight, tremorsense ou truesight para os outros."
+        },
+        "proficiency": {
+          "Name": "Bônus de Proficiência",
+          "Hint": "Mostra o Bônus de Proficiência da criatura."
+        },
+        "abilityValue": {
+          "Name": "Valor de atributo",
+          "Hint": "Mostra o valor de um atributo. Use str, dex, con, int, wis ou cha."
+        },
+        "abilityMod": {
+          "Name": "Modificador de atributo",
+          "Hint": "Mostra o modificador de um atributo. Use str, dex, con, int, wis ou cha."
+        },
+        "abilitySave": {
+          "Name": "Modificador de salvaguarda",
+          "Hint": "Mostra o modificador que a criatura soma a uma salvaguarda. Use str, dex, con, int, wis ou cha."
+        },
+        "abilityDc": {
+          "Name": "CD de característica por atributo",
+          "Hint": "Mostra 8 + proficiência + modificador do atributo. Use str, dex, con, int, wis ou cha."
+        },
+        "skillPassiveValue": {
+          "Name": "Valor passivo de perícia",
+          "Hint": "Mostra o valor passivo de uma perícia. Códigos: acr, ani, arc, ath, dec, his, ins, itm, inv, med, nat, prc, prf, per, rel, slt, ste, sur."
+        },
+        "skillTotal": {
+          "Name": "Modificador de perícia",
+          "Hint": "Mostra o modificador total de uma perícia. Use os mesmos códigos de Valor passivo de perícia."
+        },
+        "spellDc": {
+          "Name": "CD de magia",
+          "Hint": "Mostra a CD de magia da criatura, pelo atributo de conjuração dela."
+        },
+        "spellAttack": {
+          "Name": "Bônus de ataque mágico",
+          "Hint": "Mostra o bônus de ataque mágico da criatura."
+        },
+        "spellMod": {
+          "Name": "Modificador do atributo de conjuração",
+          "Hint": "Mostra o modificador do atributo de conjuração da criatura."
+        },
+        "spellSlots": {
+          "Name": "Espaços de magia",
+          "Hint": "Mostra os espaços de magia restantes de um nível. Use de spell1 a spell9, ou pact para Magia de Pacto. Use max em vez de value para o total."
+        },
+        "creatureType": {
+          "Name": "Tipo da criatura dona do texto",
+          "Hint": "Mostra o tipo da criatura, como Dragão ou Humanoide."
+        },
+        "level": {
+          "Name": "Nível do personagem",
+          "Hint": "Mostra o nível total do personagem. Para PdMs, use Nível de Desafio."
+        },
+        "cr": {
+          "Name": "Nível de Desafio",
+          "Hint": "Mostra o Nível de Desafio do PdM."
+        },
+        "xp": {
+          "Name": "Pontos de experiência",
+          "Hint": "Mostra o XP total de um personagem ou quanto XP um PdM vale."
+        },
+        "classLevel": {
+          "Name": "Nível em uma classe",
+          "Hint": "Mostra o nível do personagem em uma classe. Troque fighter pelo identificador da classe, que está nos detalhes do item da classe."
+        },
+        "scale": {
+          "Name": "Valor de escala da classe",
+          "Hint": "Mostra um valor que cresce com o nível, como os dados de Ataque Furtivo. Escreva o identificador da classe, um ponto e o identificador do valor de escala."
+        },
+        "currency": {
+          "Name": "Dinheiro carregado",
+          "Hint": "Mostra quanto de uma moeda a criatura tem. Use pp, gp, ep, sp ou cp."
+        },
+        "exhaustion": {
+          "Name": "Nível de exaustão",
+          "Hint": "Mostra o nível de exaustão da criatura, de 0 a 6."
+        },
+        "attunement": {
+          "Name": "Itens sintonizados",
+          "Hint": "Mostra com quantos itens o personagem está sintonizado. Use max em vez de value para o limite."
+        },
+        "resource": {
+          "Name": "Recurso da ficha",
+          "Hint": "Mostra um dos três recursos do personagem: primary, secondary ou tertiary. Use max em vez de value para o total."
+        },
+        "lookupAny": {
+          "Name": "Qualquer outro valor",
+          "Hint": "Mostra qualquer valor da criatura. Troque path pelo caminho do valor. Para ver todos os caminhos, selecione um token e execute no console (F12): _token.actor.getRollData()"
+        },
+        "itemName": {
+          "Name": "Nome do item",
+          "Hint": "Mostra o nome do item em cuja descrição ele está."
+        },
+        "itemUses": {
+          "Name": "Usos do item",
+          "Hint": "Mostra os usos restantes do item. Use max em vez de value para o total."
+        },
+        "itemLevel": {
+          "Name": "Nível da magia em número",
+          "Hint": "Mostra o nível da magia em número. Só para magias."
+        },
+        "labelLevel": {
+          "Name": "Nível da magia em texto",
+          "Hint": "Mostra o nível da magia em texto, como \"1º Nível\". Só para magias."
+        },
+        "labelSchool": {
+          "Name": "Nome da escola da magia",
+          "Hint": "Mostra a escola da magia. Só para magias."
+        },
+        "labelActivation": {
+          "Name": "Tempo de conjuração",
+          "Hint": "Mostra o tempo de conjuração da magia, como \"Ação\". Em outros itens, acrescente activity= e o ID da atividade."
+        },
+        "labelDuration": {
+          "Name": "Duração",
+          "Hint": "Mostra a duração da magia, como \"1 minuto\". Em outros itens, acrescente activity= e o ID da atividade."
+        },
+        "labelRange": {
+          "Name": "Alcance",
+          "Hint": "Mostra o alcance da magia, como \"120 pés\". Em outros itens, acrescente activity= e o ID da atividade."
+        },
+        "labelTemplate": {
+          "Name": "Área",
+          "Hint": "Mostra a área da magia, como \"Esfera de 20 pés\". Em outros itens, acrescente activity= e o ID da atividade."
+        },
+        "labelAffects": {
+          "Name": "Alvos",
+          "Hint": "Mostra quem a magia afeta, como \"cada criatura\". Em outros itens, acrescente activity= e o ID da atividade."
+        },
+        "activitySaveDc": {
+          "Name": "CD de salvaguarda de uma atividade",
+          "Hint": "Mostra a CD de salvaguarda de uma atividade deste item. Troque ID pelo ID da atividade, copiado no cabeçalho da janela da atividade."
+        },
+        "activityToHit": {
+          "Name": "Bônus de ataque de uma atividade",
+          "Hint": "Mostra o bônus de ataque de uma atividade de ataque deste item como texto simples, sem botão de rolagem. Troque ID pelo ID da atividade."
+        },
+        "uuid": {
+          "Name": "Link para um documento",
+          "Hint": "Um link que abre um ator, item, cena, diário, tabela etc. Arrastar o documento para o texto escreve isto por você. Omita {Name} para mostrar sempre o nome atual."
+        },
+        "uuidCompendium": {
+          "Name": "Link para uma entrada de compêndio",
+          "Hint": "Um link para algo dentro de um compêndio, que não precisa ser importado. O jeito mais fácil é arrastar a entrada do compêndio para o texto."
+        },
+        "uuidSection": {
+          "Name": "Link para uma seção de diário",
+          "Hint": "Abre uma página de diário em um título. Arrastar o título da barra lateral do diário para o texto escreve isto por você."
+        },
+        "uuidMacro": {
+          "Name": "Botão de macro",
+          "Hint": "Um link que executa a macro ao ser clicado. Troque ID pelo ID da macro ou arraste a macro para o texto."
+        },
+        "embed": {
+          "Name": "Incorporar um documento",
+          "Hint": "Mostra o conteúdo de uma página de diário, item, ator ou tabela dentro deste texto. Arraste o documento para criar um link e troque @UUID por @Embed."
+        },
+        "embedInline": {
+          "Name": "Incorporar sem moldura",
+          "Hint": "Mostra só o conteúdo, sem legenda, link de origem ou moldura em volta."
+        },
+        "embedOptions": {
+          "Name": "Incorporar com opções de legenda",
+          "Hint": "caption=false esconde a legenda, cite=false esconde o link de origem e captionPosition=top põe a legenda em cima. Use as que precisar."
+        },
+        "embedNameStyle": {
+          "Name": "Incorporar com o nome como título",
+          "Hint": "Mostra o nome de um ator, item ou atividade como título acima do texto (de h1 a h6), ou no início do primeiro parágrafo com nameStyle=inline."
+        },
+        "embedStatblock": {
+          "Name": "Ficha de PdM",
+          "Hint": "Mostra a ficha completa do PdM. Acrescente classes=\"double-column\" para duas colunas ou rules=2014 para o formato antigo."
+        },
+        "embedSpell": {
+          "Name": "Magia com detalhes",
+          "Hint": "Mostra a magia com nível, escola, tempo de conjuração, alcance, componentes e duração acima da descrição."
+        },
+        "embedActivity": {
+          "Name": "Incorporar uma atividade deste item",
+          "Hint": "Mostra a descrição de uma das atividades deste item. Troque ID pelo ID da atividade. Continua funcionando quando o item é copiado."
+        },
+        "embedTable": {
+          "Name": "Tabela rolável",
+          "Hint": "Mostra a tabela com um botão para rolar nela. Sem rollable, só mostra a tabela."
+        },
+        "embedTableLabels": {
+          "Name": "Tabela com cabeçalhos próprios",
+          "Hint": "Muda os cabeçalhos das duas colunas da tabela. Acrescente description para mostrar também a descrição da tabela."
+        },
+        "embedSpellList": {
+          "Name": "Lista de magias",
+          "Hint": "Mostra uma página de diário de lista de magias como tabela. grouping pode ser none, alphabetical, level ou school. Omita table para uma lista simples."
+        }
+      }
     }
   }
 }
