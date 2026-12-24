@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - Text Commands window: every Foundry and dnd5e text command by category, with search, descriptions and examples. Click one to insert it where you are typing. Opens with F8 (changeable in *Configure Controls*) or the new button in the text editor's toolbar.
 
