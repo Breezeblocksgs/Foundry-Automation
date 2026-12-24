@@ -5,15 +5,19 @@ import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
+import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
+import { registerTokenSoundUI } from "./ui/token-sound.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
   if (!game.settings.get(MODULE_ID, "enabled")) return;
   registerChangeLevel();
   registerCommandWindow();
+  registerTokenSounds();
+  registerTokenSoundUI();
 });
 
 Hooks.once("ready", () => {

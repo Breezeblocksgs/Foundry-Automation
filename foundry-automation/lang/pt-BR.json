@@ -763,6 +763,39 @@
           "Hint": "Mostra uma página de diário de lista de magias como tabela. grouping pode ser none, alphabetical, level ou school. Omita table para uma lista simples."
         }
       }
+    },
+    "Sound": {
+      "Tab": "Som",
+      "NoEffect": "Nenhum",
+      "Play": "Tocar Som",
+      "PlayTitle": "Tocar Som",
+      "PlayPrompt": "Tocar o som de {token} agora?",
+      "EnabledLabel": "Ativar Som",
+      "EnabledHint": "Torna este token uma fonte de som e mostra o botão Tocar Som no menu do botão direito e na ficha.",
+      "ContinuousLabel": "Tocar Continuamente",
+      "ContinuousHint": "Repete como um som ambiente colocado na cena, seguindo o token. Se desligado, o som só toca, uma vez, ao usar Tocar Som.",
+      "PathLabel": "Arquivo de Áudio",
+      "PathHint": "O som que este token faz.",
+      "RadiusLabel": "Raio",
+      "RadiusHint": "Até onde o som chega a partir do centro do token, na unidade de distância da cena.",
+      "VolumeLabel": "Volume Máximo",
+      "VolumeHint": "Volume no próprio token, ou em todo o raio sem Suavização de Volume.",
+      "EasingLabel": "Suavização de Volume",
+      "EasingHint": "O som fica mais baixo longe do token.",
+      "WallsLabel": "Limitado por Paredes",
+      "WallsHint": "Paredes que bloqueiam som o interrompem. Se desligado, o som as atravessa e pode ser abafado.",
+      "DarknessMinLabel": "Escuridão Mínima",
+      "DarknessMinHint": "Só repete enquanto a escuridão da cena for pelo menos esta. Tocar Som ignora este valor.",
+      "DarknessMaxLabel": "Escuridão Máxima",
+      "DarknessMaxHint": "Só repete enquanto a escuridão da cena for no máximo esta. Tocar Som ignora este valor.",
+      "BaseEffectLabel": "Efeito Base",
+      "BaseEffectHint": "Efeito aplicado ao som.",
+      "BaseEffectIntensityLabel": "Intensidade do Efeito Base",
+      "BaseEffectIntensityHint": "Força do efeito base.",
+      "MuffledEffectLabel": "Efeito Abafado",
+      "MuffledEffectHint": "Efeito aplicado quando há uma parede entre o ouvinte e o token. Requer Limitado por Paredes desligado.",
+      "MuffledEffectIntensityLabel": "Intensidade do Efeito Abafado",
+      "MuffledEffectIntensityHint": "Força do efeito abafado."
     }
   }
 }

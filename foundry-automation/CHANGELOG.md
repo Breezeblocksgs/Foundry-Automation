@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Sound on Demand: a *Sound* tab in the token settings (off by default) makes the token a source of sound, with the settings of an ambient sound. It follows the token as it moves.
+- *Play Sound* button on the right-click menu, token settings and actor sheet of tokens with a sound. It asks first, then plays the sound once for everyone who can hear it.
+- *Play Continuously* off keeps the token silent until the button is used.
+
 ## 0.7.0
 
 - Text Commands window: every Foundry and dnd5e text command by category, with search, descriptions and examples. Click one to insert it where you are typing. Opens with F8 (changeable in *Configure Controls*) or the new button in the text editor's toolbar.

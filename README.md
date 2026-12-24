@@ -23,6 +23,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Weapon Mastery for NPCs** — choose an NPC's masteries on its sheet, the same way as its vulnerabilities.
 - **Saves stay with the players** — a mastery that needs a save asks for it in chat; nothing is rolled for them.
 - **Text Commands window** — press F8 while editing a text to search every command, such as `[[/attack extended]]`, and insert it with a click.
+- **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -96,6 +97,13 @@ While editing a description, journal or other text, press **F8** or click the **
 
 Replace placeholders such as `ID` after inserting. To change the key, go to **Configure Controls → Foundry Automation**. Inside a text, a key that types a character only works together with Ctrl or Alt.
 
+**Sound on Demand**
+Open a token's settings, go to the **Sound** tab, turn on **Enable Sound** and choose an audio file. The other settings are those of Foundry's ambient sounds: radius, volume, easing, walls, darkness range and effects. The tab is also in the prototype token, so new tokens can start with a sound.
+- **Play Continuously** (on by default) loops the sound around the token, wherever it goes. Players hear it when their tokens are in the radius. A hidden token is silent.
+- **Play Sound**, the speaker button on the token's right-click menu, in its settings window and on its actor's sheet, asks for confirmation and plays the sound once. Any owner of the token can use it. The GM always hears it; players hear it if their tokens can. It works on hidden tokens and ignores the darkness range.
+
+For a sound that only plays on demand, turn **Play Continuously** off. Volume follows each user's *Ambient* slider.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -105,13 +113,13 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations, and the Text Commands window, on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, the Text Commands window and token sounds on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 
 ## Compatibility
 
-- **Foundry VTT**: v14 (verified for 14.371).
+- **Foundry VTT**: v14 (verified for 14.371). Continuous token sounds need 14.368 or newer.
 - **Game system**: D&D 5e 6.1.0 or newer (verified for 6.1.2).
 - Built on documented dnd5e activity hooks (`dnd5e.preUseActivity`, `dnd5e.postUseActivity`, `dnd5e.preRollAttackV2`), chat message hooks and sheet render hooks. The only core code wrapped is the *Change Level* region handler, in a way that works alongside Baileywiki Better Levels.
 - **Trust**: the GM relay only applies actions stored on the item, or the mastery of an attack the player rolled, for a player who owns that actor. Players can edit flags on items they own, so this assumes a trusted table.

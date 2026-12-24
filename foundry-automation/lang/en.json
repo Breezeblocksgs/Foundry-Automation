@@ -763,6 +763,39 @@
           "Hint": "Shows a spell list journal page as a table. grouping can be none, alphabetical, level or school. Leave out table for a plain list."
         }
       }
+    },
+    "Sound": {
+      "Tab": "Sound",
+      "NoEffect": "None",
+      "Play": "Play Sound",
+      "PlayTitle": "Play Sound",
+      "PlayPrompt": "Play the sound of {token} right now?",
+      "EnabledLabel": "Enable Sound",
+      "EnabledHint": "Make this token a source of sound, and show the Play Sound button on its right-click menu and sheet.",
+      "ContinuousLabel": "Play Continuously",
+      "ContinuousHint": "Loop like an ambient sound placed on the scene, following the token. If off, the sound only plays, once, when Play Sound is used.",
+      "PathLabel": "Audio File",
+      "PathHint": "The sound this token makes.",
+      "RadiusLabel": "Radius",
+      "RadiusHint": "How far the sound reaches from the token's center, in the scene's distance units.",
+      "VolumeLabel": "Maximum Volume",
+      "VolumeHint": "Volume at the token itself, or everywhere in the radius without Volume Easing.",
+      "EasingLabel": "Volume Easing",
+      "EasingHint": "The sound gets quieter further from the token.",
+      "WallsLabel": "Constrained by Walls",
+      "WallsHint": "Walls that block sound stop it. If off, the sound goes through them and can be muffled.",
+      "DarknessMinLabel": "Minimum Darkness",
+      "DarknessMinHint": "Only loops while the scene's darkness is at least this. Play Sound ignores it.",
+      "DarknessMaxLabel": "Maximum Darkness",
+      "DarknessMaxHint": "Only loops while the scene's darkness is at most this. Play Sound ignores it.",
+      "BaseEffectLabel": "Base Effect",
+      "BaseEffectHint": "Effect applied to the sound.",
+      "BaseEffectIntensityLabel": "Base Effect Intensity",
+      "BaseEffectIntensityHint": "Strength of the base effect.",
+      "MuffledEffectLabel": "Muffled Effect",
+      "MuffledEffectHint": "Effect applied when a wall is between the listener and the token. Needs Constrained by Walls off.",
+      "MuffledEffectIntensityLabel": "Muffled Effect Intensity",
+      "MuffledEffectIntensityHint": "Strength of the muffled effect."
     }
   }
 }
