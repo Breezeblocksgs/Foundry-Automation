@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 - Sound on Demand: a *Sound* tab in the token settings (off by default) makes the token a source of sound, with the settings of an ambient sound. It follows the token as it moves.
 - *Play Sound* button on the right-click menu, token settings and actor sheet of tokens with a sound. It asks first, then plays the sound once for everyone who can hear it.
