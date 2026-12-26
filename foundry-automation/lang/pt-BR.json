@@ -798,6 +798,34 @@
       "MuffledEffectHint": "Efeito aplicado quando há uma parede entre o ouvinte e o token. Requer Limitado por Paredes desligado.",
       "MuffledEffectIntensityLabel": "Intensidade do Efeito Abafado",
       "MuffledEffectIntensityHint": "Força do efeito abafado."
+    },
+    "Mount": {
+      "Tab": "Montaria",
+      "Mount": "Montar",
+      "Dismount": "Desmontar",
+      "Rider": "Cavaleiro",
+      "EnabledLabel": "Pode Ser Montado",
+      "EnabledHint": "Torna este token uma montaria. Quem o possui pode montá-lo pelo menu do botão direito.",
+      "ApprovalLabel": "Exigir Aprovação do Mestre",
+      "ApprovalHint": "Jogadores pedem ao Mestre no chat antes de montar. Se desativado, montam na hora.",
+      "DistanceLabel": "Distância para Montar",
+      "DistanceHint": "A quantos espaços o cavaleiro pode estar para montar. 1 é adjacente.",
+      "ElevationLabel": "Elevação do Cavaleiro",
+      "ElevationHint": "Quanto o cavaleiro fica acima da montaria, na unidade de distância da cena.",
+      "ControlLabel": "Quem Decide o Movimento",
+      "ControlHint": "Qual token move e gira a dupla. O outro acompanha e não pode se mover nem girar sozinho.",
+      "ControlRider": "Cavaleiro",
+      "ControlMount": "Montaria",
+      "MountLeads": "{rider} está montando {mount}, que decide o movimento.",
+      "RiderLeads": "{mount} está sendo montado por {rider}, que decide o movimento.",
+      "Request": "{rider} quer montar {mount}.",
+      "Waiting": "Aguardando o Mestre.",
+      "Allow": "Permitir",
+      "Deny": "Negar",
+      "Allowed": "Permitido",
+      "Denied": "Negado",
+      "NoGM": "Um Mestre precisa estar online para permitir.",
+      "Failed": "{target} não pode montar ou desmontar agora. Verifique se os tokens estão próximos e livres."
     }
   }
 }

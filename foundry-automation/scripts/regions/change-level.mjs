@@ -1,4 +1,5 @@
 import { MODULE_ID, I18N } from "../constants.mjs";
+import { isFollower } from "../mount/mount.mjs";
 
 const FLAG = "elevationMode";
 const DENY_FLAG = "stopOnDenial";
@@ -95,6 +96,7 @@ export function wrapMoveIn(handler) {
   return async function (event) {
     if (!event.user.isSelf) return handler.call(this, event);
     const { token, movement } = event.data;
+    if (isFollower(token)) return; // the other token of a mounted pair is asked, and takes this one along
     const origin = token._source.level;
     const prompt = this.behavior.getFlag(MODULE_ID, DENY_FLAG) ? watchPrompt(this.behavior, token, movement) : null;
     let result;

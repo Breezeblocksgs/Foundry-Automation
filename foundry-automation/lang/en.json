@@ -798,6 +798,34 @@
       "MuffledEffectHint": "Effect applied when a wall is between the listener and the token. Needs Constrained by Walls off.",
       "MuffledEffectIntensityLabel": "Muffled Effect Intensity",
       "MuffledEffectIntensityHint": "Strength of the muffled effect."
+    },
+    "Mount": {
+      "Tab": "Mount",
+      "Mount": "Mount",
+      "Dismount": "Dismount",
+      "Rider": "Rider",
+      "EnabledLabel": "Can Be Ridden",
+      "EnabledHint": "Make this token a mount. Its owners can ride it from its right-click menu.",
+      "ApprovalLabel": "GM Approval Required",
+      "ApprovalHint": "Players ask the GM in chat before they mount. If off, they mount at once.",
+      "DistanceLabel": "Mounting Distance",
+      "DistanceHint": "How many spaces away a rider can be to mount. 1 is adjacent.",
+      "ElevationLabel": "Rider Elevation",
+      "ElevationHint": "How much higher than the mount the rider is, in the scene's distance units.",
+      "ControlLabel": "Movement Decided By",
+      "ControlHint": "Which token moves and turns the pair. The other one follows and can't move or turn on its own.",
+      "ControlRider": "Rider",
+      "ControlMount": "Mount",
+      "MountLeads": "{rider} is riding {mount}, which decides the movement.",
+      "RiderLeads": "{mount} is being ridden by {rider}, who decides the movement.",
+      "Request": "{rider} wants to ride {mount}.",
+      "Waiting": "Waiting for the GM.",
+      "Allow": "Allow",
+      "Deny": "Deny",
+      "Allowed": "Allowed",
+      "Denied": "Denied",
+      "NoGM": "A GM must be online to allow it.",
+      "Failed": "{target} can't mount or dismount now. Check that the tokens are close enough and free."
     }
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Mounts: a *Mount* tab in the token settings (off by default) makes the token rideable. An owner near it gets a *Mount* button on its right-click menu, and a GM allows or denies the request in chat. *GM Approval Required* (on by default) can be turned off for each mount.
+- The rider stays centered on the mount, and both move and turn together. The mount's settings choose who leads (the rider by default), from how far it can be mounted, and how high the rider sits.
+- While mounted, the movement ruler uses the mount's speeds, and the rider doesn't fall.
+- *Dismount* button on both tokens puts the rider in the nearest free space.
+
 ## 0.8.1
 
 - Sound on Demand: *Show Radius* option (off by default) outlines on the scene how far a token's sound reaches. Walls and doors cut the outline, and it follows the token. GM only.

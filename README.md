@@ -24,6 +24,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Saves stay with the players** — a mastery that needs a save asks for it in chat; nothing is rolled for them.
 - **Text Commands window** — press F8 while editing a text to search every command, such as `[[/attack extended]]`, and insert it with a click.
 - **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
+- **Mounts** — ride a token: rider and mount share the same place, and move and turn together.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -105,6 +106,19 @@ Open a token's settings, go to the **Sound** tab, turn on **Enable Sound** and c
 
 For a sound that only plays on demand, turn **Play Continuously** off. Volume follows each user's *Ambient* slider.
 
+**Mounts**
+Open a token's settings, go to the **Mount** tab and turn on **Can Be Ridden**. The tab is also in the prototype token.
+- **GM Approval Required** (on by default) makes players ask the GM before they mount. Turn it off to let them mount at once.
+- **Mounting Distance** (1 by default) is how many spaces away a rider can be. Height counts too.
+- **Rider Elevation** (0 by default) is added to the mount's elevation while riding.
+- **Movement Decided By** is the *Rider* (default) or the *Mount*. The other token follows and can't move or turn on its own, not even for a GM.
+
+To ride, right-click the mount and choose **Mount** (the horse). The button only shows if you own the mount and one of your tokens is close enough. If the mount requires approval, players ask first: the GM gets a chat message with **Allow** and **Deny**. GMs mount at once.
+
+To get off, right-click either token and choose **Dismount**. The rider goes to the nearest free space that no wall separates from the mount, at the mount's elevation. If there is none, it stays in place. Deleting the mount also ends the ride.
+
+One rider per mount. While riding, the ruler uses the mount's speeds, and only the token that leads gets level change prompts. If the player who leads doesn't own the other token, a GM must be online for it to follow. Moving to another scene ends the ride.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -114,7 +128,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations, the Text Commands window and token sounds on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, the Text Commands window, token sounds and mounts on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 

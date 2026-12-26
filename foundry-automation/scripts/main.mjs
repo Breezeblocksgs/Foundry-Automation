@@ -5,9 +5,11 @@ import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
+import { registerMounts } from "./mount/mount.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
+import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
 import { registerTokenSoundUI } from "./ui/token-sound.mjs";
 
@@ -18,6 +20,8 @@ Hooks.once("init", () => {
   registerCommandWindow();
   registerTokenSounds();
   registerTokenSoundUI();
+  registerMounts();
+  registerMountUI();
 });
 
 Hooks.once("ready", () => {
