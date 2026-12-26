@@ -1,5 +1,6 @@
 import { MODULE_ID, I18N } from "../constants.mjs";
 import { SOUND_FLAG, hasSound, promptPlay, readSound } from "../sound/token-sound.mjs";
+import { addTokenTab } from "./token-tab.mjs";
 
 const TAB = `${MODULE_ID}-sound`;
 const BUTTON = `${MODULE_ID}-play-sound`;
@@ -43,27 +44,9 @@ function createFields(token, disabled) {
   ];
 }
 
-/** renderTokenConfig / renderPrototypeTokenConfig: add the Sound tab after the last one. */
-function addTab(app, element) {
-  const nav = [...element.querySelectorAll('[data-action="tab"][data-group="sheet"]')].filter(a => a.dataset.tab !== TAB).at(-1);
-  const last = [...element.querySelectorAll('.tab[data-group="sheet"]')].filter(tab => tab.dataset.tab !== TAB).at(-1);
-  if (!nav || !last) return;
-  element.querySelectorAll(`[data-tab="${TAB}"]`).forEach(old => old.remove()); // still there when only other parts were rendered again
-  const active = app.tabGroups.sheet === TAB;
-
-  const link = document.createElement("a");
-  Object.assign(link.dataset, { action: "tab", group: "sheet", tab: TAB });
-  link.classList.toggle("active", active);
-  link.innerHTML = `<i class="fa-solid fa-volume-high" inert></i> <span>${foundry.utils.escapeHTML(L("Tab"))}</span>`;
-  nav.after(link);
-
-  const tab = document.createElement(last.tagName);
-  tab.className = last.className;
-  tab.classList.toggle("active", active);
-  Object.assign(tab.dataset, { group: "sheet", tab: TAB });
-  tab.append(...createFields(app.token, app.isEditable === false));
-  last.after(tab);
-}
+const addTab = (app, element) => addTokenTab(app, element, {
+  tab: TAB, icon: "fa-solid fa-volume-high", label: L("Tab"), fields: createFields(app.token, app.isEditable === false)
+});
 
 function createButton(token, className) {
   const button = document.createElement("button");
