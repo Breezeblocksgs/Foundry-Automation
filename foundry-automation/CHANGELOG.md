@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
 
 - Mounts: a *Mount* tab in the token settings (off by default) makes the token rideable. An owner near it gets a *Mount* button on its right-click menu, and a GM allows or denies the request in chat. *GM Approval Required* (on by default) can be turned off for each mount.
 - The rider stays centered on the mount, and both move and turn together. The mount's settings choose who leads (the rider by default), from how far it can be mounted, and how high the rider sits.
