@@ -25,6 +25,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Text Commands window** — press F8 while editing a text to search every command, such as `[[/attack extended]]`, and insert it with a click.
 - **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
 - **Mounts** — ride a token: rider and mount share the same place, and move and turn together.
+- **Faster canvas** — less stutter on scenes with many lights, walls and tokens, with the same lights, effects and fog.
 - **EN and PT-BR** localization.
 
 ## Installation
@@ -130,6 +131,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 |---|---|
 | Enable automation | Turns all automations, the Text Commands window, token sounds and mounts on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
+| Faster canvas | Skips light, vision and token calculations whose result can't have changed, and frees the images of scenes you left after 3 minutes instead of 15. On by default. Each user sets it for their own device. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 
 ## Compatibility

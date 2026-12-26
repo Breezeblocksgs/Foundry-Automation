@@ -6,6 +6,7 @@ import { registerSocket } from "./engine/socket.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
 import { registerMounts } from "./mount/mount.mjs";
+import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
@@ -22,6 +23,7 @@ Hooks.once("init", () => {
   registerTokenSoundUI();
   registerMounts();
   registerMountUI();
+  if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 
 Hooks.once("ready", () => {

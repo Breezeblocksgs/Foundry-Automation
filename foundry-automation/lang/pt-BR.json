@@ -15,6 +15,10 @@
         "Name": "Lembretes de Maestria em Arma",
         "Hint": "Após um ataque com uma arma dominada, envia uma mensagem no chat com um botão para aplicar a maestria. Requer recarregar."
       },
+      "Performance": {
+        "Name": "Cena mais rápida",
+        "Hint": "Evita cálculos repetidos de luz, visão e tokens, e libera mais cedo as imagens das cenas que você deixou. Luzes, efeitos e névoa ficam iguais. Vale só para este dispositivo. Requer recarregar."
+      },
       "Debug": {
         "Name": "Log de depuração",
         "Hint": "Registra as decisões da automação no console do navegador."

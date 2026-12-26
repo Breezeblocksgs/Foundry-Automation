@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- *Faster canvas* setting (on by default, for each device): opening doors, changing lights and moving tokens take less work on scenes with many lights, walls and tokens. Lights, effects and fog look the same.
+- The images of scenes you left are freed after 3 minutes instead of 15, the next time a scene loads, so changing between large maps uses less graphics memory.
+
 ## 0.9.0
 
 - Mounts: a *Mount* tab in the token settings (off by default) makes the token rideable. An owner near it gets a *Mount* button on its right-click menu, and a GM allows or denies the request in chat. *GM Approval Required* (on by default) can be turned off for each mount.

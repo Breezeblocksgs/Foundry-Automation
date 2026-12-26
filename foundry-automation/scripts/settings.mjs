@@ -19,6 +19,15 @@ export function registerSettings() {
     default: true,
     requiresReload: true
   });
+  game.settings.register(MODULE_ID, "performance", {
+    name: `${I18N}.Settings.Performance.Name`,
+    hint: `${I18N}.Settings.Performance.Hint`,
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "debug", {
     name: `${I18N}.Settings.Debug.Name`,
     hint: `${I18N}.Settings.Debug.Hint`,

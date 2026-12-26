@@ -15,6 +15,10 @@
         "Name": "Weapon Mastery reminders",
         "Hint": "After an attack with a mastered weapon, post a chat message with a button to apply its mastery. Requires reload."
       },
+      "Performance": {
+        "Name": "Faster canvas",
+        "Hint": "Skips repeated light, vision and token calculations, and frees the images of scenes you left sooner. Lights, effects and fog look the same. Applies only to this device. Requires reload."
+      },
       "Debug": {
         "Name": "Debug logging",
         "Hint": "Log automation decisions to the browser console."
