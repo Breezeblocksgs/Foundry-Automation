@@ -27,7 +27,8 @@
     "scripts/main.mjs"
   ],
   "styles": [
-    "styles/foundry-automation.css"
+    "styles/foundry-automation.css",
+    "styles/status-names.css"
   ],
   "languages": [
     {

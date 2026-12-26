@@ -76,33 +76,3 @@
     user-select: text;
   }
 }
-
-#token-hud .status-effects:has(.foundry-automation-status) {
-  grid-template-columns: repeat(3, max-content);
-  max-height: calc(14 * (var(--effect-size) + var(--effect-gap)) + 2 * var(--effect-gap));
-}
-
-.foundry-automation-status {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding-inline-end: 0.375rem;
-  color: var(--control-icon-color);
-  font-size: var(--font-size-13);
-  line-height: 1;
-  white-space: nowrap;
-  cursor: var(--cursor-pointer);
-
-  .effect-control {
-    flex: none;
-  }
-
-  &:hover,
-  &.active {
-    color: var(--control-active-icon-color, #fff);
-  }
-
-  &.active {
-    font-weight: bold;
-  }
-}

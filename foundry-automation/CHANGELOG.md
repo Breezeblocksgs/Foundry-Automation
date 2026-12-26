@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Status effect names: fixed names overlapping each other after the update, caused by browsers keeping the old stylesheet.
+- The whole list of status effects is visible at once, without a scrollbar, and stays on the screen when the token is near an edge.
+
 ## 0.11.0
 
 - Teleport Token: press M to move the selected token to the mouse cursor at once, through walls. The key can be changed in *Configure Controls*. GM only, unless the new *Players can teleport tokens* setting is on.
