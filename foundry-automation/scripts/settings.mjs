@@ -19,6 +19,15 @@ export function registerSettings() {
     default: true,
     requiresReload: true
   });
+  game.settings.register(MODULE_ID, "playerTeleport", {
+    name: `${I18N}.Settings.PlayerTeleport.Name`,
+    hint: `${I18N}.Settings.PlayerTeleport.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "performance", {
     name: `${I18N}.Settings.Performance.Name`,
     hint: `${I18N}.Settings.Performance.Hint`,

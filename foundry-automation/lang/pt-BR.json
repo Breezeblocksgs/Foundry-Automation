@@ -15,6 +15,10 @@
         "Name": "Lembretes de Maestria em Arma",
         "Hint": "Após um ataque com uma arma dominada, envia uma mensagem no chat com um botão para aplicar a maestria. Requer recarregar."
       },
+      "PlayerTeleport": {
+        "Name": "Jogadores podem teletransportar tokens",
+        "Hint": "Permite que jogadores usem a tecla Teletransportar Token nos tokens que possuem, através de paredes e a qualquer distância. Se desativado, só Mestres podem. Requer recarregar."
+      },
       "Performance": {
         "Name": "Cena mais rápida",
         "Hint": "Evita cálculos repetidos de luz, visão e tokens, e libera mais cedo as imagens das cenas que você deixou. Luzes, efeitos e névoa ficam iguais. Vale só para este dispositivo. Requer recarregar."
@@ -802,6 +806,12 @@
       "MuffledEffectHint": "Efeito aplicado quando há uma parede entre o ouvinte e o token. Requer Limitado por Paredes desligado.",
       "MuffledEffectIntensityLabel": "Intensidade do Efeito Abafado",
       "MuffledEffectIntensityHint": "Força do efeito abafado."
+    },
+    "Teleport": {
+      "Name": "Teletransportar Token",
+      "Hint": "Move o token selecionado para o cursor do mouse na hora. Funciona com um token por vez.",
+      "OnlyOne": "Selecione só um token para teletransportar.",
+      "Locked": "{token} está bloqueado e não pode ser teletransportado."
     },
     "Mount": {
       "Tab": "Montaria",

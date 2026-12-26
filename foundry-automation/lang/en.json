@@ -15,6 +15,10 @@
         "Name": "Weapon Mastery reminders",
         "Hint": "After an attack with a mastered weapon, post a chat message with a button to apply its mastery. Requires reload."
       },
+      "PlayerTeleport": {
+        "Name": "Players can teleport tokens",
+        "Hint": "Let players use the Teleport Token key on tokens they own, through walls and at any distance. If off, only GMs can. Requires reload."
+      },
       "Performance": {
         "Name": "Faster canvas",
         "Hint": "Skips repeated light, vision and token calculations, and frees the images of scenes you left sooner. Lights, effects and fog look the same. Applies only to this device. Requires reload."
@@ -802,6 +806,12 @@
       "MuffledEffectHint": "Effect applied when a wall is between the listener and the token. Needs Constrained by Walls off.",
       "MuffledEffectIntensityLabel": "Muffled Effect Intensity",
       "MuffledEffectIntensityHint": "Strength of the muffled effect."
+    },
+    "Teleport": {
+      "Name": "Teleport Token",
+      "Hint": "Moves the selected token to the mouse cursor at once. Works with one token at a time.",
+      "OnlyOne": "Select only one token to teleport.",
+      "Locked": "{token} is locked and can't be teleported."
     },
     "Mount": {
       "Tab": "Mount",

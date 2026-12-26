@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Teleport Token: press M to move the selected token to the mouse cursor at once, through walls. The key can be changed in *Configure Controls*. GM only, unless the new *Players can teleport tokens* setting is on.
+
 ## 0.10.0
 
 - *Faster canvas* setting (on by default, for each device): opening doors, changing lights and moving tokens take less work on scenes with many lights, walls and tokens. Lights, effects and fog look the same.

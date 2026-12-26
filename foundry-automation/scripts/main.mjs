@@ -8,6 +8,7 @@ import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./ma
 import { registerMounts } from "./mount/mount.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
+import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
 import { registerMountUI } from "./ui/mount.mjs";
@@ -23,6 +24,7 @@ Hooks.once("init", () => {
   registerTokenSoundUI();
   registerMounts();
   registerMountUI();
+  registerTeleport();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 

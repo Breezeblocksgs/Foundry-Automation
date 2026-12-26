@@ -25,6 +25,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Text Commands window** — press F8 while editing a text to search every command, such as `[[/attack extended]]`, and insert it with a click.
 - **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
 - **Mounts** — ride a token: rider and mount share the same place, and move and turn together.
+- **Teleport Token** — press M to move the selected token straight to the mouse cursor.
 - **Faster canvas** — less stutter on scenes with many lights, walls and tokens, with the same lights, effects and fog.
 - **EN and PT-BR** localization.
 
@@ -120,6 +121,11 @@ To get off, right-click either token and choose **Dismount**. The rider goes to 
 
 One rider per mount. While riding, the ruler uses the mount's speeds, and only the token that leads gets level change prompts. If the player who leads doesn't own the other token, a GM must be online for it to follow. Moving to another scene ends the ride.
 
+**Teleport Token**
+Select one token, point the mouse at a place in the scene and press **M**. The token moves there at once, through walls, and snaps to the grid. It keeps its elevation, unless you are viewing another level: then it moves to that level's floor. Locked tokens stay in place.
+
+Only GMs can use it, unless **Players can teleport tokens** is on in the module settings. Players can't use it while the game is paused. To change the key, go to **Configure Controls → Foundry Automation**.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -129,8 +135,9 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations, the Text Commands window, token sounds and mounts on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, the Text Commands window, token sounds, mounts and teleport on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
+| Players can teleport tokens | Lets players use the Teleport Token key on tokens they own. Off by default. Requires reloading. |
 | Faster canvas | Skips light, vision and token calculations whose result can't have changed, and frees the images of scenes you left after 3 minutes instead of 15. On by default. Each user sets it for their own device. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 
