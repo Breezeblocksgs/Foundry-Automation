@@ -26,6 +26,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
 - **Mounts** — ride a token: rider and mount share the same place, and move and turn together.
 - **Teleport Token** — press M to move the selected token straight to the mouse cursor.
+- **Status effect names** — the status effects on a token's right-click menu show their names, not just icons.
 - **Faster canvas** — less stutter on scenes with many lights, walls and tokens, with the same lights, effects and fog.
 - **EN and PT-BR** localization.
 
@@ -135,7 +136,7 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations, the Text Commands window, token sounds, mounts and teleport on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, the Text Commands window, token sounds, mounts, teleport and status effect names on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Players can teleport tokens | Lets players use the Teleport Token key on tokens they own. Off by default. Requires reloading. |
 | Faster canvas | Skips light, vision and token calculations whose result can't have changed, and frees the images of scenes you left after 3 minutes instead of 15. On by default. Each user sets it for their own device. Requires reloading. |

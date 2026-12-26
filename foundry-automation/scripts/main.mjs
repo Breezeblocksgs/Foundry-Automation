@@ -13,6 +13,7 @@ import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
 import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
+import { registerStatusNames } from "./ui/status-names.mjs";
 import { registerTokenSoundUI } from "./ui/token-sound.mjs";
 
 Hooks.once("init", () => {
@@ -25,6 +26,7 @@ Hooks.once("init", () => {
   registerMounts();
   registerMountUI();
   registerTeleport();
+  registerStatusNames();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 
