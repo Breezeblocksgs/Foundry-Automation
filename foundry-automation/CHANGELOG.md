@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - *Faster canvas* setting (on by default, for each device): opening doors, changing lights and moving tokens take less work on scenes with many lights, walls and tokens. Lights, effects and fog look the same.
 - The images of scenes you left are freed after 3 minutes instead of 15, the next time a scene loads, so changing between large maps uses less graphics memory.
