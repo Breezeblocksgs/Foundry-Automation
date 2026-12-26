@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
 - Teleport Token: press M to move the selected token to the mouse cursor at once, through walls. The key can be changed in *Configure Controls*. GM only, unless the new *Players can teleport tokens* setting is on.
 - The status effects on a token's right-click menu show their names next to the icons.
