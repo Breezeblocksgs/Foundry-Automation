@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.1
 
 - Status effect names: fixed names overlapping each other after the update, caused by browsers keeping the old stylesheet.
 - The whole list of status effects is visible at once, without a scrollbar, and stays on the screen when the token is near an edge.
