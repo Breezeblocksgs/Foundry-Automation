@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.0
 
 - Action Keeper: Haste, Potion of Speed and Action Surge add an **Extra Main Action** that disappears with them. Any other effect can add extra actions, bonus actions or reactions with the key `flags.foundry-automation.extra.main`, `.bonus` or `.reaction`.
 - Action Keeper: with Extra Attack, the following weapon attacks of the same action are free, and the panel shows how many are left. *Extra actions from features* turns this and the extra slots off.
