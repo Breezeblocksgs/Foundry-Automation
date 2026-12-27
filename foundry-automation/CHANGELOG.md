@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Automatic Light: a checkbox under *Global Illumination* in the scene settings makes the scene brighter or darker with the calendar's time of day. The minimum and maximum light, the darkest hour and the brightest hour are in the module settings. Locking the scene's darkness level pauses it.
+
 ## 0.11.1
 
 - Status effect names: fixed names overlapping each other after the update, caused by browsers keeping the old stylesheet.

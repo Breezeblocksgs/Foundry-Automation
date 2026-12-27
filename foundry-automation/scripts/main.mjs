@@ -5,11 +5,13 @@ import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
+import { registerAutoLight } from "./light/auto-light.mjs";
 import { registerMounts } from "./mount/mount.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
+import { registerAutoLightUI } from "./ui/auto-light.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
 import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
@@ -27,6 +29,8 @@ Hooks.once("init", () => {
   registerMountUI();
   registerTeleport();
   registerStatusNames();
+  registerAutoLight();
+  registerAutoLightUI();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 

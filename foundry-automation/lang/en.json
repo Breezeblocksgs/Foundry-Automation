@@ -19,6 +19,22 @@
         "Name": "Players can teleport tokens",
         "Hint": "Let players use the Teleport Token key on tokens they own, through walls and at any distance. If off, only GMs can. Requires reload."
       },
+      "MinLight": {
+        "Name": "Automatic light: minimum",
+        "Hint": "Light at the darkest hour, for scenes with Automatic Light on. 0 is full darkness and 1 is full daylight."
+      },
+      "MaxLight": {
+        "Name": "Automatic light: maximum",
+        "Hint": "Light at the brightest hour, for scenes with Automatic Light on."
+      },
+      "DarkestHour": {
+        "Name": "Automatic light: darkest hour",
+        "Hint": "Time of day when the light is at its minimum. It rises steadily from here to the brightest hour."
+      },
+      "BrightestHour": {
+        "Name": "Automatic light: brightest hour",
+        "Hint": "Time of day when the light is at its maximum. It falls steadily from here to the darkest hour."
+      },
       "Performance": {
         "Name": "Faster canvas",
         "Hint": "Skips repeated light, vision and token calculations, and frees the images of scenes you left sooner. Lights, effects and fog look the same. Applies only to this device. Requires reload."
@@ -806,6 +822,10 @@
       "MuffledEffectHint": "Effect applied when a wall is between the listener and the token. Needs Constrained by Walls off.",
       "MuffledEffectIntensityLabel": "Muffled Effect Intensity",
       "MuffledEffectIntensityHint": "Strength of the muffled effect."
+    },
+    "AutoLight": {
+      "Label": "Automatic Light",
+      "Hint": "The calendar's time of day sets this scene's darkness level. Needs Global Illumination on. Lock the darkness level to pause it. The light range and hours are in the module settings."
     },
     "Teleport": {
       "Name": "Teleport Token",

@@ -1,4 +1,23 @@
 import { MODULE_ID, I18N } from "./constants.mjs";
+import { syncLight } from "./light/auto-light.mjs";
+
+function registerLightSetting(key, name, config) {
+  game.settings.register(MODULE_ID, key, {
+    name: `${I18N}.Settings.${name}.Name`,
+    hint: `${I18N}.Settings.${name}.Hint`,
+    scope: "world",
+    config: true,
+    onChange: syncLight,
+    ...config
+  });
+}
+
+function createTimeInput(field, config) {
+  const input = foundry.applications.fields.createTextInput(config);
+  input.type = "time";
+  input.required = true;
+  return input;
+}
 
 export function registerSettings() {
   game.settings.register(MODULE_ID, "enabled", {
@@ -28,6 +47,18 @@ export function registerSettings() {
     default: false,
     requiresReload: true
   });
+  const range = { min: 0, max: 1, step: 0.05 };
+  registerLightSetting("minLight", "MinLight", { type: Number, range, default: 0.1 });
+  registerLightSetting("maxLight", "MaxLight", { type: Number, range, default: 1 });
+  const hour = initial => ({
+    type: new foundry.data.fields.StringField({
+      required: true, blank: false, initial, validate: value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+    }),
+    input: createTimeInput,
+    default: initial
+  });
+  registerLightSetting("darkestHour", "DarkestHour", hour("00:00"));
+  registerLightSetting("brightestHour", "BrightestHour", hour("12:00"));
   game.settings.register(MODULE_ID, "performance", {
     name: `${I18N}.Settings.Performance.Name`,
     hint: `${I18N}.Settings.Performance.Hint`,

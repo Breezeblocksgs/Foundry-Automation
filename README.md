@@ -26,6 +26,7 @@ Foundry Automation is built to grow: each automation is an *action type*, and ne
 - **Sound on Demand** — give a token its own sound: it plays around the token like an ambient sound, or only when you press its button.
 - **Mounts** — ride a token: rider and mount share the same place, and move and turn together.
 - **Teleport Token** — press M to move the selected token straight to the mouse cursor.
+- **Automatic Light** — scenes get brighter and darker with the calendar's time of day.
 - **Status effect names** — the status effects on a token's right-click menu show their names, not just icons.
 - **Faster canvas** — less stutter on scenes with many lights, walls and tokens, with the same lights, effects and fog.
 - **EN and PT-BR** localization.
@@ -127,6 +128,11 @@ Select one token, point the mouse at a place in the scene and press **M**. The t
 
 Only GMs can use it, unless **Players can teleport tokens** is on in the module settings. Players can't use it while the game is paused. To change the key, go to **Configure Controls → Foundry Automation**.
 
+**Automatic Light**
+In a scene's settings, turn on **Global Illumination** and then **Automatic Light**, right below it. The scene's darkness level then follows the calendar: with the default settings, light is 0.1 at 00:00, 1 at 12:00, and changes steadily in between (0.55 at 06:00 and 18:00). Light is the opposite of Foundry's darkness level, so light 0.1 is darkness 0.9.
+
+The light changes when the world time changes, and a GM must be online. Lock the scene's darkness level to pause it. If the scene's Global Illumination Threshold is lower than its darkness at night, Foundry turns global illumination off during those hours.
+
 **Updating from 0.1.0**
 Bandage items configured in 0.1.0 keep working without changes: they are read as *Remove Conditions: Unconscious* on targeted creatures. The old *Configure Automations* settings menu is gone; configure from the activity instead.
 
@@ -136,9 +142,11 @@ Found under Foundry's **Configure Settings → Module Settings → Foundry Autom
 
 | Setting | Description |
 |---|---|
-| Enable automation | Turns all automations, the Text Commands window, token sounds, mounts, teleport and status effect names on or off. Requires reloading the application after changing. |
+| Enable automation | Turns all automations, the Text Commands window, token sounds, mounts, teleport, automatic light and status effect names on or off. Requires reloading the application after changing. |
 | Weapon Mastery reminders | Posts the Weapon Mastery messages after attacks and shows the NPC sheet section. On by default. Requires reloading. |
 | Players can teleport tokens | Lets players use the Teleport Token key on tokens they own. Off by default. Requires reloading. |
+| Automatic light: minimum / maximum | Light at the darkest and brightest hours, from 0 to 1. 0.1 and 1 by default. |
+| Automatic light: darkest / brightest hour | Times of day with the least and most light. 00:00 and 12:00 by default. |
 | Faster canvas | Skips light, vision and token calculations whose result can't have changed, and frees the images of scenes you left after 3 minutes instead of 15. On by default. Each user sets it for their own device. Requires reloading. |
 | Debug logging | Logs automation decisions to the browser console (F12). |
 

@@ -19,6 +19,22 @@
         "Name": "Jogadores podem teletransportar tokens",
         "Hint": "Permite que jogadores usem a tecla Teletransportar Token nos tokens que possuem, através de paredes e a qualquer distância. Se desativado, só Mestres podem. Requer recarregar."
       },
+      "MinLight": {
+        "Name": "Luz automática: mínima",
+        "Hint": "Luz na hora mais escura, nas cenas com Luz Automática ativada. 0 é escuridão total e 1 é luz do dia total."
+      },
+      "MaxLight": {
+        "Name": "Luz automática: máxima",
+        "Hint": "Luz na hora mais clara, nas cenas com Luz Automática ativada."
+      },
+      "DarkestHour": {
+        "Name": "Luz automática: hora mais escura",
+        "Hint": "Hora do dia em que a luz está no mínimo. Daqui ela sobe aos poucos até a hora mais clara."
+      },
+      "BrightestHour": {
+        "Name": "Luz automática: hora mais clara",
+        "Hint": "Hora do dia em que a luz está no máximo. Daqui ela desce aos poucos até a hora mais escura."
+      },
       "Performance": {
         "Name": "Cena mais rápida",
         "Hint": "Evita cálculos repetidos de luz, visão e tokens, e libera mais cedo as imagens das cenas que você deixou. Luzes, efeitos e névoa ficam iguais. Vale só para este dispositivo. Requer recarregar."
@@ -806,6 +822,10 @@
       "MuffledEffectHint": "Efeito aplicado quando há uma parede entre o ouvinte e o token. Requer Limitado por Paredes desligado.",
       "MuffledEffectIntensityLabel": "Intensidade do Efeito Abafado",
       "MuffledEffectIntensityHint": "Força do efeito abafado."
+    },
+    "AutoLight": {
+      "Label": "Luz Automática",
+      "Hint": "A hora do calendário define o nível de escuridão desta cena. Precisa da Iluminação Global ativada. Trave o nível de escuridão para pausar. O alcance da luz e as horas ficam nas configurações do módulo."
     },
     "Teleport": {
       "Name": "Teletransportar Token",
