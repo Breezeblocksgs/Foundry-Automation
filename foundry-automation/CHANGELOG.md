@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
 - **Better Windows and Action Keeper are now part of Foundry Automation.** Turn the old modules off in *Manage Modules*. Your windows, each token's number of slots and your settings are kept. While an old module is still on, it stays in charge and GMs see a reminder.
 - Module settings are split into tabs: General, Automation, Action Keeper, Windows and Light.
