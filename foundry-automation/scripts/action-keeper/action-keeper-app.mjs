@@ -1,5 +1,8 @@
 import { MODULE_ID } from "../constants.mjs";
-import { GROUPS, GROUP_ICON, GROUP_LABEL_KEY, GROUP_COLOR, MIN_SLOTS, MAX_SLOTS } from "./constants.mjs";
+import { GROUPS, GROUP_ICON, GROUP_LABEL_KEY, EXTRA_LABEL_KEY, GROUP_COLOR, MIN_SLOTS, MAX_SLOTS } from "./constants.mjs";
+import { dash } from "./auto-spend.mjs";
+import { canBonusDash } from "./extras.mjs";
+import { getMovement, movementBars } from "./movement.mjs";
 import * as tokenState from "./token-state.mjs";
 import { getLabeledButtons, getLanguage } from "./settings.mjs";
 import { ensureLanguageLoaded, localize } from "./localization.mjs";
@@ -26,6 +29,9 @@ export class ActionKeeperApp extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 320 },
     actions: {
       toggleSlot: ActionKeeperApp.#onToggleSlot,
+      toggleExtra: ActionKeeperApp.#onToggleExtra,
+      dash: ActionKeeperApp.#onDash,
+      removeExtraMovement: ActionKeeperApp.#onRemoveExtraMovement,
       toggleSettingsPanel: ActionKeeperApp.#onToggleSettingsPanel,
     },
   };
@@ -91,11 +97,18 @@ export class ActionKeeperApp extends HandlebarsApplicationMixin(ApplicationV2) {
       };
     }
 
-    const inCombat = Boolean(game.combats?.active?.combatants?.some((c) => c.tokenId === token.id));
+    const inCombat = game.combats.some((combat) => combat.combatants.some((c) => c.tokenId === token.id));
     const counts = tokenState.getCounts(token);
     const state = tokenState.getState(token);
 
+    const extraSlots = tokenState.getExtraSlots(token);
+    const attacksLeft = tokenState.getExtras(token).attacks.left;
+
     const groups = GROUPS.map((key) => {
+      const extras = extraSlots.filter((slot) => slot.group === key).map((slot) => ({
+        ...slot,
+        label: `${t(EXTRA_LABEL_KEY[key])} (${slot.name}): ${t(slot.available ? "ACTION_KEEPER.Available" : "ACTION_KEEPER.Used")}`,
+      }));
       const groupLabel = t(GROUP_LABEL_KEY[key]);
       const slots = state[key].map((available, index) => {
         const statusLabel = t(available ? "ACTION_KEEPER.Available" : "ACTION_KEEPER.Used");
@@ -108,7 +121,11 @@ export class ActionKeeperApp extends HandlebarsApplicationMixin(ApplicationV2) {
       });
       const countOptions = [];
       for (let n = MIN_SLOTS; n <= MAX_SLOTS; n++) countOptions.push({ value: n, selected: n === counts[key] });
-      return { key, label: groupLabel, icon: GROUP_ICON[key], color: GROUP_COLOR[key], slots, countOptions };
+      const note = key === "main" && attacksLeft ? t("ACTION_KEEPER.AttacksLeft").replace("{count}", attacksLeft) : null;
+      return {
+        key, label: groupLabel, icon: GROUP_ICON[key], color: GROUP_COLOR[key], slots, countOptions, note,
+        extras, extraLabel: t(EXTRA_LABEL_KEY[key]),
+      };
     });
 
     return {
@@ -116,12 +133,36 @@ export class ActionKeeperApp extends HandlebarsApplicationMixin(ApplicationV2) {
       inCombat,
       tokenHeader: { name: token.name, img: token.texture?.src ?? "" },
       groups,
+      movement: this.#movementContext(token, t),
       labeledButtons,
       settingsOpen: this.#settingsOpen,
       i18n: {
         notInCombat: t("ACTION_KEEPER.NotInCombat"),
         configureButton: t("ACTION_KEEPER.ConfigureButton"),
       },
+    };
+  }
+
+  #movementContext(token, t) {
+    const movement = getMovement(token);
+    if (!movement) return null;
+    const { units, distance } = token.parent.grid;
+    const { base, extra } = movementBars(movement, units, distance);
+    const text = ({ left, total }) => `${left} / ${Math.round(total * 100) / 100} ${units}`;
+    const fighting = Boolean(tokenState.combatOf(token));
+    return {
+      icon: GROUP_ICON.movement,
+      color: GROUP_COLOR.movement,
+      label: t(GROUP_LABEL_KEY.movement),
+      base: { ...base, text: text(base) },
+      extra: movement.grants.length ? { ...extra, text: text(extra), names: movement.grants.map((g) => g.name).join(", ") } : null,
+      extraLabel: t("ACTION_KEEPER.ExtraMovement"),
+      removeLabel: t("ACTION_KEEPER.RemoveExtraMovement"),
+      canRemove: tokenState.getExtras(token).grants.some((g) => g.group === "movement"),
+      dashes: !fighting ? [] : ["main", ...(canBonusDash(token.actor) ? ["bonus"] : [])].map((group) => ({
+        group, icon: GROUP_ICON[group], color: GROUP_COLOR[group], label: t("ACTION_KEEPER.Dash"),
+        tooltip: `${t("ACTION_KEEPER.Dash")} (${t(GROUP_LABEL_KEY[group])})`,
+      })),
     };
   }
 
@@ -158,6 +199,21 @@ export class ActionKeeperApp extends HandlebarsApplicationMixin(ApplicationV2) {
       .toggle(token, group, index)
       .then(() => this.render())
       .catch((err) => console.warn("Action Keeper |", "failed to toggle slot", err));
+  }
+
+  static #onToggleExtra(_event, target) {
+    const token = this.#getUsableToken();
+    if (token) void tokenState.toggleExtra(token, target.dataset.id);
+  }
+
+  static #onDash(_event, target) {
+    const token = this.#getUsableToken();
+    if (token) void dash(token, target.dataset.group, localize(this.#language, "ACTION_KEEPER.Dash"));
+  }
+
+  static #onRemoveExtraMovement() {
+    const token = this.#getUsableToken();
+    if (token) void tokenState.removeExtraMovement(token);
   }
 
   static #onToggleSettingsPanel() {

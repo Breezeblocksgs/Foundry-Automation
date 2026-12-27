@@ -22,6 +22,21 @@
     "Enabled": "Action Keeper aktivieren",
     "EnabledHint": "Fügt den Aktions-Tracker und seine Schaltfläche in der Token-Steuerung hinzu. Neuladen erforderlich.",
     "AutoSpend": "Aktionen automatisch verbrauchen",
-    "AutoSpendHint": "Im Kampf markiert die Verwendung eines Gegenstands, Zaubers oder Merkmals die Aktion, Bonusaktion oder Reaktion als verbraucht. Bewegung wird immer von Hand markiert."
+    "AutoSpendHint": "Im Kampf markiert die Verwendung eines Gegenstands, Zaubers oder Merkmals die Aktion, Bonusaktion oder Reaktion als verbraucht.",
+    "ExtraMain": "Zusätzliche Hauptaktion",
+    "ExtraBonus": "Zusätzliche Bonusaktion",
+    "ExtraReaction": "Zusätzliche Reaktion",
+    "ExtraMovement": "Zusätzliche Bewegung",
+    "RemoveExtraMovement": "Letzte zusätzliche Bewegung zurücknehmen",
+    "AttacksLeft": "Verbleibende Angriffe dieser Aktion: {count}",
+    "Dash": "Spurt",
+    "DashOther": "Etwas anderes",
+    "DashQuestion": "Dieses Merkmal kann ein Spurt sein. Spurtest du?",
+    "MovementSpent": "{name} hat in diesem Zug keine Bewegung mehr.",
+    "MovementTooFar": "{name} hat in diesem Zug nur noch {left} Bewegung.",
+    "ExtraActions": "Zusätzliche Aktionen durch Merkmale",
+    "ExtraActionsHint": "Im Kampf fügen Effekte und Merkmale, die eine weitere Aktion geben, etwa Hast und Tatendrang, für ihre Dauer einen zusätzlichen Platz hinzu. Mit Zusätzlicher Angriff kosten die folgenden Waffenangriffe derselben Aktion nichts.",
+    "LimitMovement": "Token ohne Bewegung anhalten",
+    "LimitMovementHint": "Im Kampf können Spieler ein Token nicht weiter bewegen, als seine verbleibende Bewegung reicht. SL können es immer."
   }
 }

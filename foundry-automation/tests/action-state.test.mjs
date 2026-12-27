@@ -20,7 +20,7 @@ test("default state has one available slot per group", () => {
 });
 
 test("toggling one slot does not affect another", () => {
-  const counts = { main: 2, bonus: 1, reaction: 1, movement: 1 };
+  const counts = { main: 2, bonus: 1, reaction: 1 };
   const state = createDefaultState(counts);
   const next = toggleSlot(state, "main", 0);
   assert.equal(next.main[0], false);
@@ -30,10 +30,10 @@ test("toggling one slot does not affect another", () => {
 });
 
 test("reset makes every configured slot available", () => {
-  const counts = { main: 3, bonus: 2, reaction: 1, movement: 4 };
+  const counts = { main: 3, bonus: 2, reaction: 1 };
   let state = createDefaultState(counts);
   state = toggleSlot(state, "main", 0);
-  state = toggleSlot(state, "movement", 2);
+  state = toggleSlot(state, "bonus", 1);
   const reset = resetState(counts);
   for (const group of GROUPS) {
     assert.ok(reset[group].every((slot) => slot === true));
@@ -53,41 +53,40 @@ test("counts are clamped to 1-5", () => {
 });
 
 test("validateCounts clamps and recovers malformed input", () => {
-  const counts = validateCounts({ main: 10, bonus: -1, reaction: "x", movement: 3 });
-  assert.deepEqual(counts, { main: 5, bonus: 1, reaction: DEFAULT_COUNTS.reaction, movement: 3 });
+  const counts = validateCounts({ main: 10, bonus: -1, reaction: "x" });
+  assert.deepEqual(counts, { main: 5, bonus: 1, reaction: DEFAULT_COUNTS.reaction });
   assert.deepEqual(validateCounts(null), DEFAULT_COUNTS);
   assert.deepEqual(validateCounts("garbage"), DEFAULT_COUNTS);
 });
 
 test("increasing a count preserves existing slots and adds available slots", () => {
-  let state = createDefaultState({ main: 1, bonus: 1, reaction: 1, movement: 1 });
+  let state = createDefaultState({ main: 1, bonus: 1, reaction: 1 });
   state = toggleSlot(state, "main", 0); // main[0] = false (used)
   state = resizeGroup(state, "main", 3);
   assert.deepEqual(state.main, [false, true, true]);
 });
 
 test("decreasing a count safely removes excess slots and preserves retained ones", () => {
-  let state = createDefaultState({ main: 4, bonus: 1, reaction: 1, movement: 1 });
+  let state = createDefaultState({ main: 4, bonus: 1, reaction: 1 });
   state = toggleSlot(state, "main", 3); // last slot used
   state = resizeGroup(state, "main", 2);
   assert.deepEqual(state.main, [true, true]);
 });
 
 test("validateState recovers safely from malformed stored state", () => {
-  const counts = { main: 2, bonus: 1, reaction: 1, movement: 1 };
+  const counts = { main: 2, bonus: 1, reaction: 1 };
   const recovered = validateState({ main: "not an array", bonus: [true, "x", false] }, counts);
   assert.equal(recovered.main.length, 2);
   assert.ok(recovered.main.every((v) => v === true));
   assert.deepEqual(recovered.bonus, [true]); // non-boolean entries filtered, padded to count
   assert.deepEqual(recovered.reaction, [true]);
-  assert.deepEqual(recovered.movement, [true]);
   assert.deepEqual(validateState(null, counts), createDefaultState(counts));
   assert.deepEqual(validateState(undefined, counts), createDefaultState(counts));
 });
 
 test("validateState preserves valid existing toggles", () => {
-  const counts = { main: 2, bonus: 1, reaction: 1, movement: 1 };
-  const stored = { main: [false, true], bonus: [false], reaction: [true], movement: [true] };
+  const counts = { main: 2, bonus: 1, reaction: 1 };
+  const stored = { main: [false, true], bonus: [false], reaction: [true] };
   assert.deepEqual(validateState(stored, counts), stored);
 });
 

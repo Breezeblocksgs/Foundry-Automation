@@ -3,8 +3,8 @@ import { STANDALONE } from "../standalone.mjs";
 /** Not our module id: slot counts saved with the standalone module keep working. */
 export const FLAG_SCOPE = STANDALONE.actionKeeper;
 
-/** Order matters: rendered top-to-bottom in this order. */
-export const GROUPS = ["main", "bonus", "reaction", "movement"];
+/** Groups made of slots, rendered top-to-bottom in this order. Movement comes after them, as bars. */
+export const GROUPS = ["main", "bonus", "reaction"];
 
 export const GROUP_ICON = {
   main: "fa-solid fa-swords",
@@ -18,6 +18,12 @@ export const GROUP_LABEL_KEY = {
   bonus: "ACTION_KEEPER.GroupBonus",
   reaction: "ACTION_KEEPER.GroupReaction",
   movement: "ACTION_KEEPER.GroupMovement",
+};
+
+export const EXTRA_LABEL_KEY = {
+  main: "ACTION_KEEPER.ExtraMain",
+  bonus: "ACTION_KEEPER.ExtraBonus",
+  reaction: "ACTION_KEEPER.ExtraReaction",
 };
 
 export const GROUP_COLOR = {
@@ -44,18 +50,19 @@ export const DEFAULT_COUNTS = Object.freeze({
   main: 1,
   bonus: 1,
   reaction: 1,
-  movement: 1,
 });
 
 /** Global settings, shared world-wide, edited via Foundry's own Game Settings menu. */
 export const SETTINGS = {
   ENABLED: "actionKeeper",
   AUTO_SPEND: "autoSpendActions",
+  EXTRA_ACTIONS: "extraActions",
+  LIMIT_MOVEMENT: "limitMovement",
   AUTO_OPEN: "autoOpenOnCombatStart",
   AUTO_CLOSE: "autoCloseOnCombatEnd",
   LABELED_BUTTONS: "labeledButtons",
   LANGUAGE: "language",
 };
 
-/** Per-token data (counts/state/marker) lives in a single TokenDocument flag under this key. */
+/** Per-token data (counts/state/marker/extras) lives in a single TokenDocument flag under this key. */
 export const FLAG_KEY = "data";

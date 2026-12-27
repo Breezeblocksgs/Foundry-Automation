@@ -22,6 +22,21 @@
     "Enabled": "Ativar Action Keeper",
     "EnabledHint": "Adiciona o painel de controle de ações e o botão nos controles de Token. Requer recarregar.",
     "AutoSpend": "Gastar ações automaticamente",
-    "AutoSpendHint": "Durante o combate, usar um item, magia ou característica marca a ação, ação bônus ou reação como usada. O movimento é sempre marcado à mão."
+    "AutoSpendHint": "Durante o combate, usar um item, magia ou característica marca a ação, ação bônus ou reação como usada.",
+    "ExtraMain": "Ação Principal Extra",
+    "ExtraBonus": "Ação Bônus Extra",
+    "ExtraReaction": "Reação Extra",
+    "ExtraMovement": "Movimento Extra",
+    "RemoveExtraMovement": "Desfazer o último movimento extra",
+    "AttacksLeft": "Ataques restantes nesta ação: {count}",
+    "Dash": "Disparada",
+    "DashOther": "Outra coisa",
+    "DashQuestion": "Esta característica pode ser uma Disparada. Você vai disparar?",
+    "MovementSpent": "{name} não tem mais movimento neste turno.",
+    "MovementTooFar": "{name} só tem {left} de movimento neste turno.",
+    "ExtraActions": "Ações extras de características",
+    "ExtraActionsHint": "Durante o combate, efeitos e características que dão outra ação, como Velocidade e Surto de Ação, adicionam um espaço extra enquanto durarem. Com Ataque Extra, os próximos ataques com arma da mesma ação não custam nada.",
+    "LimitMovement": "Parar tokens sem movimento",
+    "LimitMovementHint": "Durante o combate, jogadores não podem mover um token além do movimento que lhe resta. Mestres sempre podem."
   }
 }

@@ -39,6 +39,25 @@ export function registerActionKeeperSettings(onGlobalSettingChange) {
     default: true,
   });
 
+  game.settings.register(MODULE_ID, SETTINGS.EXTRA_ACTIONS, {
+    name: "ACTION_KEEPER.ExtraActions",
+    hint: "ACTION_KEEPER.ExtraActionsHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange,
+  });
+
+  game.settings.register(MODULE_ID, SETTINGS.LIMIT_MOVEMENT, {
+    name: "ACTION_KEEPER.LimitMovement",
+    hint: "ACTION_KEEPER.LimitMovementHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
   game.settings.register(MODULE_ID, SETTINGS.AUTO_OPEN, {
     name: "ACTION_KEEPER.AutoOpen",
     hint: "ACTION_KEEPER.AutoOpenHint",
@@ -90,6 +109,14 @@ export function isActionKeeperEnabled() {
 
 export function getAutoSpend() {
   return game.settings.get(MODULE_ID, SETTINGS.AUTO_SPEND);
+}
+
+export function getExtraActions() {
+  return game.settings.get(MODULE_ID, SETTINGS.EXTRA_ACTIONS);
+}
+
+export function getLimitMovement() {
+  return game.settings.get(MODULE_ID, SETTINGS.LIMIT_MOVEMENT);
 }
 
 export function getAutoOpen() {

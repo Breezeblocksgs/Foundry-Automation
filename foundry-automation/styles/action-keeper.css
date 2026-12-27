@@ -117,6 +117,64 @@
   text-decoration: none;
 }
 
+.action-keeper-group.is-extra {
+  border-style: dashed;
+  border-color: var(--ak-color);
+}
+
+.action-keeper-note {
+  margin: 0.3rem 0 0;
+  font-size: var(--font-size-12, 12px);
+}
+
+/* Movement: one dash for every 5 ft. */
+.action-keeper-movement {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-keeper-movement.is-extra {
+  --ak-color: #b197fc;
+  margin-top: 0.3rem;
+}
+
+.action-keeper-bar {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.action-keeper-bar span {
+  flex: 1 1 0;
+  height: 0.6rem;
+  border: 1px solid var(--ak-color);
+  border-radius: 2px;
+}
+
+.action-keeper-bar .is-left {
+  background: var(--ak-color);
+}
+
+.action-keeper-distance {
+  font-size: var(--font-size-12, 12px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.action-keeper-remove {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  padding: 0;
+}
+
+.action-keeper-dashes {
+  margin-top: 0.4rem;
+}
+
 .action-keeper-footer {
   display: flex;
   justify-content: flex-end;

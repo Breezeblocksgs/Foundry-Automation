@@ -22,6 +22,21 @@
     "Enabled": "Activar Action Keeper",
     "EnabledHint": "Añade el panel de control de acciones y su botón en los controles de Token. Requiere recargar.",
     "AutoSpend": "Gastar acciones automáticamente",
-    "AutoSpendHint": "Durante el combate, usar un objeto, conjuro o rasgo marca su acción, acción adicional o reacción como usada. El movimiento siempre se marca a mano."
+    "AutoSpendHint": "Durante el combate, usar un objeto, conjuro o rasgo marca su acción, acción adicional o reacción como usada.",
+    "ExtraMain": "Acción Principal Extra",
+    "ExtraBonus": "Acción Adicional Extra",
+    "ExtraReaction": "Reacción Extra",
+    "ExtraMovement": "Movimiento Extra",
+    "RemoveExtraMovement": "Deshacer el último movimiento extra",
+    "AttacksLeft": "Ataques restantes en esta acción: {count}",
+    "Dash": "Correr",
+    "DashOther": "Otra cosa",
+    "DashQuestion": "Este rasgo puede usarse para Correr. ¿Vas a correr?",
+    "MovementSpent": "A {name} no le queda movimiento este turno.",
+    "MovementTooFar": "A {name} solo le quedan {left} de movimiento este turno.",
+    "ExtraActions": "Acciones extra de rasgos",
+    "ExtraActionsHint": "Durante el combate, los efectos y rasgos que dan otra acción, como Acelerar y Oleada de Acción, añaden un espacio extra mientras duran. Con Ataque Extra, los siguientes ataques con arma de la misma acción no cuestan nada.",
+    "LimitMovement": "Detener tokens sin movimiento",
+    "LimitMovementHint": "Durante el combate, los jugadores no pueden mover un token más allá del movimiento que le queda. Los GM siempre pueden."
   }
 }

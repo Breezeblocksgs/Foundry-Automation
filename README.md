@@ -15,7 +15,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | **Combat** | |
 | [Item automation](#item-automation) | Items, spells and features remove conditions from their targets when used. |
 | [Weapon Mastery](#weapon-mastery) | A chat button applies the mastery after an attack. All eight 2024 masteries, for characters and NPCs. |
-| [Action Keeper](#action-keeper) | A panel that tracks each token's action, bonus action, reaction and movement. Using an item spends them for you. |
+| [Action Keeper](#action-keeper) | A panel that tracks each token's actions and movement by itself: extra actions from Haste or Action Surge, Extra Attack, Dash and distance walked. |
 | **Scenes** | |
 | [Better Windows](#better-windows) | Glass or opaque windows that open, close and lock, and can limit who climbs through. |
 | [Automatic Light](#automatic-light) | Scenes get brighter and darker with the calendar's time of day. |
@@ -109,11 +109,31 @@ Open the NPC sheet in edit mode, click the cog next to **Weapon Mastery** in the
 Select a token you own and click the clipboard in the Token controls. The panel shows its **Main Action**, **Bonus Action**, **Reaction** and **Movement**. It also opens when combat starts and closes when it ends.
 
 - **Click a slot** to mark it as used, or available again.
-- **Using an item, spell or feature** in combat marks its action, bonus action or reaction for you. If all are used, nothing changes and nothing is blocked. Movement is always marked by hand.
+- **Using an item, spell or feature** in combat marks its action, bonus action or reaction for you. If all are used, nothing changes and nothing is blocked. Argon's standard action buttons count too.
 - **Every new round** makes all slots available again, for every token in the combat.
 - **Configure** sets how many slots of each kind the token has, from 1 to 5.
 
-With more than one Main Action slot, each attack of *Extra Attack* spends one, because every use counts as an action. Click the slot to get it back.
+**Extra actions**
+
+| Source | What it adds |
+|---|---|
+| Haste, Potion of Speed | An **Extra Main Action** for as long as the effect is active. It includes one attack only. |
+| Action Surge | An **Extra Main Action** until the end of the turn. |
+| Extra Attack, and its higher levels | The first weapon attack spends the action; the next ones are free. The panel shows how many are left. |
+| Your own effects | Add a change to any active effect: key `flags.foundry-automation.extra.main` (or `.bonus`, `.reaction`), type *Add*, value `1`. |
+
+Regular actions are spent before the extra ones. Effects from other sources are recognized when they are named *Haste*, *Hasted* or *Hastened*.
+
+**Movement**
+
+During combat, each dash of the bar is 5 ft. It empties as the token moves, counting difficult terrain, climbing and so on like the ruler does, and fills again when you undo a move (Ctrl+Z) or when the creature's next turn starts. A mounted pair spends the mount's speed.
+
+- **Dash** adds a second, purple bar with your speed. Use the panel's **Dash** button, Argon's, or a feature such as Cunning Action, Step of the Wind, Adrenaline Rush or Expeditious Retreat. Characters with one of those features also get a button that spends the bonus action.
+- **Half your speed** is added by Tactical Shift, Instinctive Pounce, Forceful Blow and Cunning Strike's Withdraw.
+- The **✕** takes back the last extra movement. All of it ends with the turn.
+- The 2014 Cunning Action and Step of the Wind don't tell what you chose, so they ask if you are dashing.
+
+**Players can't move a token farther than the movement it has left** while it is in combat. GMs always can, and teleports and pushes cost nothing. Creatures moved outside their turn also use what is left of their movement.
 
 ### Better Windows
 
@@ -217,6 +237,8 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | | Players can teleport tokens ↻ | Lets players use the Teleport Token key on tokens they own. | Off |
 | **Action Keeper** | Enable Action Keeper ↻ | Adds the panel and its button. | On |
 | | Spend actions automatically | Using an item, spell or feature in combat marks its action as used. | On |
+| | Extra actions from features | Extra slots from Haste, Action Surge and similar, and free Extra Attacks. | On |
+| | Stop tokens without movement | In combat, players can't move a token farther than its movement left. | On |
 | | Auto-open on combat start | Opens the panel when combat begins. | On |
 | | Auto-close on combat end | Closes the panel when combat ends. | On |
 | | Labeled buttons | Slots with icon and text. When off, small circles. | On |

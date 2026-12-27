@@ -2,9 +2,9 @@ import { GROUPS, MIN_SLOTS, MAX_SLOTS, DEFAULT_COUNTS } from "./constants.mjs";
 
 /**
  * Pure, Foundry-free action-tracker state logic.
- * State shape: { main: boolean[], bonus: boolean[], reaction: boolean[], movement: boolean[] }
+ * State shape: { main: boolean[], bonus: boolean[], reaction: boolean[] }
  * Each boolean is true = available, false = used.
- * Counts shape: { main: number, bonus: number, reaction: number, movement: number }
+ * Counts shape: { main: number, bonus: number, reaction: number }
  */
 
 export function clampCount(value) {

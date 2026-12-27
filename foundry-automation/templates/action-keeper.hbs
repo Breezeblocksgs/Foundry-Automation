@@ -38,8 +38,73 @@
               </button>
             {{/each}}
           </div>
+          {{#if group.note}}<p class="action-keeper-note">{{group.note}}</p>{{/if}}
         </fieldset>
+        {{#if group.extras.length}}
+          <fieldset class="action-keeper-group is-extra" style="--ak-color: {{group.color}}">
+            <legend>
+              <i class="{{group.icon}}" aria-hidden="true"></i>
+              {{group.extraLabel}}
+            </legend>
+            <div class="action-keeper-slots">
+              {{#each group.extras as |slot|}}
+                <button type="button"
+                        class="action-keeper-slot {{#if slot.available}}is-available{{else}}is-used{{/if}} {{#unless ../../labeledButtons}}is-compact{{/unless}}"
+                        data-action="toggleExtra"
+                        data-id="{{slot.id}}"
+                        data-tooltip="{{slot.name}}"
+                        aria-pressed="{{slot.available}}"
+                        aria-label="{{slot.label}}">
+                  {{#if ../../labeledButtons}}
+                    <i class="{{group.icon}}" aria-hidden="true"></i>
+                    <span class="action-keeper-slot-status">{{slot.name}}</span>
+                  {{/if}}
+                </button>
+              {{/each}}
+            </div>
+          </fieldset>
+        {{/if}}
       {{/each}}
+
+      {{#if movement}}
+        <fieldset class="action-keeper-group" style="--ak-color: {{movement.color}}">
+          <legend>
+            <i class="{{movement.icon}}" aria-hidden="true"></i>
+            {{movement.label}}
+          </legend>
+          <div class="action-keeper-movement">
+            <div class="action-keeper-bar" role="img" aria-label="{{movement.label}}: {{movement.base.text}}">
+              {{#each movement.base.dashes as |left|}}<span class="{{#if left}}is-left{{/if}}"></span>{{/each}}
+            </div>
+            <span class="action-keeper-distance">{{movement.base.text}}</span>
+          </div>
+          {{#if movement.extra}}
+            <div class="action-keeper-movement is-extra" data-tooltip="{{movement.extra.names}}">
+              <div class="action-keeper-bar" role="img" aria-label="{{movement.extraLabel}} ({{movement.extra.names}}): {{movement.extra.text}}">
+                {{#each movement.extra.dashes as |left|}}<span class="{{#if left}}is-left{{/if}}"></span>{{/each}}
+              </div>
+              <span class="action-keeper-distance">{{movement.extra.text}}</span>
+              {{#if movement.canRemove}}
+                <button type="button" class="action-keeper-remove" data-action="removeExtraMovement"
+                        data-tooltip="{{movement.removeLabel}}" aria-label="{{movement.removeLabel}}">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              {{/if}}
+            </div>
+          {{/if}}
+          {{#if movement.dashes.length}}
+            <div class="action-keeper-slots action-keeper-dashes">
+              {{#each movement.dashes as |dash|}}
+                <button type="button" class="action-keeper-slot" data-action="dash" data-group="{{dash.group}}"
+                        data-tooltip="{{dash.tooltip}}" aria-label="{{dash.tooltip}}">
+                  <i class="{{dash.icon}}" style="color: {{dash.color}}" aria-hidden="true"></i>
+                  {{dash.label}}
+                </button>
+              {{/each}}
+            </div>
+          {{/if}}
+        </fieldset>
+      {{/if}}
     </div>
   {{/if}}
 

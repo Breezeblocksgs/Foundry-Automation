@@ -22,6 +22,21 @@
     "Enabled": "Enable Action Keeper",
     "EnabledHint": "Adds the action tracker panel and its button in the Token controls. Requires reload.",
     "AutoSpend": "Spend actions automatically",
-    "AutoSpendHint": "During combat, using an item, spell or feature marks its action, bonus action or reaction as used. Movement is always marked by hand."
+    "AutoSpendHint": "During combat, using an item, spell or feature marks its action, bonus action or reaction as used.",
+    "ExtraMain": "Extra Main Action",
+    "ExtraBonus": "Extra Bonus Action",
+    "ExtraReaction": "Extra Reaction",
+    "ExtraMovement": "Extra Movement",
+    "RemoveExtraMovement": "Take back the last extra movement",
+    "AttacksLeft": "Attacks left in this action: {count}",
+    "Dash": "Dash",
+    "DashOther": "Something else",
+    "DashQuestion": "This feature can be a Dash. Are you dashing?",
+    "MovementSpent": "{name} has no movement left this turn.",
+    "MovementTooFar": "{name} has only {left} of movement left this turn.",
+    "ExtraActions": "Extra actions from features",
+    "ExtraActionsHint": "During combat, effects and features that give another action, such as Haste and Action Surge, add an extra slot while they last. Extra Attack lets the following weapon attacks of the same action cost nothing.",
+    "LimitMovement": "Stop tokens without movement",
+    "LimitMovementHint": "During combat, players can't move a token farther than the movement it has left. GMs always can."
   }
 }

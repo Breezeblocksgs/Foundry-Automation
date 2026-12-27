@@ -7,7 +7,7 @@ export const SETTINGS_TABS = [
   { id: "automation", icon: "fa-solid fa-wand-magic-sparkles", keys: ["weaponMastery", "playerTeleport"] },
   {
     id: "actions", icon: "fa-solid fa-clipboard-clock",
-    keys: ["actionKeeper", "autoSpendActions", "autoOpenOnCombatStart", "autoCloseOnCombatEnd", "labeledButtons", "language"]
+    keys: ["actionKeeper", "autoSpendActions", "extraActions", "limitMovement", "autoOpenOnCombatStart", "autoCloseOnCombatEnd", "labeledButtons", "language"]
   },
   { id: "windows", icon: "fa-solid fa-window-frame", keys: ["windows", "defaultMaterial", "defaultClosedMovement", "defaultVaultSize"] },
   { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour"] }

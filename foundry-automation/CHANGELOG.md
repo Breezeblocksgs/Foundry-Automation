@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Action Keeper: Haste, Potion of Speed and Action Surge add an **Extra Main Action** that disappears with them. Any other effect can add extra actions, bonus actions or reactions with the key `flags.foundry-automation.extra.main`, `.bonus` or `.reaction`.
+- Action Keeper: with Extra Attack, the following weapon attacks of the same action are free, and the panel shows how many are left. *Extra actions from features* turns this and the extra slots off.
+- Action Keeper: movement is now a bar with one dash for every 5 ft, emptied as the token moves in combat and restored by undo. It replaces the movement slots.
+- Action Keeper: Dash, and features that let you move half your speed, add a second bar for the turn.
+- Action Keeper: in combat, players can't move a token farther than its movement left. GMs can. *Stop tokens without movement* turns it off.
+- Action Keeper: the standard action buttons of Argon Combat HUD spend the action.
+- The movement recorded in combat now lasts until the creature's own next turn, instead of being cleared at every turn.
+- Action Keeper: fixed the "not participating" message when more than one encounter is running.
+
 ## 0.13.0
 
 - **Better Windows and Action Keeper are now part of Foundry Automation.** Turn the old modules off in *Manage Modules*. Your windows, each token's number of slots and your settings are kept. While an old module is still on, it stays in charge and GMs see a reminder.
