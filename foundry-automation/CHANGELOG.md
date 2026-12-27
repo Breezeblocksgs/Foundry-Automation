@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.0
 
 - Light on Demand: right-click a token that carries a candle, lamp, hooded lantern, bullseye lantern or torch, even inside a container, to light it or put it out. Players have one light at a time. GMs can light any of them on any token, several at once. The light each source makes is set in the module settings, in the Light tab.
 
