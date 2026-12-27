@@ -1,0 +1,62 @@
+{
+  "BETTER_WINDOWS": {
+    "Controls": {
+      "CreateWindow": "Criar Janela Melhorada",
+      "ConvertSelected": "Converter Paredes Selecionadas em Janelas Melhoradas"
+    },
+    "Notifications": {
+      "NoWallsSelected": "Nenhuma parede comum selecionada. Selecione uma ou mais paredes primeiro.",
+      "ConvertedWalls": "{count} parede(s) convertida(s) em Janela Melhorada.",
+      "TooLargeToVault": "Essa criatura é grande demais para transpor essa janela."
+    },
+    "Config": {
+      "Legend": "Janela Melhorada",
+      "Material": "Material",
+      "MaterialGlass": "Vidro",
+      "MaterialOpaque": "Opaco",
+      "ClosedMovement": "Passagem de Tokens",
+      "ClosedMovementBlocked": "Qualquer um pode passar",
+      "ClosedMovementVaultable": "Limitado por tamanho",
+      "MaxVaultSize": "Maior Tamanho Permitido",
+      "MaxVaultSizeHint": "Tokens maiores são bloqueados. Requer o sistema dnd5e.",
+      "MaterialHint": "Opaco sempre bloqueia visão e luz enquanto fechada. Vidro permite escolher o que bloqueia.",
+      "ClosedMovementImpassable": "Bloqueado (ninguém pode passar)",
+      "Title": "Configuração da Janela Melhorada",
+      "Submit": "Atualizar Janela",
+      "WhenClosed": "Fechada ou Trancada",
+      "WhenOpen": "Aberta",
+      "WindowConfiguration": "Configuração da Janela",
+      "WindowState": "Estado da Janela",
+      "WindowSound": "Som da Janela",
+      "WindowAnimation": "Animação da Janela",
+      "WindowTexture": "Textura da Janela",
+      "WindowTextureHint": "A animação só aparece quando há uma textura definida.",
+      "FlipTexture": "Inverter Textura da Janela",
+      "DoubleWindow": "Janela Dupla",
+      "StrengthHint": "O quanto a janela se move ao abrir, de 0 a 2."
+    },
+    "DoorControl": {
+      "Open": "Janela Aberta",
+      "Closed": "Janela Fechada",
+      "Locked": "Janela Trancada"
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "Ativar Janelas Melhoradas",
+        "Hint": "Adiciona janelas às ferramentas de Paredes, com ícones, configurações e regras de movimento próprias. Se desativado, as janelas existentes se comportam como portas. Requer recarregar."
+      },
+      "DefaultVaultSize": {
+        "Name": "Maior Tamanho Padrão",
+        "Hint": "O maior tamanho que passa por uma Janela Melhorada recém-criada ou convertida quando a passagem é limitada por tamanho. Janelas existentes não são afetadas."
+      },
+      "DefaultMaterial": {
+        "Name": "Material Padrão",
+        "Hint": "O material das Janelas Melhoradas recém-criadas e das paredes sólidas convertidas. Paredes que já permitem ver através, como as janelas do Foundry, viram vidro e mantêm suas restrições."
+      },
+      "DefaultClosedMovement": {
+        "Name": "Passagem de Tokens Padrão",
+        "Hint": "Quem pode passar por uma Janela Melhorada recém-criada ou convertida enquanto ela está aberta. Janelas existentes não são afetadas."
+      }
+    }
+  }
+}

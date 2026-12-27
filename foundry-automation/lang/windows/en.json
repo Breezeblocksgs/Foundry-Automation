@@ -1,0 +1,62 @@
+{
+  "BETTER_WINDOWS": {
+    "Controls": {
+      "CreateWindow": "Create Better Window",
+      "ConvertSelected": "Convert Selected Walls to Better Windows"
+    },
+    "Notifications": {
+      "NoWallsSelected": "No regular walls selected. Select one or more walls first.",
+      "ConvertedWalls": "Converted {count} wall(s) to Better Windows.",
+      "TooLargeToVault": "This creature is too large to vault through that window."
+    },
+    "Config": {
+      "Legend": "Better Window",
+      "Material": "Material",
+      "MaterialGlass": "Glass",
+      "MaterialOpaque": "Opaque",
+      "ClosedMovement": "Token Passage",
+      "ClosedMovementBlocked": "Anyone can pass",
+      "ClosedMovementVaultable": "Size-limited",
+      "MaxVaultSize": "Largest Size Allowed",
+      "MaxVaultSizeHint": "Larger tokens are stopped. Needs the dnd5e system.",
+      "MaterialHint": "Opaque always blocks sight and light while closed. Glass lets you choose what it blocks.",
+      "ClosedMovementImpassable": "Blocked (no one can pass)",
+      "Title": "Better Window Configuration",
+      "Submit": "Update Window",
+      "WhenClosed": "When Closed or Locked",
+      "WhenOpen": "When Open",
+      "WindowConfiguration": "Window Configuration",
+      "WindowState": "Window State",
+      "WindowSound": "Window Sound",
+      "WindowAnimation": "Window Animation",
+      "WindowTexture": "Window Texture",
+      "WindowTextureHint": "The animation is only shown when a texture is set.",
+      "FlipTexture": "Flip Window Texture",
+      "DoubleWindow": "Double Window",
+      "StrengthHint": "How far the window moves when it opens, from 0 to 2."
+    },
+    "DoorControl": {
+      "Open": "Open Window",
+      "Closed": "Closed Window",
+      "Locked": "Locked Window"
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "Enable Better Windows",
+        "Hint": "Adds windows to the Walls tools, with their own icons, settings and movement rules. When off, existing windows behave like doors. Requires reload."
+      },
+      "DefaultVaultSize": {
+        "Name": "Default Largest Size",
+        "Hint": "The largest size allowed through a newly created or converted Better Window when its passage is size-limited. Existing windows are unaffected."
+      },
+      "DefaultMaterial": {
+        "Name": "Default Material",
+        "Hint": "The material of newly created Better Windows, and of solid walls converted into one. Converted see-through walls, such as Foundry windows, become glass and keep their restrictions."
+      },
+      "DefaultClosedMovement": {
+        "Name": "Default Token Passage",
+        "Hint": "Who can pass through a newly created or converted Better Window while it is open. Existing windows are unaffected."
+      }
+    }
+  }
+}

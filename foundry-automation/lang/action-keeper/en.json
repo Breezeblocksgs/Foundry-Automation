@@ -1,0 +1,27 @@
+{
+  "ACTION_KEEPER": {
+    "PanelTitle": "Action Keeper",
+    "SceneControlTitle": "Toggle Action Keeper",
+    "ConfigureButton": "Configure",
+    "NoTokenSelected": "No token selected.",
+    "NotInCombat": "This token is not participating in the current combat.",
+    "Available": "Available",
+    "Used": "Used",
+    "GroupMain": "Main Action",
+    "GroupBonus": "Bonus Action",
+    "GroupReaction": "Reaction",
+    "GroupMovement": "Movement",
+    "AutoOpen": "Auto-open on combat start",
+    "AutoOpenHint": "Automatically open the Action Keeper panel when combat begins.",
+    "AutoClose": "Auto-close on combat end",
+    "AutoCloseHint": "Automatically close the Action Keeper panel when combat ends.",
+    "LabeledButtons": "Labeled buttons",
+    "LabeledButtonsHint": "Show the icon and Available/Used text on each slot. When off, slots render as compact filled/hollow circles.",
+    "Language": "Language",
+    "LanguageHint": "Panel language for all players (English, Português, Español, Deutsch, Русский).",
+    "Enabled": "Enable Action Keeper",
+    "EnabledHint": "Adds the action tracker panel and its button in the Token controls. Requires reload.",
+    "AutoSpend": "Spend actions automatically",
+    "AutoSpendHint": "During combat, using an item, spell or feature marks its action, bonus action or reaction as used. Movement is always marked by hand."
+  }
+}

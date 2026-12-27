@@ -1,0 +1,27 @@
+{
+  "ACTION_KEEPER": {
+    "PanelTitle": "Action Keeper",
+    "SceneControlTitle": "Action Keeper umschalten",
+    "ConfigureButton": "Konfigurieren",
+    "NoTokenSelected": "Kein Token ausgewählt.",
+    "NotInCombat": "Dieses Token nimmt nicht am aktuellen Kampf teil.",
+    "Available": "Verfügbar",
+    "Used": "Verbraucht",
+    "GroupMain": "Hauptaktion",
+    "GroupBonus": "Bonusaktion",
+    "GroupReaction": "Reaktion",
+    "GroupMovement": "Bewegung",
+    "AutoOpen": "Bei Kampfbeginn automatisch öffnen",
+    "AutoOpenHint": "Öffnet das Action-Keeper-Fenster automatisch, wenn ein Kampf beginnt.",
+    "AutoClose": "Bei Kampfende automatisch schließen",
+    "AutoCloseHint": "Schließt das Action-Keeper-Fenster automatisch, wenn der Kampf endet.",
+    "LabeledButtons": "Beschriftete Schaltflächen",
+    "LabeledButtonsHint": "Zeigt Symbol und Text (Verfügbar/Verbraucht) für jeden Slot. Wenn deaktiviert, werden Slots als kompakte gefüllte/leere Kreise dargestellt.",
+    "Language": "Sprache",
+    "LanguageHint": "Panel-Sprache für alle Spieler (Englisch, Portugiesisch, Spanisch, Deutsch, Russisch).",
+    "Enabled": "Action Keeper aktivieren",
+    "EnabledHint": "Fügt den Aktions-Tracker und seine Schaltfläche in der Token-Steuerung hinzu. Neuladen erforderlich.",
+    "AutoSpend": "Aktionen automatisch verbrauchen",
+    "AutoSpendHint": "Im Kampf markiert die Verwendung eines Gegenstands, Zaubers oder Merkmals die Aktion, Bonusaktion oder Reaktion als verbraucht. Bewegung wird immer von Hand markiert."
+  }
+}

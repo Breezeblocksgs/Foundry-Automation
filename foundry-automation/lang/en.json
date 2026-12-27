@@ -8,8 +8,8 @@
     },
     "Settings": {
       "Enabled": {
-        "Name": "Enable automation",
-        "Hint": "Run configured item automations. Requires reload."
+        "Name": "Enable Foundry Automation",
+        "Hint": "Turns every feature of the module on or off. Requires reload."
       },
       "WeaponMastery": {
         "Name": "Weapon Mastery reminders",
@@ -860,6 +860,14 @@
       "Denied": "Denied",
       "NoGM": "A GM must be online to allow it.",
       "Failed": "{target} can't mount or dismount now. Check that the tokens are close enough and free."
-    }
+    },
+    "SettingsTabs": {
+      "general": "General",
+      "automation": "Automation",
+      "actions": "Action Keeper",
+      "windows": "Windows",
+      "light": "Light"
+    },
+    "Standalone": "{module} is now part of Foundry Automation. Turn {module} off in Manage Modules to use the built-in version. What you made with it is kept."
   }
 }

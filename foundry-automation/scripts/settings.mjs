@@ -1,5 +1,8 @@
 import { MODULE_ID, I18N } from "./constants.mjs";
+import { ActionKeeperApp } from "./action-keeper/action-keeper-app.mjs";
+import { registerActionKeeperSettings } from "./action-keeper/settings.mjs";
 import { syncLight } from "./light/auto-light.mjs";
+import { registerWindowSettings } from "./windows/settings.mjs";
 
 function registerLightSetting(key, name, config) {
   game.settings.register(MODULE_ID, key, {
@@ -76,4 +79,6 @@ export function registerSettings() {
     type: Boolean,
     default: false
   });
+  registerActionKeeperSettings(() => ActionKeeperApp.refreshIfOpen());
+  registerWindowSettings();
 }

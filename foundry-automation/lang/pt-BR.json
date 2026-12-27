@@ -8,8 +8,8 @@
     },
     "Settings": {
       "Enabled": {
-        "Name": "Ativar automação",
-        "Hint": "Executa as automações configuradas nos itens. Requer recarregar."
+        "Name": "Ativar Foundry Automation",
+        "Hint": "Liga ou desliga todos os recursos do módulo. Requer recarregar."
       },
       "WeaponMastery": {
         "Name": "Lembretes de Maestria em Arma",
@@ -860,6 +860,14 @@
       "Denied": "Negado",
       "NoGM": "Um Mestre precisa estar online para permitir.",
       "Failed": "{target} não pode montar ou desmontar agora. Verifique se os tokens estão próximos e livres."
-    }
+    },
+    "SettingsTabs": {
+      "general": "Geral",
+      "automation": "Automação",
+      "actions": "Action Keeper",
+      "windows": "Janelas",
+      "light": "Luz"
+    },
+    "Standalone": "{module} agora faz parte do Foundry Automation. Desative {module} em Gerenciar Módulos para usar a versão integrada. O que você criou com ele é mantido."
   }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Better Windows and Action Keeper are now part of Foundry Automation.** Turn the old modules off in *Manage Modules*. Your windows, each token's number of slots and your settings are kept. While an old module is still on, it stays in charge and GMs see a reminder.
+- Module settings are split into tabs: General, Automation, Action Keeper, Windows and Light.
+- Action Keeper: using an item, spell or feature in combat marks its action, bonus action or reaction as used. *Spend actions automatically* turns it off.
+- Action Keeper: *Enable Action Keeper* turns the whole feature off.
+- Action Keeper: the panel now opens for every player when combat starts. It could stay closed when the GM's reset arrived first.
+- Better Windows: a rider and its mount only pass through a size-limited window if both fit.
+
 ## 0.12.0
 
 - Automatic Light: a checkbox under *Global Illumination* in the scene settings makes the scene brighter or darker with the calendar's time of day. The minimum and maximum light, the darkest hour and the brightest hour are in the module settings. Locking the scene's darkness level pauses it.

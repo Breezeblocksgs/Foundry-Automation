@@ -1,0 +1,27 @@
+{
+  "ACTION_KEEPER": {
+    "PanelTitle": "Action Keeper",
+    "SceneControlTitle": "Alternar Action Keeper",
+    "ConfigureButton": "Configurar",
+    "NoTokenSelected": "Nenhum token selecionado.",
+    "NotInCombat": "Este token não está participando do combate atual.",
+    "Available": "Disponível",
+    "Used": "Usado",
+    "GroupMain": "Ação Principal",
+    "GroupBonus": "Ação Bônus",
+    "GroupReaction": "Reação",
+    "GroupMovement": "Movimento",
+    "AutoOpen": "Abrir automaticamente ao iniciar combate",
+    "AutoOpenHint": "Abre automaticamente o painel do Action Keeper quando o combate começa.",
+    "AutoClose": "Fechar automaticamente ao encerrar combate",
+    "AutoCloseHint": "Fecha automaticamente o painel do Action Keeper quando o combate termina.",
+    "LabeledButtons": "Botões com texto",
+    "LabeledButtonsHint": "Mostra o ícone e o texto Disponível/Usado em cada espaço. Quando desativado, os espaços aparecem como círculos compactos preenchidos/vazios.",
+    "Language": "Idioma",
+    "LanguageHint": "Idioma do painel para todos os jogadores (Inglês, Português, Espanhol, Alemão, Russo).",
+    "Enabled": "Ativar Action Keeper",
+    "EnabledHint": "Adiciona o painel de controle de ações e o botão nos controles de Token. Requer recarregar.",
+    "AutoSpend": "Gastar ações automaticamente",
+    "AutoSpendHint": "Durante o combate, usar um item, magia ou característica marca a ação, ação bônus ou reação como usada. O movimento é sempre marcado à mão."
+  }
+}

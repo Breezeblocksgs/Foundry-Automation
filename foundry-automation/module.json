@@ -2,7 +2,7 @@
   "id": "foundry-automation",
   "type": "module",
   "title": "Foundry Automation",
-  "description": "Native activity-driven automation for D&D 5e items and effects.",
+  "description": "A toolbox for D&D 5e tables: item automation, weapon mastery, an action tracker, openable windows, mounts, token sounds, automatic light and faster scenes.",
   "version": "0.12.0",
   "url": "https://github.com/Breezeblocksgs/Foundry-Automation",
   "manifest": "https://github.com/Breezeblocksgs/Foundry-Automation/releases/latest/download/module.json",
@@ -21,6 +21,16 @@
           "verified": "6.1.2"
         }
       }
+    ],
+    "conflicts": [
+      {
+        "id": "better-windows",
+        "type": "module"
+      },
+      {
+        "id": "action-keeper",
+        "type": "module"
+      }
     ]
   },
   "esmodules": [
@@ -28,7 +38,10 @@
   ],
   "styles": [
     "styles/foundry-automation.css",
-    "styles/status-names.css"
+    "styles/status-names.css",
+    "styles/settings-tabs.css",
+    "styles/better-windows.css",
+    "styles/action-keeper.css"
   ],
   "languages": [
     {
@@ -40,6 +53,41 @@
       "lang": "pt-BR",
       "name": "Português (Brasil)",
       "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/windows/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/windows/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/action-keeper/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/action-keeper/pt-BR.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/action-keeper/es.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/action-keeper/de.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/action-keeper/ru.json"
     }
   ],
   "socket": true

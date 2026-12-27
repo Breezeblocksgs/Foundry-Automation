@@ -1,5 +1,6 @@
 import { MODULE_ID, MIN_DND5E, I18N } from "./constants.mjs";
 import { registerSettings } from "./settings.mjs";
+import { registerActionKeeper } from "./action-keeper/action-keeper.mjs";
 import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
@@ -15,11 +16,14 @@ import { registerAutoLightUI } from "./ui/auto-light.mjs";
 import { registerCommandWindow } from "./ui/command-window.mjs";
 import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
+import { registerSettingsTabs } from "./ui/settings-tabs.mjs";
 import { registerStatusNames } from "./ui/status-names.mjs";
 import { registerTokenSoundUI } from "./ui/token-sound.mjs";
+import { registerWindows } from "./windows/windows.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
+  registerSettingsTabs();
   if (!game.settings.get(MODULE_ID, "enabled")) return;
   registerChangeLevel();
   registerCommandWindow();
@@ -31,6 +35,8 @@ Hooks.once("init", () => {
   registerStatusNames();
   registerAutoLight();
   registerAutoLightUI();
+  registerWindows();
+  registerActionKeeper();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 

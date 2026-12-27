@@ -1,0 +1,27 @@
+nav.tabs.foundry-automation-settings {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+
+  button {
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    padding: 0.35rem 0.6rem;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+}
+
+/* A search looks at every tab at once. */
+.category-browser:has(input[type="search"]:not(:placeholder-shown)) {
+  nav.tabs.foundry-automation-settings {
+    display: none;
+  }
+
+  .tab.foundry-automation-settings {
+    display: flex;
+  }
+}

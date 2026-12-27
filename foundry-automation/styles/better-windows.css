@@ -1,0 +1,10 @@
+/* Toolbar tool icon: an <img> injected directly by draw-tool.mjs (not styled via Foundry's
+   icon-class mechanism, whose actual DOM shape isn't documented). The SVG's stroke="currentColor"
+   doesn't inherit page color inside an <img>, so force it white to match the dark control bar. */
+img.better-windows-tool-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  filter: brightness(0) invert(1);
+}
