@@ -10,19 +10,20 @@ export const SETTINGS_TABS = [
     keys: ["actionKeeper", "autoSpendActions", "extraActions", "limitMovement", "autoOpenOnCombatStart", "autoCloseOnCombatEnd", "labeledButtons", "language"]
   },
   { id: "windows", icon: "fa-solid fa-window-frame", keys: ["windows", "defaultMaterial", "defaultClosedMovement", "defaultVaultSize"] },
-  { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour"] }
+  { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour", "lightSources"] }
 ];
 
 const tabOf = key => SETTINGS_TABS.find(tab => tab.keys.includes(key)) ?? SETTINGS_TABS[0];
 
 /** Splits our page of Configure Settings into tabs. The inputs stay in Foundry's form, which still saves them. */
 function onRenderSettingsConfig(app, element) {
-  const inputs = [...element.querySelectorAll(`[name^="${MODULE_ID}."]`)];
+  // Submenu buttons have their key in the dataset instead of a name.
+  const inputs = [...element.querySelectorAll(`[name^="${MODULE_ID}."], button[data-key^="${MODULE_ID}."]`)];
   const page = inputs[0]?.closest("[data-category]");
   if (!page || page.querySelector(`[data-group="${GROUP}"]`)) return;
   const groups = new Map(SETTINGS_TABS.map(tab => [tab, []]));
   for (const input of inputs) {
-    const key = input.name.slice(MODULE_ID.length + 1);
+    const key = (input.name || input.dataset.key).slice(MODULE_ID.length + 1);
     groups.get(tabOf(key)).push({ key, row: input.closest(".form-group") });
   }
   const tabs = SETTINGS_TABS.filter(tab => groups.get(tab).length);

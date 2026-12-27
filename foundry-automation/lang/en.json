@@ -35,6 +35,11 @@
         "Name": "Automatic light: brightest hour",
         "Hint": "Time of day when the light is at its maximum. It falls steadily from here to the darkest hour."
       },
+      "LightSources": {
+        "Name": "Light on Demand: light sources",
+        "Hint": "The light made by a candle, lamp, hooded lantern, bullseye lantern and torch when a token lights them from its right-click menu.",
+        "Label": "Configure Lights"
+      },
       "Performance": {
         "Name": "Faster canvas",
         "Hint": "Skips repeated light, vision and token calculations, and frees the images of scenes you left sooner. Lights, effects and fog look the same. Applies only to this device. Requires reload."
@@ -826,6 +831,16 @@
     "AutoLight": {
       "Label": "Automatic Light",
       "Hint": "The calendar's time of day sets this scene's darkness level. Needs Global Illumination on. Lock the darkness level to pause it. The light range and hours are in the module settings."
+    },
+    "LightOnDemand": {
+      "Button": "Light Sources",
+      "Save": "Save Changes",
+      "Failed": "The light couldn't be changed.",
+      "candle": "Candle",
+      "lamp": "Lamp",
+      "hoodedLantern": "Hooded Lantern",
+      "bullseyeLantern": "Bullseye Lantern",
+      "torch": "Torch"
     },
     "Teleport": {
       "Name": "Teleport Token",

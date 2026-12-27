@@ -24,6 +24,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | **Tokens** | |
 | [Mounts](#mounts) | Rider and mount share the same place, and move and turn together. |
 | [Sound on Demand](#sound-on-demand) | A token has its own sound, played around it or at the press of a button. |
+| [Light on Demand](#light-on-demand) | Right-click a token to light the torch, lantern, lamp or candle it carries. |
 | [Teleport Token](#teleport-token) | Press M to move the selected token to the mouse cursor. |
 | [Status effect names](#status-effect-names) | The status effects menu shows names, not just icons. |
 | **Writing** | |
@@ -205,6 +206,16 @@ Open a token's settings, go to the **Sound** tab, turn on **Enable Sound** and c
 
 For a sound that only plays on demand, turn **Play Continuously** off. Volume follows each user's *Ambient* slider.
 
+### Light on Demand
+
+Right-click a token and click the flame to see its light sources: **Candle**, **Lamp**, **Hooded Lantern**, **Bullseye Lantern** and **Torch**. Click one to light it, and again to put it out.
+- **Players** see the button on tokens they own that carry at least one of these items, even inside a container. One light at a time: lighting another puts out the first.
+- **GMs** can light any of them on any token, several at once, without the item.
+
+Items are recognized by their name, in English or in Foundry's language, or by their identifier. An item with quantity 0 doesn't count. Lighting doesn't use up the item, and a light stays on until someone puts it out, even if the item is gone.
+
+The token's own light, set in its settings, is not changed. To choose the light each source makes, go to the module settings, **Light** tab, **Configure Lights**. Changes apply at once to what is already lit. The defaults follow the D&D rules, in feet.
+
 ### Teleport Token
 
 Select one token, point the mouse at a place in the scene and press **M**. The token moves there at once, through walls, and snaps to the grid. It keeps its elevation, unless you are viewing another level: then it moves to that level's floor. Locked tokens stay in place.
@@ -249,6 +260,7 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | | Default Largest Size | Size limit of new windows, when their passage is size-limited. | Medium |
 | **Light** | Minimum / maximum | Light at the darkest and brightest hours, from 0 to 1. | 0.1 / 1 |
 | | Darkest / brightest hour | Times of day with the least and most light. | 00:00 / 12:00 |
+| | Light on Demand: light sources | The light made by each source: radius, angle, color, animation and so on. See [Light on Demand](#light-on-demand). | D&D rules |
 
 The window defaults never change windows that already exist. The keys of Teleport Token and Text Commands are in **Configure Controls → Foundry Automation**.
 

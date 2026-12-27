@@ -2,6 +2,8 @@ import { MODULE_ID, I18N } from "./constants.mjs";
 import { ActionKeeperApp } from "./action-keeper/action-keeper-app.mjs";
 import { registerActionKeeperSettings } from "./action-keeper/settings.mjs";
 import { syncLight } from "./light/auto-light.mjs";
+import { relight } from "./light/light-on-demand.mjs";
+import { LightSourcesConfig } from "./ui/light-sources-config.mjs";
 import { registerWindowSettings } from "./windows/settings.mjs";
 
 function registerLightSetting(key, name, config) {
@@ -62,6 +64,16 @@ export function registerSettings() {
   });
   registerLightSetting("darkestHour", "DarkestHour", hour("00:00"));
   registerLightSetting("brightestHour", "BrightestHour", hour("12:00"));
+  game.settings.register(MODULE_ID, "lightSources", { scope: "world", config: false, type: Object, default: {}, onChange: relight });
+  // Same key as its data, which is how the settings tabs find its row.
+  game.settings.registerMenu(MODULE_ID, "lightSources", {
+    name: `${I18N}.Settings.LightSources.Name`,
+    hint: `${I18N}.Settings.LightSources.Hint`,
+    label: `${I18N}.Settings.LightSources.Label`,
+    icon: "fa-solid fa-fire",
+    type: LightSourcesConfig,
+    restricted: true
+  });
   game.settings.register(MODULE_ID, "performance", {
     name: `${I18N}.Settings.Performance.Name`,
     hint: `${I18N}.Settings.Performance.Hint`,

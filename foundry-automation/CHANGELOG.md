@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Light on Demand: right-click a token that carries a candle, lamp, hooded lantern, bullseye lantern or torch, even inside a container, to light it or put it out. Players have one light at a time. GMs can light any of them on any token, several at once. The light each source makes is set in the module settings, in the Light tab.
+
 ## 0.14.0
 
 - Action Keeper: Haste, Potion of Speed and Action Surge add an **Extra Main Action** that disappears with them. Any other effect can add extra actions, bonus actions or reactions with the key `flags.foundry-automation.extra.main`, `.bonus` or `.reaction`.

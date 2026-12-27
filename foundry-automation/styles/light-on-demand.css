@@ -1,0 +1,46 @@
+.foundry-automation-lights {
+  position: relative;
+
+  .palette {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px);
+    width: max-content;
+    max-height: none;
+    padding: 6px;
+
+    &.active {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    button {
+      width: 100%;
+      height: auto;
+      padding: 4px 8px;
+      justify-content: start;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    button[aria-pressed="true"] {
+      color: var(--control-active-icon-color, #fff);
+      font-weight: bold;
+      outline: 1px solid currentColor;
+    }
+  }
+}
+
+.foundry-automation-light-sources {
+  .window-content {
+    overflow-y: auto;
+  }
+
+  summary {
+    padding: 0.35rem 0;
+    font-weight: bold;
+    cursor: var(--cursor-pointer);
+  }
+}

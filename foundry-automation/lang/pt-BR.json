@@ -35,6 +35,11 @@
         "Name": "Luz automática: hora mais clara",
         "Hint": "Hora do dia em que a luz está no máximo. Daqui ela desce aos poucos até a hora mais escura."
       },
+      "LightSources": {
+        "Name": "Luz sob Demanda: fontes de luz",
+        "Hint": "A luz criada por vela, lâmpada, lanterna coberta, lanterna furta-fogo e tocha quando um token as acende pelo menu do botão direito.",
+        "Label": "Configurar Luzes"
+      },
       "Performance": {
         "Name": "Cena mais rápida",
         "Hint": "Evita cálculos repetidos de luz, visão e tokens, e libera mais cedo as imagens das cenas que você deixou. Luzes, efeitos e névoa ficam iguais. Vale só para este dispositivo. Requer recarregar."
@@ -826,6 +831,16 @@
     "AutoLight": {
       "Label": "Luz Automática",
       "Hint": "A hora do calendário define o nível de escuridão desta cena. Precisa da Iluminação Global ativada. Trave o nível de escuridão para pausar. O alcance da luz e as horas ficam nas configurações do módulo."
+    },
+    "LightOnDemand": {
+      "Button": "Fontes de Luz",
+      "Save": "Salvar Alterações",
+      "Failed": "Não foi possível mudar a luz.",
+      "candle": "Vela",
+      "lamp": "Lâmpada",
+      "hoodedLantern": "Lanterna Coberta",
+      "bullseyeLantern": "Lanterna Furta-Fogo",
+      "torch": "Tocha"
     },
     "Teleport": {
       "Name": "Teletransportar Token",

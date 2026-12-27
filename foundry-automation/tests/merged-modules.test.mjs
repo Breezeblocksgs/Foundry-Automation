@@ -23,6 +23,7 @@ globalThis.game = {
   i18n: { localize: key => key },
   settings: {
     register: (namespace, key, data) => registered.set(key, data),
+    registerMenu: (namespace, key, data) => registered.set(key, data),
     get: (namespace, key) => registered.get(key).default,
     storage: new Map([["world", { getSetting: key => key in stored ? { _source: { value: stored[key] } } : undefined }]])
   }
