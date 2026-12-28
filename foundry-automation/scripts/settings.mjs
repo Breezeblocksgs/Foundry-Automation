@@ -3,6 +3,7 @@ import { ActionKeeperApp } from "./action-keeper/action-keeper-app.mjs";
 import { registerActionKeeperSettings } from "./action-keeper/settings.mjs";
 import { syncLight } from "./light/auto-light.mjs";
 import { relight } from "./light/light-on-demand.mjs";
+import { syncNotesAccess } from "./notes/notes.mjs";
 import { LightSourcesConfig } from "./ui/light-sources-config.mjs";
 import { registerWindowSettings } from "./windows/settings.mjs";
 
@@ -82,6 +83,15 @@ export function registerSettings() {
     type: Boolean,
     default: true,
     requiresReload: true
+  });
+  game.settings.register(MODULE_ID, "playerNotes", {
+    name: `${I18N}.Settings.PlayerNotes.Name`,
+    hint: `${I18N}.Settings.PlayerNotes.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: syncNotesAccess
   });
   game.settings.register(MODULE_ID, "performance", {
     name: `${I18N}.Settings.Performance.Name`,

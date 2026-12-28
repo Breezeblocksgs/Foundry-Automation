@@ -43,7 +43,8 @@
     "styles/light-on-demand.css",
     "styles/better-windows.css",
     "styles/action-keeper.css",
-    "styles/file-window.css"
+    "styles/file-window.css",
+    "styles/notes.css"
   ],
   "languages": [
     {

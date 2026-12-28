@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- File manager: a new window replaces Foundry's file picker everywhere, and opens by itself with F9 or the **Files** button in the Settings sidebar. It has a folder tree, small previews, search in subfolders, sorting, multiple selection, keyboard and right-click. Folders with thousands of files open at once. Turn it off with *File manager* in the module settings.
+- GM Notes: press F9 to show or hide a floating notepad with tabs, pages and Foundry's rich text editor. It saves by itself. *Players have notes*, off by default, gives players their own.
+- File manager: a new window replaces Foundry's file picker everywhere, and opens by itself with Shift+F9 or the **Files** button in the Settings sidebar. It has a folder tree, small previews, search in subfolders, sorting, multiple selection, keyboard and right-click. Folders with thousands of files open at once. Turn it off with *File manager* in the module settings.
 - File manager: upload many files or whole folders together, with progress and one question for names that already exist. Files can be copied to another folder.
 - File manager: with the optional helper program on the server, GMs can move, rename and delete files and folders. Documents that use a moved file are updated, and deleted files go to a trash. See the README to set it up.
 

@@ -1,0 +1,10 @@
+<nav class="notes-tabs" aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.Tabs"}}">
+  <div>
+    {{#each tabs}}
+    <button type="button" data-action="openTab" data-id="{{id}}" {{#if active}}aria-current="true"{{/if}}>{{name}}</button>
+    {{/each}}
+  </div>
+  <button type="button" class="icon fa-solid fa-plus" data-action="addTab" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.AddTab"}}"></button>
+  <button type="button" class="icon fa-solid fa-pen" data-action="renameTab" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.RenameTab"}}"></button>
+  <button type="button" class="icon fa-solid fa-trash" data-action="deleteTab" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.DeleteTab"}}"></button>
+</nav>

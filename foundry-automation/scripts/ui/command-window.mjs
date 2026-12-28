@@ -23,6 +23,20 @@ export function matchesBinding(key, event, bindings) {
   });
 }
 
+/**
+ * Foundry ignores keybindings while a text field has focus. This also runs `toggle` there.
+ * It returns false when it did nothing, and then the key keeps its usual effect.
+ */
+export function bindInTextFields(action, toggle) {
+  window.addEventListener("keydown", event => {
+    if (event.repeat || event.isComposing || !event.key || !game.keyboard?.hasFocus) return;
+    const { key } = foundry.helpers.interaction.KeyboardManager.getKeyboardEventContext(event);
+    if (!matchesBinding(key, event, game.keybindings.get(MODULE_ID, action)) || !toggle()) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, { capture: true });
+}
+
 function renderCommand({ id, code, example }) {
   const name = L(`List.${id}.Name`);
   const hint = L(`List.${id}.Hint`);
@@ -101,15 +115,7 @@ export function registerCommandWindow() {
     editable: [{ key: "F8" }],
     onDown: toggle
   });
-  // Foundry ignores keybindings while a text field has focus, which is when this one is needed most.
-  window.addEventListener("keydown", event => {
-    if (event.repeat || event.isComposing || !event.key || !game.keyboard?.hasFocus) return;
-    const { key } = foundry.helpers.interaction.KeyboardManager.getKeyboardEventContext(event);
-    if (!matchesBinding(key, event, game.keybindings.get(MODULE_ID, ACTION))) return;
-    event.preventDefault();
-    event.stopPropagation();
-    toggle();
-  }, { capture: true });
+  bindInTextFields(ACTION, toggle);
 
   trackTextFields();
   Hooks.on("createProseMirrorEditor", trackEditor);

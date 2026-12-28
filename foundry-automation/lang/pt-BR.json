@@ -50,7 +50,11 @@
       },
       "FileManager": {
         "Name": "Gerenciador de arquivos",
-        "Hint": "Troca o seletor de arquivos do Foundry por uma janela mais rápida, que também abre sozinha com F9 ou pela barra lateral de Configurações. Requer recarregar."
+        "Hint": "Troca o seletor de arquivos do Foundry por uma janela mais rápida, que também abre sozinha com Shift+F9 ou pela barra lateral de Configurações. Requer recarregar."
+      },
+      "PlayerNotes": {
+        "Name": "Jogadores têm anotações",
+        "Hint": "Jogadores também podem abrir a janela de anotações e ter as suas. Nenhuma janela as mostra a outra pessoa, nem ao Mestre. O que os jogadores já escreveram é mantido enquanto isto estiver desligado."
       }
     },
     "Action": {
@@ -886,7 +890,8 @@
       "actions": "Action Keeper",
       "windows": "Janelas",
       "light": "Luz",
-      "files": "Arquivos"
+      "files": "Arquivos",
+      "notes": "Anotações"
     },
     "Standalone": "{module} agora faz parte do Foundry Automation. Desative {module} em Gerenciar Módulos para usar a versão integrada. O que você criou com ele é mantido.",
     "Files": {
@@ -1007,6 +1012,28 @@
         "exists": "Já existe algo com este nome lá.",
         "failed": "O servidor não conseguiu fazer isso. Veja a saída do programa auxiliar."
       }
+    },
+    "Notes": {
+      "Toggle": "Mostrar ou esconder as anotações",
+      "KeyHint": "Também funciona enquanto você escreve.",
+      "Title": "Anotações",
+      "Tabs": "Abas",
+      "Pages": "Páginas",
+      "NewTab": "Anotações",
+      "NewPage": "Nova página",
+      "Untitled": "Sem título",
+      "AddTab": "Nova aba",
+      "RenameTab": "Renomear aba",
+      "DeleteTab": "Excluir aba",
+      "DeleteTabConfirm": "Excluir a aba \"{name}\" e suas páginas ({count})? Não dá para desfazer.",
+      "AddPage": "Nova página",
+      "DeletePage": "Excluir página",
+      "DeletePageConfirm": "Excluir a página \"{name}\"? Não dá para desfazer.",
+      "PageName": "Nome da página",
+      "Name": "Nome",
+      "Read": "Ler",
+      "Edit": "Editar",
+      "SaveFailed": "Não foi possível salvar suas anotações. Elas continuam na janela, e a próxima mudança tenta de novo."
     }
   }
 }

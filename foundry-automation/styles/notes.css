@@ -1,0 +1,100 @@
+#foundry-automation-notes {
+  .window-content {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 11rem minmax(0, 1fr);
+    grid-template-areas: "tabs tabs" "pages page";
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  button.icon {
+    flex: 0 0 32px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  [aria-current] {
+    background: color-mix(in srgb, var(--color-warm-2) 32%, transparent);
+  }
+
+  .notes-tabs {
+    grid-area: tabs;
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--color-border);
+
+    > div {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      max-height: 7rem;
+      overflow-y: auto;
+    }
+
+    > div > button {
+      display: block;
+      width: auto;
+      max-width: 14rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .notes-pages {
+    grid-area: pages;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+
+    button {
+      flex: none;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .notes-page {
+    grid-area: page;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px 10px 10px;
+
+    > header {
+      display: flex;
+      gap: 6px;
+
+      input {
+        flex: 1;
+      }
+
+      button:not(.icon) {
+        flex: none;
+        width: auto;
+      }
+    }
+  }
+
+  .notes-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    user-select: text;
+  }
+}

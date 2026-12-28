@@ -38,7 +38,7 @@ export function registerFiles() {
 
   game.keybindings.register(MODULE_ID, "openFiles", {
     name: `${I18N}.Files.Open`,
-    editable: [{ key: "F9" }],
+    editable: [{ key: "F9", modifiers: ["Shift"] }],
     onDown: () => {
       const app = foundry.applications.instances.get(APP_ID);
       if (app) app.close();

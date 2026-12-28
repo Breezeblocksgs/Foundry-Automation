@@ -10,6 +10,7 @@ import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./ma
 import { registerAutoLight } from "./light/auto-light.mjs";
 import { registerLightOnDemand } from "./light/light-on-demand.mjs";
 import { registerMounts } from "./mount/mount.mjs";
+import { registerNotes } from "./notes/notes.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
@@ -42,6 +43,7 @@ Hooks.once("init", () => {
   registerLightOnDemandUI();
   registerWindows();
   registerActionKeeper();
+  registerNotes();
   if (game.settings.get(MODULE_ID, "fileManager")) registerFiles();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });

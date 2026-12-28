@@ -50,7 +50,11 @@
       },
       "FileManager": {
         "Name": "File manager",
-        "Hint": "Replaces Foundry's file picker with a faster window, which also opens by itself with F9 or in the Settings sidebar. Requires reload."
+        "Hint": "Replaces Foundry's file picker with a faster window, which also opens by itself with Shift+F9 or in the Settings sidebar. Requires reload."
+      },
+      "PlayerNotes": {
+        "Name": "Players have notes",
+        "Hint": "Players can also open the notes window and keep their own notes. No window shows them to anyone else, not even to GMs. What players already wrote is kept while this is off."
       }
     },
     "Action": {
@@ -886,7 +890,8 @@
       "actions": "Action Keeper",
       "windows": "Windows",
       "light": "Light",
-      "files": "Files"
+      "files": "Files",
+      "notes": "Notes"
     },
     "Standalone": "{module} is now part of Foundry Automation. Turn {module} off in Manage Modules to use the built-in version. What you made with it is kept.",
     "Files": {
@@ -1007,6 +1012,28 @@
         "exists": "Something with this name is already there.",
         "failed": "The server couldn't do it. See the helper's output."
       }
+    },
+    "Notes": {
+      "Toggle": "Show or hide the notes",
+      "KeyHint": "Also works while you are writing.",
+      "Title": "Notes",
+      "Tabs": "Tabs",
+      "Pages": "Pages",
+      "NewTab": "Notes",
+      "NewPage": "New page",
+      "Untitled": "Untitled",
+      "AddTab": "New tab",
+      "RenameTab": "Rename tab",
+      "DeleteTab": "Delete tab",
+      "DeleteTabConfirm": "Delete the tab \"{name}\" and its pages ({count})? This can't be undone.",
+      "AddPage": "New page",
+      "DeletePage": "Delete page",
+      "DeletePageConfirm": "Delete the page \"{name}\"? This can't be undone.",
+      "PageName": "Page name",
+      "Name": "Name",
+      "Read": "Read",
+      "Edit": "Edit",
+      "SaveFailed": "Your notes couldn't be saved. They stay in the window, and the next change tries again."
     }
   }
 }

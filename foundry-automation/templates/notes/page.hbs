@@ -1,0 +1,11 @@
+<section class="notes-page">
+  <header>
+    <input type="text" value="{{page.name}}" maxlength="120" placeholder="{{localize "FOUNDRY_AUTOMATION.Notes.Untitled"}}" aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.PageName"}}">
+    <button type="button" data-action="toggleEdit">
+      {{#if editing}}<i class="fa-solid fa-book-open" inert></i> {{localize "FOUNDRY_AUTOMATION.Notes.Read"}}
+      {{else}}<i class="fa-solid fa-pen-to-square" inert></i> {{localize "FOUNDRY_AUTOMATION.Notes.Edit"}}{{/if}}
+    </button>
+    <button type="button" class="icon fa-solid fa-trash" data-action="deletePage" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.DeletePage"}}"></button>
+  </header>
+  <div class="notes-body"></div>
+</section>

@@ -11,7 +11,8 @@ export const SETTINGS_TABS = [
   },
   { id: "windows", icon: "fa-solid fa-window-frame", keys: ["windows", "defaultMaterial", "defaultClosedMovement", "defaultVaultSize"] },
   { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour", "lightSources"] },
-  { id: "files", icon: "fa-solid fa-folder-open", keys: ["fileManager"] }
+  { id: "files", icon: "fa-solid fa-folder-open", keys: ["fileManager"] },
+  { id: "notes", icon: "fa-solid fa-note-sticky", keys: ["playerNotes"] }
 ];
 
 const tabOf = key => SETTINGS_TABS.find(tab => tab.keys.includes(key)) ?? SETTINGS_TABS[0];

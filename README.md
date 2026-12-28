@@ -30,6 +30,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | **Files** | |
 | [File manager](#file-manager) | A faster file window with previews, folder uploads and search. Can also move, rename and delete. |
 | **Writing** | |
+| [GM Notes](#gm-notes) | Press F9 for a private notepad with tabs, pages and rollable dice. Can be given to players too. |
 | [Text Commands](#text-commands) | Press F8 in any text to search and insert commands such as `[[/attack extended]]`. |
 
 In English and Brazilian Portuguese. The Action Keeper panel is also in Spanish, German and Russian.
@@ -237,9 +238,22 @@ While editing a description, journal or other text, press **F8** or click the **
 
 Replace placeholders such as `ID` after inserting. To change the key, go to **Configure Controls → Foundry Automation**. Inside a text, a key that types a character only works together with Ctrl or Alt.
 
+### GM Notes
+
+Press **F9** to show or hide your notepad, even while typing. It reopens where you left it, on the same page.
+
+- **Tabs** are at the top and each has its own **pages** on the left. The buttons next to the tabs add, rename and delete.
+- **Write** with Foundry's text editor: formatting, tables, links to documents and commands such as `[[/roll 1d20+5]]`. **F8** lists the commands.
+- **Read** turns the commands into buttons you can click to roll. **Edit** goes back to writing.
+- Everything is saved by itself, on the server, so your notes follow you to other devices.
+
+Only GMs have it, unless **Players have notes** is on in the module settings. Each user has their own notes, and no window shows them to anyone else, not even to GMs. They aren't encrypted, though: someone technical may be able to read them with the browser's console, so don't write passwords in them.
+
+To change the key, go to **Configure Controls → Foundry Automation**.
+
 ### File manager
 
-The new window opens wherever Foundry asks for a file. To just manage files, press **F9** or click **Files** in the Settings sidebar.
+The new window opens wherever Foundry asks for a file. To just manage files, press **Shift+F9** or click **Files** in the Settings sidebar.
 
 - **Upload** many files at once, or drop files and folders from your computer on the window.
 - **Search** filters the open folder. Mark *In subfolders* to look inside every folder below it.
@@ -247,7 +261,7 @@ The new window opens wherever Foundry asks for a file. To just manage files, pre
 - **Copy** selected files to another folder. **Where is it used?** lists the documents of this world that use a file.
 - Drag an image to the canvas to create a tile, as before, with the Tiles tools active.
 
-If another module already replaces the file picker, that one stays, and this window only opens with F9 or the button.
+If another module already replaces the file picker, that one stays, and this window only opens with Shift+F9 or the button.
 
 **Move, rename and delete (GM)**
 
@@ -317,8 +331,9 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | | Darkest / brightest hour | Times of day with the least and most light. | 00:00 / 12:00 |
 | | Light on Demand: light sources | The light made by each source: radius, angle, color, animation and so on. See [Light on Demand](#light-on-demand). | D&D rules |
 | **Files** | File manager ↻ | Replaces Foundry's file picker. See [File manager](#file-manager). | On |
+| **Notes** | Players have notes | Gives players their own [notes](#gm-notes). | Off |
 
-The window defaults never change windows that already exist. The keys of Teleport Token, Text Commands and the file manager are in **Configure Controls → Foundry Automation**.
+The window defaults never change windows that already exist. The keys of Teleport Token, Text Commands, GM Notes and the file manager are in **Configure Controls → Foundry Automation**.
 
 ## Compatibility
 

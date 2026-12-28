@@ -1,0 +1,6 @@
+<nav class="notes-pages" aria-label="{{localize "FOUNDRY_AUTOMATION.Notes.Pages"}}">
+  {{#each pages}}
+  <button type="button" data-action="openPage" data-id="{{id}}" {{#if active}}aria-current="true"{{/if}}><span>{{name}}</span></button>
+  {{/each}}
+  <button type="button" data-action="addPage"><i class="fa-solid fa-plus" inert></i> {{localize "FOUNDRY_AUTOMATION.Notes.AddPage"}}</button>
+</nav>
