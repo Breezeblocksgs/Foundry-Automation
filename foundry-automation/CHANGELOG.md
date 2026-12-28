@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.1
 
 - Better Windows: selecting the window tool now moves the orange dot to it, so Solid Wall and the other wall presets no longer look selected at the same time.
 
