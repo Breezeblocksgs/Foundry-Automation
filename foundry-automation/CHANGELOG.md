@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.16.0
 
 - GM Notes: press F9 to show or hide a floating notepad with tabs, pages and Foundry's rich text editor. It saves by itself. *Players have notes*, off by default, gives players their own.
 - File manager: a new window replaces Foundry's file picker everywhere, and opens by itself with Shift+F9 or the **Files** button in the Settings sidebar. It has a folder tree, small previews, search in subfolders, sorting, multiple selection, keyboard and right-click. Folders with thousands of files open at once. Turn it off with *File manager* in the module settings.
