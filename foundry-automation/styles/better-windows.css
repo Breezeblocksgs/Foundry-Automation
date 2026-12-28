@@ -8,3 +8,12 @@ img.better-windows-tool-icon {
   vertical-align: middle;
   filter: brightness(0) invert(1);
 }
+
+/* Foundry's orange dot marks the wall preset in use. Our tool ignores presets, so while it is active
+   the dot moves to it. Done in CSS because Foundry doesn't refresh the dots when the tool changes. */
+#scene-controls-tools:has([data-tool="better-windows-draw"][aria-pressed="true"]) .notification-pip {
+  display: none;
+}
+#scene-controls-tools li:has([data-tool="better-windows-draw"][aria-pressed="true"]) .notification-pip {
+  display: block;
+}
