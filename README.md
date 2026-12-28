@@ -27,6 +27,8 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Light on Demand](#light-on-demand) | Right-click a token to light the torch, lantern, lamp or candle it carries. |
 | [Teleport Token](#teleport-token) | Press M to move the selected token to the mouse cursor. |
 | [Status effect names](#status-effect-names) | The status effects menu shows names, not just icons. |
+| **Files** | |
+| [File manager](#file-manager) | A faster file window with previews, folder uploads and search. Can also move, rename and delete. |
 | **Writing** | |
 | [Text Commands](#text-commands) | Press F8 in any text to search and insert commands such as `[[/attack extended]]`. |
 
@@ -235,6 +237,59 @@ While editing a description, journal or other text, press **F8** or click the **
 
 Replace placeholders such as `ID` after inserting. To change the key, go to **Configure Controls → Foundry Automation**. Inside a text, a key that types a character only works together with Ctrl or Alt.
 
+### File manager
+
+The new window opens wherever Foundry asks for a file. To just manage files, press **F9** or click **Files** in the Settings sidebar.
+
+- **Upload** many files at once, or drop files and folders from your computer on the window.
+- **Search** filters the open folder. Mark *In subfolders* to look inside every folder below it.
+- **Select** with click, Ctrl, Shift or Ctrl+A. Double-click or Enter opens a folder or picks the file.
+- **Copy** selected files to another folder. **Where is it used?** lists the documents of this world that use a file.
+- Drag an image to the canvas to create a tile, as before, with the Tiles tools active.
+
+If another module already replaces the file picker, that one stays, and this window only opens with F9 or the button.
+
+**Move, rename and delete (GM)**
+
+Foundry has no way to do these, so they need a small helper program running on the server. It works with files in *User Data*, needs [Node.js](https://nodejs.org) 20 or newer, installs nothing and opens no port. Without it, everything else still works.
+
+1. On the server, as the **same user that runs Foundry**, start it with the path of Foundry's `Data` folder:
+
+   ```
+   node /path/to/foundrydata/Data/modules/foundry-automation/helper/foundry-files-helper.mjs --data /path/to/foundrydata/Data
+   ```
+2. Copy the key it prints. Whoever has this key and can upload files can move and delete files, so keep it private.
+3. In Foundry, open **Files**, click **Set up move and delete** and paste the key. Each browser asks for it once.
+
+To keep it running with systemd, create `/etc/systemd/system/foundry-files-helper.service`, then run `systemctl enable --now foundry-files-helper`. The key is in `journalctl -u foundry-files-helper`.
+
+```ini
+[Unit]
+Description=Foundry files helper
+
+[Service]
+User=foundry
+ExecStart=/usr/bin/node /path/to/foundrydata/Data/modules/foundry-automation/helper/foundry-files-helper.mjs --data /path/to/foundrydata/Data
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+With Docker, run it in a second container that shares the data folder. Use the user and group ids of the Foundry container. The key is in `docker logs foundry-files-helper`.
+
+```
+docker run -d --name foundry-files-helper --restart unless-stopped --user 1000:1000 \
+  -v /path/to/foundrydata:/data node:22-alpine \
+  node /data/Data/modules/foundry-automation/helper/foundry-files-helper.mjs --data /data/Data --key-file /data/foundry-files-helper.key
+```
+
+Restart the helper after updating the module.
+
+- **Moving or renaming** shows how many documents use the files, then updates them: this world's documents and its unlocked compendiums. Other worlds, locked compendiums, module settings and the world's background keep the old path.
+- **Deleting** moves files to the **Trash**, where you can restore them. Documents aren't changed, so they work again after a restore. Only **Empty trash** erases for good. Until then, a deleted file can still be opened by someone who knows its new address.
+- The helper refuses to touch Foundry's own folders, module and system files (except their `storage` folder), a world's data, and symbolic links. It never overwrites a file or changes its extension.
+
 ## Module settings
 
 In **Configure Settings → Foundry Automation**, split into tabs. Players only see *Faster canvas*. Settings marked with ↻ need a reload.
@@ -261,8 +316,9 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | **Light** | Minimum / maximum | Light at the darkest and brightest hours, from 0 to 1. | 0.1 / 1 |
 | | Darkest / brightest hour | Times of day with the least and most light. | 00:00 / 12:00 |
 | | Light on Demand: light sources | The light made by each source: radius, angle, color, animation and so on. See [Light on Demand](#light-on-demand). | D&D rules |
+| **Files** | File manager ↻ | Replaces Foundry's file picker. See [File manager](#file-manager). | On |
 
-The window defaults never change windows that already exist. The keys of Teleport Token and Text Commands are in **Configure Controls → Foundry Automation**.
+The window defaults never change windows that already exist. The keys of Teleport Token, Text Commands and the file manager are in **Configure Controls → Foundry Automation**.
 
 ## Compatibility
 

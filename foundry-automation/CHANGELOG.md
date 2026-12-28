@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- File manager: a new window replaces Foundry's file picker everywhere, and opens by itself with F9 or the **Files** button in the Settings sidebar. It has a folder tree, small previews, search in subfolders, sorting, multiple selection, keyboard and right-click. Folders with thousands of files open at once. Turn it off with *File manager* in the module settings.
+- File manager: upload many files or whole folders together, with progress and one question for names that already exist. Files can be copied to another folder.
+- File manager: with the optional helper program on the server, GMs can move, rename and delete files and folders. Documents that use a moved file are updated, and deleted files go to a trash. See the README to set it up.
+
 ## 0.15.1
 
 - Better Windows: selecting the window tool now moves the orange dot to it, so Solid Wall and the other wall presets no longer look selected at the same time.

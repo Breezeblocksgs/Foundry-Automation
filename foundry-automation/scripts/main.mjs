@@ -4,6 +4,7 @@ import { registerActionKeeper } from "./action-keeper/action-keeper.mjs";
 import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
+import { registerFiles } from "./files/files.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
 import { registerAutoLight } from "./light/auto-light.mjs";
@@ -41,6 +42,7 @@ Hooks.once("init", () => {
   registerLightOnDemandUI();
   registerWindows();
   registerActionKeeper();
+  if (game.settings.get(MODULE_ID, "fileManager")) registerFiles();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 

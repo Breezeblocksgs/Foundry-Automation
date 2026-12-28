@@ -42,7 +42,8 @@
     "styles/settings-tabs.css",
     "styles/light-on-demand.css",
     "styles/better-windows.css",
-    "styles/action-keeper.css"
+    "styles/action-keeper.css",
+    "styles/file-window.css"
   ],
   "languages": [
     {

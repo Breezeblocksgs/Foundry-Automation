@@ -74,6 +74,15 @@ export function registerSettings() {
     type: LightSourcesConfig,
     restricted: true
   });
+  game.settings.register(MODULE_ID, "fileManager", {
+    name: `${I18N}.Settings.FileManager.Name`,
+    hint: `${I18N}.Settings.FileManager.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "performance", {
     name: `${I18N}.Settings.Performance.Name`,
     hint: `${I18N}.Settings.Performance.Hint`,

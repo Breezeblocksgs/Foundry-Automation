@@ -1,0 +1,51 @@
+<div class="file-window-body">
+  <header class="files-path">
+    <button type="button" class="icon fa-solid fa-arrow-left" data-action="filesBack" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Back"}}"></button>
+    <button type="button" class="icon fa-solid fa-arrow-right" data-action="filesForward" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Forward"}}"></button>
+    <button type="button" class="icon fa-solid fa-arrow-up" data-action="filesUp" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Up"}}"></button>
+    <nav class="files-crumbs" aria-label="{{localize "FILES.DirectoryPathLabel"}}"></nav>
+    <input type="text" name="target" aria-label="{{localize "FILES.DirectoryPathLabel"}}" hidden>
+    <button type="button" class="icon fa-solid fa-pen-line" data-action="filesEditPath" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.EditPath"}}"></button>
+    <button type="button" class="icon fa-regular fa-star" data-action="filesFavorite" data-tooltip aria-label="{{localize "FILES.AddFavorite"}}"></button>
+    {{#if hasS3}}<select name="bucket" aria-label="{{localize "FILES.S3Label"}}" hidden></select>{{/if}}
+    <input type="search" class="files-search" placeholder="{{localize "FOUNDRY_AUTOMATION.Files.Search"}}" aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Search"}}">
+    <label class="files-deep"><input type="checkbox"> {{localize "FOUNDRY_AUTOMATION.Files.Subfolders"}}</label>
+  </header>
+  <div class="files-tools">
+    <button type="button" data-action="filesUpload"><i class="fa-solid fa-upload" inert></i> {{localize "FILES.Upload"}}</button>
+    <button type="button" data-action="makeDirectory"><i class="fa-solid fa-folder-plus" inert></i> {{localize "FOUNDRY_AUTOMATION.Files.NewFolder"}}</button>
+    <button type="button" data-action="filesEmptyTrash" hidden><i class="fa-solid fa-dumpster" inert></i> {{localize "FOUNDRY_AUTOMATION.Files.EmptyTrash"}}</button>
+    {{#if isGM}}<button type="button" class="icon fa-solid fa-mask" data-action="filesPrivacy" data-tooltip aria-label="{{localize "FILES.TogglePrivacy"}}"></button>{{/if}}
+    <input type="file" class="files-input" multiple hidden>
+    <span class="files-gap"></span>
+    {{#if tileSize}}<label>{{localize "FILES.TileSize"}} <input type="number" name="tileSize" value="{{tileSize}}" min="1" step="1"></label>{{/if}}
+    <label {{#if isFolder}}hidden{{/if}}>{{localize "FOUNDRY_AUTOMATION.Files.Show"}}
+      <select class="files-kind">
+        {{#each kinds}}<option value="{{value}}">{{localize label}}</option>{{/each}}
+      </select>
+    </label>
+    <label>{{localize "FOUNDRY_AUTOMATION.Files.Sort"}}
+      <select class="files-sort">
+        {{#each sorts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+      </select>
+    </label>
+    <button type="button" class="icon fa-solid fa-grid-2" data-action="filesView" data-view="grid" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Grid"}}"></button>
+    <button type="button" class="icon fa-solid fa-list" data-action="filesView" data-view="list" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.List"}}"></button>
+    <button type="button" class="icon fa-solid fa-rotate-right" data-action="filesRefresh" data-tooltip aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Refresh"}}"></button>
+  </div>
+  <nav class="files-places" aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Places"}}"></nav>
+  <div class="files-list" tabindex="0" data-keyboard-focus role="listbox" aria-multiselectable="true" aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Title"}}">
+    <div class="files-space" role="presentation"><div class="files-rows" role="presentation"></div></div>
+    <p class="files-empty" hidden></p>
+  </div>
+  <aside class="files-details" aria-label="{{localize "FOUNDRY_AUTOMATION.Files.Details"}}"></aside>
+  <footer class="files-footer">
+    <span class="files-status" role="status"></span>
+    <span class="files-actions"></span>
+    <span class="files-gap"></span>
+    {{#if canSelect}}
+    <input type="text" name="file" value="{{selected}}" aria-label="{{localize "FILES.Selected"}}">
+    <button type="submit" class="files-select"><i class="fa-solid fa-check" inert></i> {{localize selectLabel}}</button>
+    {{/if}}
+  </footer>
+</div>
