@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry v14: levels, regions, roofs and light</title>
+<style>
+:root { color-scheme: light dark; --bg:#fbfaf7; --ink:#24211c; --soft:#625b50; --line:#d8d2c5; --panel:#f1ede3; --accent:#8a4b14; --good:#1f6b3a; --bad:#a32a22; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1916; --ink:#ece7dc; --soft:#b3aa9a; --line:#433d34; --panel:#26231e; --accent:#e9a562; --good:#7ccf98; --bad:#f08d83; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, "Segoe UI", sans-serif; }
+main { max-width:780px; margin:0 auto; padding:48px 20px 80px; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; text-wrap:balance; }
+h2 { font-size:1.4rem; line-height:1.3; margin:56px 0 12px; text-wrap:balance; }
+h3 { font-size:1.08rem; margin:28px 0 6px; }
+p, li { max-width:68ch; }
+li { margin:6px 0; }
+a { color:var(--accent); }
+nav { margin:24px 0 0; padding:14px 18px; background:var(--panel); border-radius:8px; }
+nav ul { margin:0; padding-left:20px; }
+.soft { color:var(--soft); }
+.scroll { overflow-x:auto; margin:16px 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; }
+th, td { text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); }
+figure { margin:20px 0; padding:16px; background:var(--panel); border-radius:8px; }
+figure svg { display:block; width:100%; height:auto; }
+figcaption { font-size:.92rem; color:var(--soft); margin-top:10px; }
+svg text { font:13px system-ui, "Segoe UI", sans-serif; fill:var(--ink); }
+@media (max-width:560px) { svg text { font-size:17px; } }
+@media print { nav { display:none; } h2 { break-after:avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Foundry v14: levels, regions, roofs and light</h1>
+<p class="soft">What we worked out in A Lanterna Torta and Moinho Verdejante. Setting names are as they appear in Foundry in English.</p>
+
+<nav aria-label="Contents">
+<ul>
+<li><a href="#who">Which setting does what</a></li>
+<li><a href="#sight">How sight between levels works</a></li>
+<li><a href="#house">Set up a house with a roof</a></li>
+<li><a href="#black">Black areas on the roof</a></li>
+<li><a href="#light">Light between levels</a></li>
+<li><a href="#fix">Problem and fix</a></li>
+<li><a href="#untested">Not tested yet</a></li>
+</ul>
+</nav>
+
+<h2 id="who">Which setting does what</h2>
+<p>Most of the confusion comes from expecting one setting to do another's job. Regions decide what tokens can see. Tiles decide what gets drawn.</p>
+<div class="scroll"><table>
+<thead><tr><th>Setting</th><th>What it does</th><th>What it doesn't do</th></tr></thead>
+<tbody>
+<tr><td><strong>Visible Levels</strong><br>on the level</td><td>Chooses which other levels appear while you view this one, with their tokens.</td><td>It doesn't check walls or ceilings.</td></tr>
+<tr><td><strong>Levels</strong><br>on the tile</td><td>Chooses the levels where the image is drawn.</td><td>It doesn't block sight.</td></tr>
+<tr><td><strong>Define Surface</strong><br>on the region</td><td>Adds an invisible floor or ceiling that can block sight, light, sound and movement.</td><td>It draws nothing, and doesn't cut off light on the map.</td></tr>
+<tr><td><strong>Restricts Light</strong><br>on the tile</td><td>Hides the drawn glow of lights below the tile.</td><td>It doesn't affect lights above it.</td></tr>
+<tr><td><strong>Cull Tokens</strong><br>on Define Surface</td><td>Hides tokens in the GM view with no token vision active, or when Token Vision is off.</td><td>It doesn't change what players with token vision see.</td></tr>
+</tbody></table></div>
+
+<h2 id="sight">How sight between levels works</h2>
+<p>Foundry draws a straight 3D line from the viewer's eyes to the target. A Define Surface region with <em>Restricts Sight</em> blocks the line only if it passes through the region's shape.</p>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="t d">
+<title id="t">Side view of two sight lines to a token on a roof</title>
+<desc id="d">The line from the token inside the house passes through the ceiling and is blocked. The line from the token outside misses the ceiling and reaches the token on the roof.</desc>
+<line x1="20" y1="220" x2="620" y2="220" stroke="var(--line)" stroke-width="3"/>
+<path d="M330 220V150M520 220V150" stroke="var(--soft)" stroke-width="4"/>
+<line x1="330" y1="150" x2="520" y2="150" stroke="var(--accent)" stroke-width="5"/>
+<line x1="315" y1="94" x2="535" y2="94" stroke="var(--soft)" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="120" y1="202" x2="424" y2="82" stroke="var(--good)" stroke-width="3"/>
+<line x1="380" y1="202" x2="401" y2="152" stroke="var(--bad)" stroke-width="3"/>
+<path d="M394 143l14 14M408 143l-14 14" stroke="var(--bad)" stroke-width="3"/>
+<circle cx="120" cy="205" r="12" fill="var(--good)"/>
+<circle cx="380" cy="205" r="12" fill="var(--bad)"/>
+<circle cx="430" cy="80" r="12" fill="var(--ink)"/>
+<text x="60" y="244">Outside: sees it</text>
+<text x="350" y="244">Inside: blocked</text>
+<text x="450" y="76">Token on the roof</text>
+<text x="545" y="99">Roof image</text>
+<text x="530" y="155">Region top</text>
+</svg>
+<figcaption>Seen from the side. The outside token sees the roof token, like someone standing in the street.</figcaption>
+</figure>
+<p>So a token outside is supposed to see someone on the roof. It looked wrong in Moinho because the roof image wasn't drawn on Ground: the roof token appeared over the house floor.</p>
+
+<h2 id="house">Set up a house with a roof</h2>
+<p>This is the setup from Moinho Verdejante, with Ground at 0 to 10 and Level 1 at 10 to 20.</p>
+<h3>Once per roof image</h3>
+<ol>
+<li>Open the roof tile (<code>layer3.png</code>, elevation 20).</li>
+<li>In <em>Position</em>, add <strong>Ground</strong> to <em>Levels</em>. Keep Level 1 and Roof.</li>
+<li>In <em>Overhead</em>, set <em>Occlusion Modes</em> to <strong>Surface</strong> and <strong>Radial</strong>. Remove <strong>Fade</strong>: it hides the whole image, with every roof and tree in it.</li>
+</ol>
+<h3>For each house</h3>
+<ol>
+<li>Draw a region over the roof's shape, on the <strong>Ground</strong> level.</li>
+<li>Set its <em>Elevation</em> to bottom <strong>0</strong> and top <strong>3</strong>. Use top <strong>6</strong> if Large creatures can enter.</li>
+<li>Add the <em>Define Surface</em> behavior with <em>Placement</em> <strong>Top</strong>.</li>
+<li>Turn on <strong>Restricts Sight</strong>, <strong>Occlusion</strong> and <strong>Reveal Elevated Surface</strong>. Houses 3 and 4 also restrict light and sound.</li>
+</ol>
+<p><strong>Result:</strong> from outside, you see the roof and anyone on it. From inside, the roof disappears and the roof token is hidden. The token on the roof sees the street but not the room below.</p>
+<h3>Simpler option</h3>
+<p>If Ground players never need to see anyone on a roof, remove <strong>Level 1</strong> from the Ground level's <em>Visible Levels</em>. Roof tokens then never appear from Ground.</p>
+
+<h2 id="black">Black areas on the roof</h2>
+<p>The black is the normal shadow behind walls. <em>Reveal Elevated Surface</em> paints part of the roof back, starting at the wall nearest the token. On a 5 ft grid, the depth of that strip is:</p>
+<p><strong>distance to the wall × 5 ÷ (region top − eye height)</strong></p>
+<p>A Medium token's eyes are at 2.5 ft. The closer the region's top is to the eyes, the more roof appears. The roof image doesn't move, because its height comes from the tile.</p>
+<div class="scroll"><table>
+<thead><tr><th>Region top</th><th>Roof seen from outside</th><th>Hides the roof token from inside</th></tr></thead>
+<tbody>
+<tr><td>10 ft</td><td>Thin strip</td><td>Yes</td></tr>
+<tr><td>6 ft</td><td>Most of House 4, about a third of House 3</td><td>Yes</td></tr>
+<tr><td><strong>3 ft</strong></td><td><strong>Both roofs complete</strong></td><td><strong>Yes</strong></td></tr>
+<tr><td>1 ft</td><td>Both roofs complete</td><td>No, it's below the eyes</td></tr>
+</tbody></table></div>
+<p>The top must stay above the eyes of everyone inside. A Large token's eyes are at about 5 ft, and a raised token's eyes go up with it.</p>
+<h3>What stays black</h3>
+<ul>
+<li><strong>Ground behind a house:</strong> correct, the house blocks the view.</li>
+<li><strong>Wedges behind trees:</strong> probably walls on the trunks. Set <em>Sight</em> to <strong>None</strong> on them to see through.</li>
+</ul>
+<p>The revealed roof is also a little darker than the area in direct view.</p>
+
+<h2 id="light">Light between levels</h2>
+<p>Two separate things happen with light, and each has its own setting.</p>
+<ul>
+<li><strong>The glow drawn on the map</strong> is hidden by a tile above the light with <em>Restricts Light</em> on (tile, <em>Overhead</em> tab).</li>
+<li><strong>Whether a token counts as lit</strong> depends on <em>Restricts Light and Darkness</em> in a Define Surface region. It never trims the drawn glow.</li>
+</ul>
+<h3>Hide a Ground light from Level 1</h3>
+<p>Turn on <em>Restricts Light</em> on the Level 1 floor tile. In A Lanterna Torta, this is what hid the light below.</p>
+<h3>Make a balcony light reach the ground</h3>
+<p>Place a second light on Ground, under the balcony. One light can't do both: a balcony light can be drawn on Ground too, but <em>Restricts Light</em> only hides lights below a tile. Nothing would stop the balcony light from also glowing in the kitchen. The second light sits outside, so Ground's own walls keep it out.</p>
+
+<h2 id="fix">Problem and fix</h2>
+<div class="scroll"><table>
+<thead><tr><th>What you see</th><th>What to change</th></tr></thead>
+<tbody>
+<tr><td>A roof token looks like it's inside the house</td><td>Add Ground to the roof tile's <em>Levels</em>.</td></tr>
+<tr><td>The roof covers the room when you go in</td><td>Turn on <em>Occlusion</em> in the region and use <em>Surface</em> on the tile.</td></tr>
+<tr><td>Inside, there's only a small hole around the token</td><td>That house has no Define Surface region yet.</td></tr>
+<tr><td>All roofs and trees vanish at once</td><td>Remove <em>Fade</em> from the tile.</td></tr>
+<tr><td>Most of the roof is black from outside</td><td>Lower the region's top to 3 (or 6).</td></tr>
+<tr><td>A "+20 ft" label floats in the black</td><td>Same fix: the token was detected, but its part of the roof wasn't revealed.</td></tr>
+<tr><td>A token inside sees the roof token</td><td>Raise the region's top above that token's eyes.</td></tr>
+<tr><td>Light from below shines through the floor</td><td>Turn on <em>Restricts Light</em> on the floor tile.</td></tr>
+</tbody></table></div>
+
+<h2 id="untested">Not tested yet</h2>
+<ul>
+<li>A real player login. The sight tests ran in the GM view with a token selected.</li>
+<li>Large creatures inside a house.</li>
+<li>Changing the walls on the trees.</li>
+<li>How Level 1 looks after removing <em>Fade</em> from the roof tile.</li>
+</ul>
+</main>
+</body>
+</html>
