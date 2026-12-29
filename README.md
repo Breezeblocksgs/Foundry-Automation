@@ -185,7 +185,7 @@ Turn on **Block Drag and Drop** (off by default) to refuse any drag that would e
 
 ### Whole roofs
 
-On by default. When a token sees the edge of a roof above it, the whole roof is shown. Foundry alone shows a slice that changes with every step. Walls still hide what is inside and behind the building.
+On by default. When a token sees the edge of a roof above it, the whole roof is shown. Foundry alone shows a slice that changes with every step, tinted dark like explored fog. Walls still hide what is inside and behind the building.
 
 It works on roofs made with a region that has the *Define Surface* behavior, with **Exposure** on and sight restricted. A building without **Exposure** stays black behind its walls.
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { wrapCompute } from "../scripts/regions/whole-roofs.mjs";
+import { wrapCompute, wrapMaskRender } from "../scripts/regions/whole-roofs.mjs";
 
 // Areas are lists of cell names, so the polygon library is just set operations.
 class Tree {
@@ -51,4 +51,20 @@ test("lights, floors and the roof over the token keep the core result", () => {
 test("a limited field of view limits the roof", () => {
   const roofs = [roof(10, "a1", "a2", "a3")];
   assert.deepEqual(exposure(["a1"], roofs, { boundaryShapes: [new Polygon(["a1", "a2"])] }), ["a1", "a2"]);
+});
+
+test("roofs count as current sight only while the vision mask renders", () => {
+  const roofs = [{ renderable: false }, { renderable: false }, { renderable: false }];
+  const vision = {
+    light: { surfaceExposure: roofs[0], mask: { surfaceExposure: roofs[1] } },
+    sight: { surfaceExposure: roofs[2] }
+  };
+  const shown = () => roofs.map(roof => roof.renderable);
+  let during;
+  wrapMaskRender(() => { during = shown(); }).call({ vision });
+  assert.deepEqual(during, [true, true, true]);
+  assert.deepEqual(shown(), [false, false, false]);
+  assert.throws(() => wrapMaskRender(() => { throw new Error("lost context"); }).call({ vision }));
+  assert.deepEqual(shown(), [false, false, false]);
+  assert.equal(wrapMaskRender(() => "drawn").call({}), "drawn", "no scene drawn");
 });

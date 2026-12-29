@@ -28,7 +28,27 @@ export function wrapCompute(compute) {
   };
 }
 
+/**
+ * Core adds roofs seen from below only to the explored layer, so they get the dark tint of explored fog. Here they
+ * also count as current sight. Only while this mask renders: the saved fog must not keep what is under the roof.
+ */
+export function wrapMaskRender(render) {
+  return function (renderer) {
+    const vision = this.vision;
+    if (!vision) return render.call(this, renderer);
+    const roofs = [vision.light.surfaceExposure, vision.light.mask.surfaceExposure, vision.sight.surfaceExposure];
+    for (const roof of roofs) roof.renderable = true;
+    try {
+      return render.call(this, renderer);
+    } finally {
+      for (const roof of roofs) roof.renderable = false;
+    }
+  };
+}
+
 export function registerWholeRoofs() {
   const generator = foundry.canvas.geometry.ElevatedSurfaceExposureGenerator;
   generator.compute = wrapCompute(generator.compute);
+  const mask = foundry.canvas.layers.CanvasVisionMask.prototype;
+  mask.render = wrapMaskRender(mask.render);
 }

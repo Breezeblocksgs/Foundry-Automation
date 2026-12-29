@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Whole roofs: roofs seen from below now have their normal colors. Foundry tinted them dark, like explored fog.
+
 ## 0.17.0
 
 - Whole roofs: a token on the ground that sees the edge of a roof now sees all of it. Foundry showed only a slice, with black cuts that slid around as the token moved. Turn it off with *Show whole roofs* in the module settings, in the Light tab.
