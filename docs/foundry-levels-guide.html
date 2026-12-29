@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foundry v14: levels, regions, roofs and light</title>
+<title>Foundry v14: levels, regions and roofs</title>
+<meta name="claude:search" content="Setup guide for multi-level scenes in Foundry VTT v14: scene levels, roof tiles, Define Surface regions, trees, stairs and lights. Has settings tables for buildings with one, two or three floors and for balconies, a side-view diagram and a problem-and-fix table. A plain reading page with a contents list, also a how-to, manual or cheat sheet for roofs and occlusion.">
 <style>
 :root { color-scheme: light dark; --bg:#fbfaf7; --ink:#24211c; --soft:#625b50; --line:#d8d2c5; --panel:#f1ede3; --accent:#8a4b14; --good:#1f6b3a; --bad:#a32a22; }
 @media (prefers-color-scheme: dark) { :root { --bg:#1b1916; --ink:#ece7dc; --soft:#b3aa9a; --line:#433d34; --panel:#26231e; --accent:#e9a562; --good:#7ccf98; --bad:#f08d83; } }
@@ -18,6 +19,7 @@ li { margin:6px 0; }
 a { color:var(--accent); }
 nav { margin:24px 0 0; padding:14px 18px; background:var(--panel); border-radius:8px; }
 nav ul { margin:0; padding-left:20px; }
+.note { background:var(--panel); padding:12px 16px; border-radius:8px; }
 .soft { color:var(--soft); }
 .scroll { overflow-x:auto; margin:16px 0; }
 table { border-collapse:collapse; width:100%; font-size:.95rem; }
@@ -32,15 +34,22 @@ svg text { font:13px system-ui, "Segoe UI", sans-serif; fill:var(--ink); }
 </head>
 <body>
 <main>
-<h1>Foundry v14: levels, regions, roofs and light</h1>
-<p class="soft">What we worked out in A Lanterna Torta and Moinho Verdejante. Setting names are as they appear in Foundry in English.</p>
+<h1>Foundry v14: levels, regions and roofs</h1>
+<p class="soft">Step-by-step setup for buildings, trees and stairs. It comes from what worked in Moinho Verdejante, Taverna da Encruzilhada and A Lanterna Torta, on Foundry 14.371 with Foundry Automation 0.17.2. Setting names are as they appear in Foundry in English, and elevations are in feet.</p>
 
 <nav aria-label="Contents">
 <ul>
 <li><a href="#who">Which setting does what</a></li>
-<li><a href="#sight">How sight between levels works</a></li>
-<li><a href="#house">Set up a house with a roof</a></li>
-<li><a href="#black">Black areas on the roof</a></li>
+<li><a href="#scene">Step 1: levels, once per scene</a></li>
+<li><a href="#tile">Step 2: images, once per tile</a></li>
+<li><a href="#one">Step 3A: building with one floor</a></li>
+<li><a href="#two">Step 3B: building with two floors</a></li>
+<li><a href="#three">Step 3C: three floors or more</a></li>
+<li><a href="#balcony">Step 3D: balconies and porches</a></li>
+<li><a href="#options">Define Surface, option by option</a></li>
+<li><a href="#trees">Trees</a></li>
+<li><a href="#stairs">Stairs</a></li>
+<li><a href="#rooftokens">Tokens on a roof</a></li>
 <li><a href="#light">Light between levels</a></li>
 <li><a href="#fix">Problem and fix</a></li>
 <li><a href="#untested">Not tested yet</a></li>
@@ -48,81 +57,166 @@ svg text { font:13px system-ui, "Segoe UI", sans-serif; fill:var(--ink); }
 </nav>
 
 <h2 id="who">Which setting does what</h2>
-<p>Most of the confusion comes from expecting one setting to do another's job. Regions decide what tokens can see. Tiles decide what gets drawn.</p>
+<p>A roof needs three things working together. If one is missing, the other two look broken.</p>
 <div class="scroll"><table>
-<thead><tr><th>Setting</th><th>What it does</th><th>What it doesn't do</th></tr></thead>
+<thead><tr><th>Where</th><th>Setting</th><th>What it decides</th></tr></thead>
 <tbody>
-<tr><td><strong>Visible Levels</strong><br>on the level</td><td>Chooses which other levels appear while you view this one, with their tokens.</td><td>It doesn't check walls or ceilings.</td></tr>
-<tr><td><strong>Levels</strong><br>on the tile</td><td>Chooses the levels where the image is drawn.</td><td>It doesn't block sight.</td></tr>
-<tr><td><strong>Define Surface</strong><br>on the region</td><td>Adds an invisible floor or ceiling that can block sight, light, sound and movement.</td><td>It draws nothing, and doesn't cut off light on the map.</td></tr>
-<tr><td><strong>Restricts Light</strong><br>on the tile</td><td>Hides the drawn glow of lights below the tile.</td><td>It doesn't affect lights above it.</td></tr>
-<tr><td><strong>Cull Tokens</strong><br>on Define Surface</td><td>Hides tokens in the GM view with no token vision active, or when Token Vision is off.</td><td>It doesn't change what players with token vision see.</td></tr>
+<tr><td><strong>Level</strong><br>scene settings</td><td>Visible Levels</td><td>Which other levels, and the tokens on them, can appear while you view this one.</td></tr>
+<tr><td><strong>Tile</strong><br>the image</td><td>Levels, Occlusion Modes</td><td>Where the image is drawn, and whether it can open.</td></tr>
+<tr><td><strong>Region</strong><br>the building</td><td>Define Surface behavior</td><td>Where the floors and the roof are, what they block, and when the image opens.</td></tr>
 </tbody></table></div>
+<p>A region draws nothing. A tile doesn't block sight. Walls are still needed, on each level that has rooms.</p>
 
-<h2 id="sight">How sight between levels works</h2>
-<p>Foundry draws a straight 3D line from the viewer's eyes to the target. A Define Surface region with <em>Restricts Sight</em> blocks the line only if it passes through the region's shape.</p>
-<figure>
-<svg viewBox="0 0 640 260" role="img" aria-labelledby="t d">
-<title id="t">Side view of two sight lines to a token on a roof</title>
-<desc id="d">The line from the token inside the house passes through the ceiling and is blocked. The line from the token outside misses the ceiling and reaches the token on the roof.</desc>
-<line x1="20" y1="220" x2="620" y2="220" stroke="var(--line)" stroke-width="3"/>
-<path d="M330 220V150M520 220V150" stroke="var(--soft)" stroke-width="4"/>
-<line x1="330" y1="150" x2="520" y2="150" stroke="var(--accent)" stroke-width="5"/>
-<line x1="315" y1="94" x2="535" y2="94" stroke="var(--soft)" stroke-width="3" stroke-dasharray="7 5"/>
-<line x1="120" y1="202" x2="424" y2="82" stroke="var(--good)" stroke-width="3"/>
-<line x1="380" y1="202" x2="401" y2="152" stroke="var(--bad)" stroke-width="3"/>
-<path d="M394 143l14 14M408 143l-14 14" stroke="var(--bad)" stroke-width="3"/>
-<circle cx="120" cy="205" r="12" fill="var(--good)"/>
-<circle cx="380" cy="205" r="12" fill="var(--bad)"/>
-<circle cx="430" cy="80" r="12" fill="var(--ink)"/>
-<text x="60" y="244">Outside: sees it</text>
-<text x="350" y="244">Inside: blocked</text>
-<text x="450" y="76">Token on the roof</text>
-<text x="545" y="99">Roof image</text>
-<text x="530" y="155">Region top</text>
-</svg>
-<figcaption>Seen from the side. The outside token sees the roof token, like someone standing in the street.</figcaption>
-</figure>
-<p>So a token outside is supposed to see someone on the roof. It looked wrong in Moinho because the roof image wasn't drawn on Ground: the roof token appeared over the house floor.</p>
-
-<h2 id="house">Set up a house with a roof</h2>
-<p>This is the setup from Moinho Verdejante, with Ground at 0 to 10 and Level 1 at 10 to 20.</p>
-<h3>Once per roof image</h3>
-<ol>
-<li>Open the roof tile (<code>layer3.png</code>, elevation 20).</li>
-<li>In <em>Position</em>, add <strong>Ground</strong> to <em>Levels</em>. Keep Level 1 and Roof.</li>
-<li>In <em>Overhead</em>, set <em>Occlusion Modes</em> to <strong>Surface</strong> and <strong>Radial</strong>. Remove <strong>Fade</strong>: it hides the whole image, with every roof and tree in it.</li>
-</ol>
-<h3>For each house</h3>
-<ol>
-<li>Draw a region over the roof's shape, on the <strong>Ground</strong> level.</li>
-<li>Set its <em>Elevation</em> to bottom <strong>0</strong> and top <strong>3</strong>. Use top <strong>6</strong> if Large creatures can enter.</li>
-<li>Add the <em>Define Surface</em> behavior with <em>Placement</em> <strong>Top</strong>.</li>
-<li>Turn on <strong>Restricts Sight</strong>, <strong>Occlusion</strong> and <strong>Reveal Elevated Surface</strong>. Houses 3 and 4 also restrict light and sound.</li>
-</ol>
-<p><strong>Result:</strong> from outside, you see the roof and anyone on it. From inside, the roof disappears and the roof token is hidden. The token on the roof sees the street but not the room below.</p>
-<h3>Simpler option</h3>
-<p>If Ground players never need to see anyone on a roof, remove <strong>Level 1</strong> from the Ground level's <em>Visible Levels</em>. Roof tokens then never appear from Ground.</p>
-
-<h2 id="black">Black areas on the roof</h2>
-<p>The black is the normal shadow behind walls. <em>Reveal Elevated Surface</em> paints part of the roof back, starting at the wall nearest the token. On a 5 ft grid, the depth of that strip is:</p>
-<p><strong>distance to the wall × 5 ÷ (region top − eye height)</strong></p>
-<p>A Medium token's eyes are at 2.5 ft. The closer the region's top is to the eyes, the more roof appears. The roof image doesn't move, because its height comes from the tile.</p>
+<h2 id="scene">Step 1: levels, once per scene</h2>
+<p><strong>Where:</strong> right-click the scene, <em>Configure</em>, <em>Levels</em> tab, then edit each level.</p>
 <div class="scroll"><table>
-<thead><tr><th>Region top</th><th>Roof seen from outside</th><th>Hides the roof token from inside</th></tr></thead>
+<thead><tr><th>Level</th><th>Elevation Range</th><th>Visible Levels</th></tr></thead>
 <tbody>
-<tr><td>10 ft</td><td>Thin strip</td><td>Yes</td></tr>
-<tr><td>6 ft</td><td>Most of House 4, about a third of House 3</td><td>Yes</td></tr>
-<tr><td><strong>3 ft</strong></td><td><strong>Both roofs complete</strong></td><td><strong>Yes</strong></td></tr>
-<tr><td>1 ft</td><td>Both roofs complete</td><td>No, it's below the eyes</td></tr>
+<tr><td>Ground</td><td>0 to 10</td><td>Level 1, Roof</td></tr>
+<tr><td>Level 1</td><td>10 to 20</td><td>Ground, Roof</td></tr>
+<tr><td>Roof</td><td>20 to empty</td><td>Ground, Level 1</td></tr>
 </tbody></table></div>
-<p>The top must stay above the eyes of everyone inside. A Large token's eyes are at about 5 ft, and a raised token's eyes go up with it.</p>
-<h3>What stays black</h3>
+<p>Each level lists all the others. If Roof is missing from Ground, tokens on the Roof level are never drawn there, whatever the region says.</p>
+
+<h2 id="tile">Step 2: images, once per tile</h2>
+<p><strong>Where:</strong> Tiles tool, double-click the image. Do this for <strong>every image that contains a roof</strong>, even if its name says Level 1.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tab</th><th>Setting</th><th>Roof image</th><th>Level 1 image</th></tr></thead>
+<tbody>
+<tr><td>Position</td><td>Levels</td><td>Ground, Level 1, Roof</td><td>Level 1, Roof<br><strong>Add Ground if a low roof is painted in it</strong></td></tr>
+<tr><td>Position</td><td>Elevation</td><td>20</td><td>10</td></tr>
+<tr><td>Overhead</td><td>Occlusion Modes</td><td>Surface</td><td>Surface if it's shown on Ground, otherwise empty</td></tr>
+<tr><td>Overhead</td><td>Occlusion Alpha</td><td>0</td><td>0</td></tr>
+<tr><td>Overhead</td><td>Restricts Light</td><td>On</td><td>On</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The stable in Taverna da Encruzilhada:</strong> its roof was painted in the Level 1 image, together with the tavern's upper floor. That image wasn't on Ground, so the stable had no roof there. Adding Ground and <em>Surface</em> to it fixed the stable. The tavern's upper floor stays hidden under the tavern roof, and both open correctly.</p>
+<p>What each occlusion mode does:</p>
 <ul>
-<li><strong>Ground behind a house:</strong> correct, the house blocks the view.</li>
-<li><strong>Wedges behind trees:</strong> probably walls on the trunks. Set <em>Sight</em> to <strong>None</strong> on them to see through.</li>
+<li><strong>Surface:</strong> opens only the building whose region says so. Use this one.</li>
+<li><strong>Fade:</strong> hides the entire image, with every roof and tree in it.</li>
+<li><strong>Radial:</strong> cuts a hole around the token, including in roofs, so tokens can see into houses.</li>
 </ul>
-<p>The revealed roof is also a little darker than the area in direct view.</p>
+
+<h2>Step 3: one region per building</h2>
+<p><strong>Where:</strong> Regions tool. Draw the building's outline, then double-click the region. Levels and elevation are in the <em>Placement</em> tab. In the <em>Behaviors</em> tab, add <strong>Define Surface</strong>.</p>
+<figure>
+<svg viewBox="0 0 640 270" role="img" aria-labelledby="t d">
+<title id="t">Side view of the surfaces for buildings with one, two and three floors</title>
+<desc id="d">One floor has a surface at 10. Two floors have surfaces at 10 and 20. Three floors have surfaces at 10, 20 and 30, made by two regions.</desc>
+<line x1="20" y1="230" x2="620" y2="230" stroke="var(--line)" stroke-width="3"/>
+<path d="M70 230V170M190 230V170M260 230V110M380 230V110M450 230V50M570 230V50" stroke="var(--soft)" stroke-width="4"/>
+<path d="M70 170H190M260 110H380M450 50H570" stroke="var(--good)" stroke-width="6"/>
+<path d="M260 170H380M450 170H570M450 110H570" stroke="var(--accent)" stroke-width="6"/>
+<text x="38" y="175">10</text><text x="228" y="175">10</text><text x="228" y="115">20</text>
+<text x="418" y="175">10</text><text x="418" y="115">20</text><text x="418" y="55">30</text>
+<text x="100" y="254">One floor</text><text x="288" y="254">Two floors</text><text x="474" y="254">Three floors</text>
+</svg>
+<figcaption>Seen from the side. Green is the roof surface, brown is a floor between storeys. Every one of these lines must exist in a region.</figcaption>
+</figure>
+
+<h3 id="one">3A. One floor and a roof</h3>
+<p>Used in: House 1 to House 4, and the stable.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Levels</th><td>Ground</td></tr>
+<tr><th>Elevation</th><td>Bottom 0, Top 10</td></tr>
+<tr><th>Placement</th><td><strong>Top</strong></td></tr>
+<tr><th>Turn on</th><td>Restricts Light and Darkness, Restricts Sight, Restricts Sound, Occlusion, Reveal Elevated Surface</td></tr>
+<tr><th>Leave off</th><td>Restricts Movement, Cull Tokens</td></tr>
+</tbody></table></div>
+<p>The roof image can be at 10 or higher. In Moinho it's at 20 and this still works.</p>
+
+<h3 id="two">3B. Two floors and a roof</h3>
+<p>Used in: the mill and the tavern.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Levels</th><td>Ground, Level 1 (not Roof)</td></tr>
+<tr><th>Elevation</th><td>Bottom 10 (the upper floor), Top 20 (the roof)</td></tr>
+<tr><th>Placement</th><td><strong>Bottom and Top</strong></td></tr>
+<tr><th>Turn on</th><td>Restricts Light and Darkness, Restricts Sight, Restricts Sound, Occlusion, Reveal Elevated Surface</td></tr>
+<tr><th>Leave off</th><td>Restricts Movement, Cull Tokens</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Don't use 0 to empty.</strong> That puts the surfaces at 0 and infinity, so nothing exists at 10 or 20 and the roof is never revealed. This was the problem with TEST REG.</p>
+
+<h3 id="three">3C. Three floors or more</h3>
+<p><strong>Not tested.</strong> It follows the same logic: one region per storey above the ground floor.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Region 1</th><th>Region 2 (highest)</th></tr></thead>
+<tbody>
+<tr><th>Levels</th><td>Ground, Level 1, Level 2</td><td>Ground, Level 1, Level 2</td></tr>
+<tr><th>Elevation</th><td>10 to 20</td><td>20 to 30</td></tr>
+<tr><th>Placement</th><td>Bottom and Top</td><td>Top</td></tr>
+<tr><th>Reveal Elevated Surface</th><td>Off</td><td><strong>On</strong></td></tr>
+<tr><th>Other options</th><td>Same as two floors</td><td>Same as two floors</td></tr>
+</tbody></table></div>
+<p>In the scene, add Level 2 (20 to 30), start Roof at 30, and add the new level to everyone's <em>Visible Levels</em>. The roof image goes to elevation 30. For a fourth floor, add another region from 30 to 40 with Placement <em>Top</em>, and move <em>Reveal Elevated Surface</em> to it.</p>
+
+<h3 id="balcony">3D. Balconies and porches</h3>
+<p>Used in: A Lanterna Torta. A balcony is a floor at 10 with nothing above it, so it gets <strong>its own region</strong>, next to the building's region.</p>
+<ol>
+<li><strong>Scene, Levels tab:</strong> Ground lists Level 1 and Roof in <em>Visible Levels</em>.</li>
+<li><strong>Tile, Position tab:</strong> the image with the balcony, usually the Level 1 image, has Ground in <em>Levels</em>. Keep elevation 10 and <em>Surface</em>.</li>
+<li><strong>Region:</strong> draw only the part that sticks out from the building, with these settings:</li>
+</ol>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Levels</th><td>Ground, Level 1</td></tr>
+<tr><th>Elevation</th><td>Bottom 0, Top 10</td></tr>
+<tr><th>Placement</th><td><strong>Top</strong></td></tr>
+<tr><th>Turn on</th><td>Restricts Light and Darkness, Restricts Sight, Restricts Sound, Occlusion, Reveal Elevated Surface</td></tr>
+<tr><th>Leave off</th><td>Restricts Movement, Cull Tokens</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>One region per balcony.</strong> Shapes in the same region open together. The top of an outside staircase counts as a balcony too.</li>
+<li><strong>Balcony over an indoor room,</strong> like the kitchen in A Lanterna Torta: leave that part in the building's region, so the room opens with the rest of the building. The main roof also opens while a token stands on that balcony.</li>
+</ul>
+<p>From outside, the roof and the balcony show together. Walking under the balcony opens only the balcony. From inside the building, the balcony floor stays visible.</p>
+<p>Tokens on the balcony can be seen from Ground, but close up the balcony floor hides them. In the test, the token showed from about 25 ft away and not from 7 ft.</p>
+
+<h2 id="options">Define Surface, option by option</h2>
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Building</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Placement</td><td>Top, or Bottom and Top</td><td>Which edges of the region's elevation become a floor or roof.</td></tr>
+<tr><td>Restricts Light and Darkness</td><td>On</td><td>Light doesn't count through the floor. It doesn't trim the drawn glow; see <a href="#light">Light between levels</a>.</td></tr>
+<tr><td>Restricts Movement</td><td>Off</td><td>Would stop movement up or down through the surface.</td></tr>
+<tr><td>Restricts Sight</td><td>On</td><td>Hides tokens on other floors. The roof isn't revealed without it.</td></tr>
+<tr><td>Restricts Sound</td><td>On</td><td>Sound doesn't pass through the floor.</td></tr>
+<tr><td>Occlusion</td><td>On</td><td>Opens the images above when a token is inside, when your token sees someone inside, or on mouse over.</td></tr>
+<tr><td>Reveal Elevated Surface</td><td>On</td><td>Shows the roof to tokens outside and below it.</td></tr>
+<tr><td>Cull Tokens</td><td>Off</td><td>Only for the GM view without token vision, or scenes with Token Vision off.</td></tr>
+</tbody></table></div>
+<h3>The module setting</h3>
+<p>Keep <strong>Show whole roofs</strong> on (Foundry Automation settings, <em>Light</em> tab). Foundry alone reveals only a slice of the roof, tinted dark, and the slice moves with the token. With the setting on, the whole roof shows in normal colors. When the building opens, you see only what the walls allow.</p>
+
+<h2 id="trees">Trees</h2>
+<p>If trees and roofs are in the same image, use one region per tree:</p>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Tile</th><td>Occlusion Modes: <em>Surface</em> only</td></tr>
+<tr><th>Levels</th><td>Ground</td></tr>
+<tr><th>Elevation</th><td>Bottom 0, Top 3</td></tr>
+<tr><th>Placement</th><td>Top</td></tr>
+<tr><th>Turn on</th><td><strong>Occlusion only</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>Trees that share a region disappear together. Share one only when the canopies touch.</li>
+<li>Keep the region off nearby roofs. Any roof inside it opens along with the tree.</li>
+<li>A polygon with about 8 points is enough. Dozens of these regions shouldn't be a problem.</li>
+</ul>
+<p>If you can export the trees as their own image, you don't need regions: set that tile to <em>Radial</em>, and keep the roof tile on <em>Surface</em>. The size of the hole is <em>Occlusion Radius</em>, in the token's <em>Identity</em> tab.</p>
+
+<h2 id="stairs">Stairs</h2>
+<p>Draw a separate region over the stairs, on both levels they connect (Ground and Level 1), with elevation 0 to 20. Add the <strong>Change Level</strong> behavior. Leave <em>Allowed Movement Actions</em> empty to accept any kind of movement.</p>
+
+<h2 id="rooftokens">Tokens on a roof</h2>
+<p>Put the token on the <strong>Roof</strong> level at the roof's elevation. From Level 1, for example from a neighboring roof, it shows if nothing blocks the view.</p>
+<p><strong>From Ground, it stays hidden on a building like the mill.</strong> The Roof level starts at 20, exactly where the token stands, so Foundry checks the whole sight line against the Ground walls.</p>
+<p>To show it, change the Roof level's <em>Elevation Range</em> to start at <strong>10</strong>. In a temporary test on the mill, the token then showed from all three outside positions and stayed hidden from inside. Two warnings:</p>
+<ul>
+<li>This hasn't been saved in either scene.</li>
+<li>New tokens dropped on Roof may start at 10. Set them to 20.</li>
+</ul>
 
 <h2 id="light">Light between levels</h2>
 <p>Two separate things happen with light, and each has its own setting.</p>
@@ -137,24 +231,30 @@ svg text { font:13px system-ui, "Segoe UI", sans-serif; fill:var(--ink); }
 
 <h2 id="fix">Problem and fix</h2>
 <div class="scroll"><table>
-<thead><tr><th>What you see</th><th>What to change</th></tr></thead>
+<thead><tr><th>What you see</th><th>Where</th><th>What to change</th></tr></thead>
 <tbody>
-<tr><td>A roof token looks like it's inside the house</td><td>Add Ground to the roof tile's <em>Levels</em>.</td></tr>
-<tr><td>The roof covers the room when you go in</td><td>Turn on <em>Occlusion</em> in the region and use <em>Surface</em> on the tile.</td></tr>
-<tr><td>Inside, there's only a small hole around the token</td><td>That house has no Define Surface region yet.</td></tr>
-<tr><td>All roofs and trees vanish at once</td><td>Remove <em>Fade</em> from the tile.</td></tr>
-<tr><td>Most of the roof is black from outside</td><td>Lower the region's top to 3 (or 6).</td></tr>
-<tr><td>A "+20 ft" label floats in the black</td><td>Same fix: the token was detected, but its part of the roof wasn't revealed.</td></tr>
-<tr><td>A token inside sees the roof token</td><td>Raise the region's top above that token's eyes.</td></tr>
-<tr><td>Light from below shines through the floor</td><td>Turn on <em>Restricts Light</em> on the floor tile.</td></tr>
+<tr><td>The roof image isn't there at all, even with no token selected</td><td>Tile</td><td>Find which image has that roof and add Ground to its <em>Levels</em>.</td></tr>
+<tr><td>The balcony is missing from Ground</td><td>Tile and region</td><td>Add Ground to the image's <em>Levels</em>, and give the balcony <a href="#balcony">its own region</a>.</td></tr>
+<tr><td>The roof is black when a token is selected</td><td>Region</td><td>Turn on <em>Reveal Elevated Surface</em> and <em>Restricts Sight</em>. Check that Top isn't empty and that Ground is in <em>Levels</em>.</td></tr>
+<tr><td>Only a slice of the roof shows</td><td>Module</td><td>Turn on <em>Show whole roofs</em> and reload.</td></tr>
+<tr><td>The roof doesn't open when you go in</td><td>Region and tile</td><td><em>Occlusion</em> on the region, <em>Surface</em> on the tile.</td></tr>
+<tr><td>Looking through a door shows the whole building</td><td>Module</td><td>Update Foundry Automation to 0.17.2 or later.</td></tr>
+<tr><td>All roofs and trees vanish at once</td><td>Tile</td><td>Remove <em>Fade</em>.</td></tr>
+<tr><td>A hole around the token shows the inside of houses</td><td>Tile</td><td>Remove <em>Radial</em> from any image that has roofs.</td></tr>
+<tr><td>Tokens on the roof never appear</td><td>Scene, Levels</td><td>Add Roof to <em>Visible Levels</em>. From Ground, see <a href="#rooftokens">Tokens on a roof</a>.</td></tr>
+<tr><td>Tokens on another floor are visible</td><td>Region</td><td>Turn on <em>Restricts Sight</em> and check there's a surface between the floors. A GM with no token selected always sees everyone.</td></tr>
+<tr><td>Mouse over opens a room the token can't see now</td><td>Nothing</td><td>Normal if the token explored it before. Tokens inside stay hidden.</td></tr>
+<tr><td>Dimmed rooms remain after a fix</td><td>Lighting tools</td><td>Saved fog. <em>Reset Fog</em> clears it, for all players in the scene.</td></tr>
+<tr><td>Black wedges behind trees</td><td>Walls</td><td>Probably walls on the trunks. Set their <em>Sight</em> to None.</td></tr>
+<tr><td>Light from below shines through the floor</td><td>Tile</td><td>Turn on <em>Restricts Light</em> on the floor image.</td></tr>
 </tbody></table></div>
 
 <h2 id="untested">Not tested yet</h2>
 <ul>
-<li>A real player login. The sight tests ran in the GM view with a token selected.</li>
+<li>A real player login. The tests ran in the GM view with a token selected.</li>
+<li>Buildings with three floors or more.</li>
+<li>L-shaped or U-shaped buildings with two floors.</li>
 <li>Large creatures inside a house.</li>
-<li>Changing the walls on the trees.</li>
-<li>How Level 1 looks after removing <em>Fade</em> from the roof tile.</li>
 </ul>
 </main>
 </body>
