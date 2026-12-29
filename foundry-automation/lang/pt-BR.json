@@ -40,6 +40,10 @@
         "Hint": "A luz criada por vela, lâmpada, lanterna coberta, lanterna furta-fogo e tocha quando um token as acende pelo menu do botão direito.",
         "Label": "Configurar Luzes"
       },
+      "WholeRoofs": {
+        "Name": "Mostrar telhados inteiros",
+        "Hint": "Um token no chão que vê a borda de um telhado vê o telhado inteiro, em vez de um pedaço que muda conforme ele anda. Para telhados feitos com o comportamento de região Definir Superfície com a Exposição ligada."
+      },
       "Performance": {
         "Name": "Cena mais rápida",
         "Hint": "Evita cálculos repetidos de luz, visão e tokens, e libera mais cedo as imagens das cenas que você deixou. Luzes, efeitos e névoa ficam iguais. Vale só para este dispositivo. Requer recarregar."

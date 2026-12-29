@@ -10,7 +10,7 @@ export const SETTINGS_TABS = [
     keys: ["actionKeeper", "autoSpendActions", "extraActions", "limitMovement", "autoOpenOnCombatStart", "autoCloseOnCombatEnd", "labeledButtons", "language"]
   },
   { id: "windows", icon: "fa-solid fa-window-frame", keys: ["windows", "defaultMaterial", "defaultClosedMovement", "defaultVaultSize"] },
-  { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour", "lightSources"] },
+  { id: "light", icon: "fa-solid fa-sun", keys: ["minLight", "maxLight", "darkestHour", "brightestHour", "lightSources", "wholeRoofs"] },
   { id: "files", icon: "fa-solid fa-folder-open", keys: ["fileManager"] },
   { id: "notes", icon: "fa-solid fa-note-sticky", keys: ["playerNotes"] }
 ];

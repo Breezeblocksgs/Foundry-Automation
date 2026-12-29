@@ -6,6 +6,7 @@ import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { registerFiles } from "./files/files.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
+import { registerWholeRoofs } from "./regions/whole-roofs.mjs";
 import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./mastery/weapon-mastery.mjs";
 import { registerAutoLight } from "./light/auto-light.mjs";
 import { registerLightOnDemand } from "./light/light-on-demand.mjs";
@@ -45,6 +46,7 @@ Hooks.once("init", () => {
   registerActionKeeper();
   registerNotes();
   if (game.settings.get(MODULE_ID, "fileManager")) registerFiles();
+  if (game.settings.get(MODULE_ID, "wholeRoofs")) registerWholeRoofs();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
 });
 

@@ -1,0 +1,34 @@
+/**
+ * From below, core shows a roof only up to a depth that grows with the distance to it, cut by whatever blocks the
+ * sight line. The cut slides while the token moves. Here a roof is shown whole as soon as core shows any part of it.
+ */
+export function wrapCompute(compute) {
+  return function (polygon, options) {
+    const seen = compute.call(this, polygon, options);
+    if (!seen || polygon.config.type !== "sight") return seen; // lights keep their real reach
+    const { level, scene } = polygon;
+    const occluded = scene.isView ? canvas.masks.occlusion.occludedSurfaces : null;
+    const { Clipper, PolyTree, PolyType, ClipType, PolyFillType } = ClipperLib;
+    const clipper = new Clipper();
+    clipper.AddPaths(seen.clipperPaths, PolyType.ptSubject, true);
+    for (const surface of scene.getSurfaces({ type: "sight", level: level.id, exposure: true })) {
+      // The same surfaces core skips: floors at or below the token's level, endless ones, and the roof over the token.
+      if (surface.elevation <= level.elevation.base || surface.elevation === Infinity || occluded?.has(surface)) continue;
+      const paths = surface.region.polygonTree.clipperPaths;
+      if (paths.some(path => !seen.intersectClipper(path).isEmpty)) clipper.AddPaths(paths, PolyType.ptSubject, true);
+    }
+    const whole = new PolyTree();
+    clipper.Execute(ClipType.ctUnion, whole, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+    let result = foundry.data.PolygonTree.fromClipperPolyTree(whole);
+    // A limited field of view still limits the roofs.
+    for (const shape of polygon.config.boundaryShapes) {
+      result = result.intersectPolygon(shape instanceof PIXI.Polygon ? shape : shape.toPolygon());
+    }
+    return result.isEmpty ? null : result;
+  };
+}
+
+export function registerWholeRoofs() {
+  const generator = foundry.canvas.geometry.ElevatedSurfaceExposureGenerator;
+  generator.compute = wrapCompute(generator.compute);
+}

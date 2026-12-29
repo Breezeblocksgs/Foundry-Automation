@@ -20,6 +20,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Better Windows](#better-windows) | Glass or opaque windows that open, close and lock, and can limit who climbs through. |
 | [Automatic Light](#automatic-light) | Scenes get brighter and darker with the calendar's time of day. |
 | [Level changes](#level-changes) | Elevation, denial and drag options for the *Change Level* region behavior. |
+| [Whole roofs](#whole-roofs) | Tokens on the ground see complete roofs, not slices that shift as they move. |
 | [Faster canvas](#faster-canvas) | Less stutter on scenes with many lights, walls and tokens, with the same looks. |
 | **Tokens** | |
 | [Mounts](#mounts) | Rider and mount share the same place, and move and turn together. |
@@ -182,6 +183,12 @@ If that space is a bad spot, such as inside a wall, set **Return Direction on De
 
 Turn on **Block Drag and Drop** (off by default) to refuse any drag that would enter the region, with a warning. Tokens can still enter with the movement keys. This applies to GMs too.
 
+### Whole roofs
+
+On by default. When a token sees the edge of a roof above it, the whole roof is shown. Foundry alone shows a slice that changes with every step. Walls still hide what is inside and behind the building.
+
+It works on roofs made with a region that has the *Define Surface* behavior, with **Exposure** on and sight restricted. A building without **Exposure** stays black behind its walls.
+
 ### Faster canvas
 
 On by default, and set by each user for their own device. It skips light, vision and token calculations whose result can't have changed, and frees the images of scenes you left after 3 minutes instead of 15. Lights, effects and fog look the same.
@@ -330,6 +337,7 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | **Light** | Minimum / maximum | Light at the darkest and brightest hours, from 0 to 1. | 0.1 / 1 |
 | | Darkest / brightest hour | Times of day with the least and most light. | 00:00 / 12:00 |
 | | Light on Demand: light sources | The light made by each source: radius, angle, color, animation and so on. See [Light on Demand](#light-on-demand). | D&D rules |
+| | Show whole roofs ↻ | See [Whole roofs](#whole-roofs). | On |
 | **Files** | File manager ↻ | Replaces Foundry's file picker. See [File manager](#file-manager). | On |
 | **Notes** | Players have notes | Gives players their own [notes](#gm-notes). | Off |
 
