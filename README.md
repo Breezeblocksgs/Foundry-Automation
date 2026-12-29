@@ -21,6 +21,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Automatic Light](#automatic-light) | Scenes get brighter and darker with the calendar's time of day. |
 | [Level changes](#level-changes) | Elevation, denial and drag options for the *Change Level* region behavior. |
 | [Whole roofs](#whole-roofs) | Tokens on the ground see complete roofs, not slices that shift as they move. |
+| [Holes in floors](#holes-in-floors) | Tokens upstairs see who is below through missing floor tiles. |
 | [Faster canvas](#faster-canvas) | Less stutter on scenes with many lights, walls and tokens, with the same looks. |
 | **Tokens** | |
 | [Mounts](#mounts) | Rider and mount share the same place, and move and turn together. |
@@ -188,6 +189,10 @@ Turn on **Block Drag and Drop** (off by default) to refuse any drag that would e
 On by default. When a token sees the edge of a roof above it, the whole roof is shown. Foundry alone shows a slice that changes with every step, tinted dark like explored fog. Walls still hide what is inside and behind the building.
 
 It works on roofs made with a region that has the *Define Surface* behavior, with **Exposure** on and sight restricted. A building without **Exposure** stays black behind its walls.
+
+### Holes in floors
+
+Draw the missing tiles as holes in the floor's region, with *Define Surface* and **Restricts Sight** on. Tokens above then see who is under the holes, but not who is under the solid floor. Foundry alone hides almost everyone, because the floor beside the hole blocks the angle. Tokens below looking up follow Foundry's rules, and walls still block sight.
 
 ### Faster canvas
 

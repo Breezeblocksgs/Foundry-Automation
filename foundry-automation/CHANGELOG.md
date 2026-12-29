@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Holes in floors: a token upstairs now sees who is below through the holes drawn in a floor's region. The solid part still hides them, and tokens below can't see up through it.
+
 ## 0.17.2
 
 - Whole roofs: when the roof of a building with several floors opens, for example because a token inside is seen through the door, the rooms behind the walls stay hidden. Before, the whole floor was shown.
