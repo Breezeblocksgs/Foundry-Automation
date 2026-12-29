@@ -14,11 +14,12 @@ class Polygon { constructor(cells) { this.cells = cells; } }
 globalThis.PIXI = { Polygon };
 globalThis.foundry = { data: { PolygonTree: { fromClipperPolyTree: tree => new Tree(tree.cells) } } };
 globalThis.ClipperLib = {
-  PolyType: {}, ClipType: {}, PolyFillType: {}, PolyTree: class {},
+  PolyType: { ptSubject: 0, ptClip: 1 }, ClipType: { ctUnion: 0, ctDifference: 1 }, PolyFillType: {}, PolyTree: class {},
   Clipper: class {
-    cells = new Set();
-    AddPaths(paths) { paths.flat().forEach(cell => this.cells.add(cell)); }
-    Execute(type, tree) { tree.cells = [...this.cells].sort(); }
+    sets = [new Set(), new Set()];
+    AddPaths(paths, role) { paths.flat().forEach(cell => this.sets[role].add(cell)); }
+    Clear() { this.sets.forEach(set => set.clear()); }
+    Execute(type, tree) { tree.cells = [...this.sets[0]].filter(cell => !type || !this.sets[1].has(cell)).sort(); }
   }
 };
 
@@ -45,7 +46,13 @@ test("lights, floors and the roof over the token keep the core result", () => {
   assert.deepEqual(exposure(["a1"], [above], { type: "light" }), ["a1"]);
   assert.deepEqual(exposure(["a1"], [roof(0, "a1", "a2")]), ["a1"]);
   assert.deepEqual(exposure(["a1"], [roof(Infinity, "a1", "a2")]), ["a1"]);
-  assert.deepEqual(exposure(["a1"], [above], { occluded: [above] }), ["a1"]);
+  assert.deepEqual(exposure(["a1"], [above], { type: "light", occluded: [above] }), ["a1"]);
+});
+
+test("an opened building shows no more than its walls allow, even with a second surface above", () => {
+  const floor = roof(10, "a1", "a2"), top = roof(20, "a1", "a2"), other = roof(10, "b1", "b2");
+  assert.equal(exposure(["a1"], [floor, top], { occluded: [floor] }), null);
+  assert.deepEqual(exposure(["a1", "b1"], [floor, other, top], { occluded: [floor] }), ["b1", "b2"]);
 });
 
 test("a limited field of view limits the roof", () => {

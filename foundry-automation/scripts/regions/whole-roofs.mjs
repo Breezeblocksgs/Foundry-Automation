@@ -20,6 +20,15 @@ export function wrapCompute(compute) {
     const whole = new PolyTree();
     clipper.Execute(ClipType.ctUnion, whole, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
     let result = foundry.data.PolygonTree.fromClipperPolyTree(whole);
+    // Where a surface is opened, the roof image is gone: showing the area would reveal the rooms behind the walls.
+    if (occluded?.size) {
+      clipper.Clear();
+      clipper.AddPaths(result.clipperPaths, PolyType.ptSubject, true);
+      for (const surface of occluded) clipper.AddPaths(surface.region.polygonTree.clipperPaths, PolyType.ptClip, true);
+      const closed = new PolyTree();
+      clipper.Execute(ClipType.ctDifference, closed, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+      result = foundry.data.PolygonTree.fromClipperPolyTree(closed);
+    }
     // A limited field of view still limits the roofs.
     for (const shape of polygon.config.boundaryShapes) {
       result = result.intersectPolygon(shape instanceof PIXI.Polygon ? shape : shape.toPolygon());
