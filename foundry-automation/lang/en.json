@@ -40,6 +40,10 @@
         "Hint": "The light made by a candle, lamp, hooded lantern, bullseye lantern and torch when a token lights them from its right-click menu.",
         "Label": "Configure Lights"
       },
+      "WholeRoofs": {
+        "Name": "Show whole roofs",
+        "Hint": "A token on the ground that sees the edge of a roof sees all of it, instead of a slice that changes as it moves. For roofs made with a Define Surface region behavior that has Exposure on."
+      },
       "Performance": {
         "Name": "Faster canvas",
         "Hint": "Skips repeated light, vision and token calculations, and frees the images of scenes you left sooner. Lights, effects and fog look the same. Applies only to this device. Requires reload."

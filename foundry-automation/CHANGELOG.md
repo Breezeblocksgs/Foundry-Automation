@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Whole roofs: a token on the ground that sees the edge of a roof now sees all of it. Foundry showed only a slice, with black cuts that slid around as the token moved. Turn it off with *Show whole roofs* in the module settings, in the Light tab.
+
 ## 0.16.0
 
 - GM Notes: press F9 to show or hide a floating notepad with tabs, pages and Foundry's rich text editor. It saves by itself. *Players have notes*, off by default, gives players their own.
