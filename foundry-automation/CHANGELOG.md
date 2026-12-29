@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.17.1
 
 - Whole roofs: roofs seen from below now have their normal colors. Foundry tinted them dark, like explored fog.
 
