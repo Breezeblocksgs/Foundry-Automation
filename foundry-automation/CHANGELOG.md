@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.17.2
 
 - Whole roofs: when the roof of a building with several floors opens, for example because a token inside is seen through the door, the rooms behind the walls stay hidden. Before, the whole floor was shown.
 
