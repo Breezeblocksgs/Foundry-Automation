@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Areas of effect: placing an activity's area now targets everyone in it that the activity affects, following its *Targeting* tab (type, amount, *Choose Targets*). The chat card gets the same targets, ready for saves and damage. Can be turned off in the settings.
+- Item automation: actions on an activity with an area apply to the creatures in the area, so nobody has to be targeted before using it.
+
 ## 0.19.0
 
 - Better Levels: GMs have an eye on each level of the scene navigation, which hides everything on that level for them only. Entering a hidden level shows it again.

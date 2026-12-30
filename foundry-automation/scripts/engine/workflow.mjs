@@ -11,14 +11,18 @@ import { readActivityActions, recipientMode } from "./validation.mjs";
 export function createWorkflow({ actionTypes, getTargets, resolveUuid, relay, notify, log = () => {} }) {
   const pending = new WeakMap();
 
+  const readTargets = () => Array.from(getTargets()).filter(t => t?.actor).map(t => ({ uuid: t.document.uuid, name: t.name }));
+
   function preUse(activity, usageConfig) {
     const item = activity?.item;
     const actions = item ? readActivityActions(item.flags, activity.id, actionTypes) : [];
     if (!actions.length) return;
+    // An area is placed after this point, and only then are its targets known.
+    const waitsForArea = recipientMode(activity) !== "self" && !!activity.target?.template?.type;
     const recipients = recipientMode(activity) === "self"
       ? (item.actor ? [{ uuid: item.actor.uuid, name: item.actor.name }] : [])
-      : Array.from(getTargets()).filter(t => t?.actor).map(t => ({ uuid: t.document.uuid, name: t.name }));
-    if (!recipients.length) {
+      : waitsForArea ? null : readTargets();
+    if (recipients && !recipients.length) {
       notify("warn", "Outcome.NoTargets");
       return false;
     }
@@ -30,6 +34,8 @@ export function createWorkflow({ actionTypes, getTargets, resolveUuid, relay, no
     const ctx = pending.get(usageConfig);
     if (!ctx) return;
     pending.delete(usageConfig); // delete before await: a replayed hook finds nothing
+    ctx.recipients ??= readTargets();
+    if (!ctx.recipients.length) return void notify("warn", "Outcome.NoTargets");
     for (const [index, action] of ctx.actions.entries()) {
       const type = actionTypes.get(action.type);
       for (const recipient of ctx.recipients) {

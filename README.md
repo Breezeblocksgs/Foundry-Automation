@@ -14,6 +14,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 |---|---|
 | **Combat** | |
 | [Item automation](#item-automation) | Items, spells and features remove conditions from their targets when used. |
+| [Areas of effect](#areas-of-effect) | Placing an area targets the creatures in it that the spell or feature affects. |
 | [Weapon Mastery](#weapon-mastery) | A chat button applies the mastery after an attack. All eight 2024 masteries, for characters and NPCs. |
 | [Action Keeper](#action-keeper) | A panel that tracks each token's actions and movement by itself: extra actions from Haste or Action Surge, Extra Attack, Dash and distance walked. |
 | **Scenes** | |
@@ -81,10 +82,36 @@ Target the creatures (T) unless the activity targets *Self*, then use the activi
 | Target has none of them | Nothing changes, you're told so |
 | Condition imposed by another effect or rule | It stays, with a warning |
 | No target, activity not targeting *Self* | Use blocked, nothing spent |
+| Activity with an area | Applies to the creatures targeted once the area is placed |
 | Target you don't own, GM online | Applied by the GM's client |
 | Target you don't own, no GM online | Warning, nothing changes on that creature |
 
 A bandage set up in version 0.1.0 keeps working as *Remove Conditions: Unconscious*.
+
+### Areas of effect
+
+Use an activity that has an area and place it. Everyone in it that the activity affects becomes your target, and the chat card lists them, so saves, damage and effects go to the right creatures. The card's *Place Template* button does the same.
+
+Who counts comes from the activity's own *Activation › Targeting*:
+
+| Type | Targets |
+|---|---|
+| Creature | Every creature, you included |
+| Ally | Creatures with your token's disposition, except you |
+| Enemy | Hostile creatures for friendly and neutral tokens, friendly ones for hostile tokens |
+| Willing Creature | You choose among the creatures |
+| Object | Vehicles |
+| Creature or Object, Any | Creatures and vehicles |
+| Self, Space | Nobody, your targets stay as they are |
+| None | Creatures, if the activity has an attack, check, save, damage, healing or effects |
+
+- **Choosing:** a list opens when *Choose Targets* is on, when a special condition is written (such as "Undead of your choice"), or when there are more creatures than the *Amount*. Point at a name to highlight its token. Closing the list targets nobody.
+- **Emanations** leave out the creature they come from. When choosing, you can tick it.
+- **Walls** and levels are respected: only tokens Foundry counts as inside the area, on the same level.
+- **Dead** creatures are never targeted.
+- **Unseen creatures:** players only target what they can see. Hidden, unseen or secret creatures in the area are reported to the GMs in a private message.
+
+Height within a level is not checked, because D&D 5e areas have none: untarget a creature flying above the area by hand.
 
 ### Weapon Mastery
 
@@ -334,7 +361,8 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | **General** | Enable Foundry Automation ↻ | Turns the whole module on or off. | On |
 | | Faster canvas ↻ | See [Faster canvas](#faster-canvas). Each device has its own. | On |
 | | Debug logging | Logs automation decisions to the browser console (F12). | Off |
-| **Automation** | Weapon Mastery reminders ↻ | Posts the mastery messages and shows the NPC sheet section. | On |
+| **Automation** | Automatic targets in areas ↻ | Targets the creatures an activity affects when its area is placed. | On |
+| | Weapon Mastery reminders ↻ | Posts the mastery messages and shows the NPC sheet section. | On |
 | | Players can teleport tokens ↻ | Lets players use the Teleport Token key on tokens they own. | Off |
 | **Action Keeper** | Enable Action Keeper ↻ | Adds the panel and its button. | On |
 | | Spend actions automatically | Using an item, spell or feature in combat marks its action as used. | On |

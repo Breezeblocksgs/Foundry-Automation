@@ -141,3 +141,21 @@ test("resolveRelay: action from item flags, sender must own item actor", () => {
   affects = "self"; // self-targeted activities never relay
   assert.throws(() => resolveRelay(req, "u1", deps));
 });
+
+test("an area activity reads its targets after use, when the area has been placed", async () => {
+  const actor = fakeActor({ statuses: ["poisoned"] });
+  const { wf, activity, notes } = setup({ targets: [actor], actions: [remove(["poisoned"])] });
+  activity.target.template = { type: "sphere" };
+  const usage = {};
+  assert.notEqual(wf.preUse(activity, usage), false);
+  await wf.postUse(activity, usage);
+  assert.equal(actor.statuses.has("poisoned"), false);
+  assert.equal(notes.length, 1);
+});
+
+test("an area with nobody in it is used, and says so", async () => {
+  const { activity, notes, run } = setup({ actions: [remove(["poisoned"])] });
+  activity.target.template = { type: "sphere" };
+  assert.equal(await run(), "done");
+  assert.deepEqual(notes, [["Outcome.NoTargets", undefined]]);
+});

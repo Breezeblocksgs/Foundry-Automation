@@ -36,6 +36,15 @@ export function registerSettings() {
     default: true,
     requiresReload: true
   });
+  game.settings.register(MODULE_ID, "areaTargets", {
+    name: `${I18N}.Settings.AreaTargets.Name`,
+    hint: `${I18N}.Settings.AreaTargets.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "weaponMastery", {
     name: `${I18N}.Settings.WeaponMastery.Name`,
     hint: `${I18N}.Settings.WeaponMastery.Hint`,

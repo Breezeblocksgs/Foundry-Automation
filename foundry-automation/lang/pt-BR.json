@@ -6,10 +6,22 @@
       "NoGM": "Um Mestre precisa estar online para afetar {target}.",
       "Failed": "A automação não foi concluída para {target}. Verifique o console."
     },
+    "AreaTargets": {
+      "None": "Nenhum alvo válido na área.",
+      "Failed": "Não foi possível selecionar os alvos na área. Verifique o console.",
+      "Choose": "Escolha quem é afetado.",
+      "ChooseUpTo": "Escolha quem é afetado, até {count}.",
+      "Confirm": "Marcar alvos",
+      "Unseen": "<strong>{item}</strong> ({user}): também na área, mas não marcados como alvo por estarem ocultos ou fora da visão: <strong>{names}</strong>."
+    },
     "Settings": {
       "Enabled": {
         "Name": "Ativar Foundry Automation",
         "Hint": "Liga ou desliga todos os recursos do módulo. Requer recarregar."
+      },
+      "AreaTargets": {
+        "Name": "Alvos automáticos em áreas",
+        "Hint": "Depois de posicionar uma área de efeito, marca como alvo as criaturas nela que a atividade afeta, conforme a aba Alvo. Requer recarregar."
       },
       "WeaponMastery": {
         "Name": "Lembretes de Maestria em Arma",

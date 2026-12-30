@@ -6,10 +6,22 @@
       "NoGM": "A GM must be online to affect {target}.",
       "Failed": "Automation did not complete for {target}. Check the console."
     },
+    "AreaTargets": {
+      "None": "No valid targets in the area.",
+      "Failed": "The targets in the area could not be selected. Check the console.",
+      "Choose": "Choose who is affected.",
+      "ChooseUpTo": "Choose who is affected, up to {count}.",
+      "Confirm": "Target",
+      "Unseen": "<strong>{item}</strong> ({user}): also in the area, but not targeted because they are hidden or unseen: <strong>{names}</strong>."
+    },
     "Settings": {
       "Enabled": {
         "Name": "Enable Foundry Automation",
         "Hint": "Turns every feature of the module on or off. Requires reload."
+      },
+      "AreaTargets": {
+        "Name": "Automatic targets in areas",
+        "Hint": "After an area of effect is placed, target the creatures in it that the activity affects, as set in its Targeting tab. Requires reload."
       },
       "WeaponMastery": {
         "Name": "Weapon Mastery reminders",

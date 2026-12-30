@@ -4,6 +4,7 @@ import { registerActionKeeper } from "./action-keeper/action-keeper.mjs";
 import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
+import { readActivityActions } from "./engine/validation.mjs";
 import { registerFiles } from "./files/files.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { registerFloorHoles } from "./regions/floor-holes.mjs";
@@ -16,6 +17,7 @@ import { registerHiddenLevels } from "./levels/hidden-levels.mjs";
 import { registerNotes } from "./notes/notes.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
+import { handleUnseenRelay, registerAreaTargets } from "./targeting/area-targets.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerAutoLightUI } from "./ui/auto-light.mjs";
@@ -67,7 +69,7 @@ Hooks.once("ready", () => {
   }
   if (!game.settings.get(MODULE_ID, "enabled")) return;
 
-  const relay = registerSocket(actionTypes, { mastery: handleMasteryRelay, masterySave: handleSaveRelay });
+  const relay = registerSocket(actionTypes, { mastery: handleMasteryRelay, masterySave: handleSaveRelay, areaUnseen: handleUnseenRelay });
   const workflow = createWorkflow({
     actionTypes,
     getTargets: () => game.user.targets,
@@ -79,6 +81,9 @@ Hooks.once("ready", () => {
   Hooks.on("dnd5e.preUseActivity", workflow.preUse);
   Hooks.on("dnd5e.postUseActivity", workflow.postUse);
   Hooks.on("renderActivitySheet", onRenderActivitySheet);
+  if (game.settings.get(MODULE_ID, "areaTargets")) {
+    registerAreaTargets(relay, ({ id, item }) => readActivityActions(item.flags, id, actionTypes).length > 0);
+  }
   if (game.settings.get(MODULE_ID, "weaponMastery")) {
     registerWeaponMastery(relay);
     registerNPCMasteries();
