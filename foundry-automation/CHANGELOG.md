@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.21.0
 
 - Factions: each token has a *Faction*, in its *Identity* tab, and a matrix in the settings says who is hostile, neutral or an ally to whom. They replace Foundry's token disposition everywhere: areas of effect, border colors and D&D 5e's rules for movement, auras, summons and Bloodied. Comes with Players and Monsters, hostile to each other. *Secret* is now a checkbox.
 - Areas of effect: *Enemy* and *Ally* follow the factions, and neutral creatures in the area are offered in a list.
