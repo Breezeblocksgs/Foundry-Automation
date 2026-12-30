@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.22.1
 
 - Save activities: applying effects from the chat card now skips the targets that succeeded on their save, except for effects with *Always Apply* on. D&D 5e has the option but ignored it.
 - Factions: the *Faction* list of a token no longer closes right after it is opened.
