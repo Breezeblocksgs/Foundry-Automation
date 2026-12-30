@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Factions: each token has a *Faction*, in its *Identity* tab, and a matrix in the settings says who is hostile, neutral or an ally to whom. They replace Foundry's token disposition everywhere: areas of effect, border colors and D&D 5e's rules for movement, auras, summons and Bloodied. Comes with Players and Monsters, hostile to each other. *Secret* is now a checkbox.
+- Areas of effect: *Enemy* and *Ally* follow the factions, and neutral creatures in the area are offered in a list.
+- Areas of effect: the caster is no longer affected by their own area unless the new *Target Self* is on, below *Choose Targets*.
+- Areas of effect: the area of an instantaneous spell or feature is removed by itself after 5 seconds. The time can be changed, or the removal turned off, in the settings.
+
 ## 0.20.0
 
 - Areas of effect: placing an activity's area now targets everyone in it that the activity affects, following its *Targeting* tab (type, amount, *Choose Targets*). The chat card gets the same targets, ready for saves and damage. Can be turned off in the settings.

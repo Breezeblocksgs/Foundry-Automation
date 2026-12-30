@@ -5,13 +5,12 @@ const L = (key, data) => game.i18n.format(`${I18N}.AreaTargets.${key}`, data);
 /** Lists the valid tokens to tick, up to the activity's amount. Resolves to the chosen ones; closing it chooses none. */
 export async function chooseTargets(activity, { limit, special }, targets) {
   const esc = foundry.utils.escapeHTML;
-  // With more creatures than allowed the user picks from scratch; otherwise they only leave some out.
-  const preselect = targets.filter(target => !target.isOrigin).length <= limit;
-  const rows = targets.map(({ token, isOrigin }) => `
+  const rows = targets.map(({ token, selected, relation, match }) => `
     <label class="checkbox" data-token="${token.id}">
-      <input type="checkbox" value="${token.id}" ${preselect && !isOrigin ? "checked" : ""}>
+      <input type="checkbox" value="${token.id}" ${selected ? "checked" : ""}>
       <img src="${esc(token.texture.src ?? "")}" alt="">
       <span>${esc(token.name)}</span>
+      ${match === "ask" && relation === "neutral" ? `<span class="hint">${esc(game.i18n.localize(`${I18N}.Factions.Relation.neutral`))}</span>` : ""}
     </label>`).join("");
   const hint = Number.isFinite(limit) ? L("ChooseUpTo", { count: limit }) : L("Choose");
   const checked = form => [...form.querySelectorAll("input:checked")].map(input => input.value);

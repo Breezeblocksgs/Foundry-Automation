@@ -1,0 +1,46 @@
+.foundry-automation-factions {
+  .matrix {
+    overflow-x: auto;
+  }
+
+  table {
+    margin: 0;
+    background: none;
+  }
+
+  th,
+  td {
+    padding: 0.2rem;
+    min-width: 7rem;
+  }
+
+  th > div {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 11rem;
+  }
+
+  tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--background, var(--color-cool-5));
+  }
+
+  select[data-relation] {
+    border-width: 2px;
+  }
+
+  select[data-relation="hostile"] {
+    border-color: #c0392b;
+  }
+
+  select[data-relation="neutral"] {
+    border-color: #c9a227;
+  }
+
+  select[data-relation="ally"] {
+    border-color: #2a9d8f;
+  }
+}

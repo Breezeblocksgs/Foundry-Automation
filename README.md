@@ -15,6 +15,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | **Combat** | |
 | [Item automation](#item-automation) | Items, spells and features remove conditions from their targets when used. |
 | [Areas of effect](#areas-of-effect) | Placing an area targets the creatures in it that the spell or feature affects. |
+| [Factions](#factions) | A matrix of who is hostile, neutral or an ally to whom, in place of token disposition. |
 | [Weapon Mastery](#weapon-mastery) | A chat button applies the mastery after an attack. All eight 2024 masteries, for characters and NPCs. |
 | [Action Keeper](#action-keeper) | A panel that tracks each token's actions and movement by itself: extra actions from Haste or Action Surge, Extra Attack, Dash and distance walked. |
 | **Scenes** | |
@@ -96,22 +97,37 @@ Who counts comes from the activity's own *Activation › Targeting*:
 
 | Type | Targets |
 |---|---|
-| Creature | Every creature, you included |
-| Ally | Creatures with your token's disposition, except you |
-| Enemy | Hostile creatures for friendly and neutral tokens, friendly ones for hostile tokens |
+| Creature | Every creature |
+| Ally | Creatures whose [faction](#factions) is an ally to yours |
+| Enemy | Creatures whose faction is hostile to yours |
 | Willing Creature | You choose among the creatures |
 | Object | Vehicles |
 | Creature or Object, Any | Creatures and vehicles |
 | Self, Space | Nobody, your targets stay as they are |
 | None | Creatures, if the activity has an attack, check, save, damage, healing or effects |
 
+- **You** are only affected by your own area with *Target Self* on, below *Choose Targets*. Like that option, it appears when the activity has an area. Not offered for *Enemy* and *Object*.
+- **Neutral** creatures in an *Ally* or *Enemy* area are offered in the list, unticked.
 - **Choosing:** a list opens when *Choose Targets* is on, when a special condition is written (such as "Undead of your choice"), or when there are more creatures than the *Amount*. Point at a name to highlight its token. Closing the list targets nobody.
-- **Emanations** leave out the creature they come from. When choosing, you can tick it.
 - **Walls** and levels are respected: only tokens Foundry counts as inside the area, on the same level.
 - **Dead** creatures are never targeted.
 - **Unseen creatures:** players only target what they can see. Hidden, unseen or secret creatures in the area are reported to the GMs in a private message.
 
 Height within a level is not checked, because D&D 5e areas have none: untarget a creature flying above the area by hand.
+
+**Cleaning up:** the area of an activity with an *Instantaneous* duration is removed after 5 seconds, counted from when its targets are chosen. Areas with their own behaviors, such as difficult terrain, stay.
+
+### Factions
+
+Factions replace Foundry's token disposition, which is hidden and ignored.
+
+- **The matrix** is in **Configure Settings → Foundry Automation → Factions**. Each row is how that faction feels about the ones in the columns: *Hostile*, *Neutral* or *Ally*. It doesn't have to be mutual: goblins can be hostile to bandits who are neutral to them.
+- **A token's faction** is in its *Identity* tab. Tokens without one, new or already placed, use the default of their sheet type, chosen in the same window: characters are *Players*, NPCs are *Monsters*, groups and vehicles are *Default*.
+- **Secret**, below the faction, is Foundry's own option: players can't tell which side the creature is on, and areas report it to the GMs instead of targeting it.
+
+When someone casts at enemies or allies, what counts is how the **target's** faction feels about the **caster's**.
+
+Factions also decide the color of token borders (how they feel about the characters' default faction), which creatures block movement or are difficult terrain, who D&D 5e's auras affect, which side summons join, and who shows Bloodied to players. The old disposition stays stored, so it is back if you turn the module off.
 
 ### Weapon Mastery
 
@@ -362,8 +378,11 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | | Faster canvas ↻ | See [Faster canvas](#faster-canvas). Each device has its own. | On |
 | | Debug logging | Logs automation decisions to the browser console (F12). | Off |
 | **Automation** | Automatic targets in areas ↻ | Targets the creatures an activity affects when its area is placed. | On |
+| | Remove instantaneous areas ↻ | Deletes the area of instantaneous spells and features by itself. | On |
+| | Seconds before removal | How long those areas stay. | 5 |
 | | Weapon Mastery reminders ↻ | Posts the mastery messages and shows the NPC sheet section. | On |
 | | Players can teleport tokens ↻ | Lets players use the Teleport Token key on tokens they own. | Off |
+| **Factions** | Factions | Opens the matrix and the default factions. | Players and Monsters hostile |
 | **Action Keeper** | Enable Action Keeper ↻ | Adds the panel and its button. | On |
 | | Spend actions automatically | Using an item, spell or feature in combat marks its action as used. | On |
 | | Extra actions from features | Extra slots from Haste, Action Surge and similar, and free Extra Attacks. | On |

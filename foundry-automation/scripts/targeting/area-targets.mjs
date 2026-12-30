@@ -1,5 +1,7 @@
 import { MODULE_ID, I18N } from "../constants.mjs";
 import { relayError } from "../engine/socket.mjs";
+import { factionOf, readFactions, relationOf } from "../factions/factions.mjs";
+import { markInstant, removeLater, removeLeftovers } from "./instant-areas.mjs";
 import { pickTargets, readTargeting } from "./rules.mjs";
 import { chooseTargets } from "./target-picker.mjs";
 
@@ -14,10 +16,13 @@ function tokensInside(regions) {
     (!region.levels.size || region.levels.has(token.level)) && token.testInsideRegion(region)));
 }
 
-function describe(token, caster, regions) {
-  const { actor, disposition } = token;
+function describe(token, { caster, faction, regions }) {
+  const { actor } = token;
+  const factions = readFactions();
   return {
-    token, disposition,
+    token,
+    relation: relationOf(factions, factionOf(token, factions), faction),
+    isSecret: token.disposition === CONST.TOKEN_DISPOSITIONS.SECRET,
     isSelf: token === caster,
     isOrigin: regions.some(region => emanationOrigin(region) === token.id),
     isCreature: !!actor.system.isCreature,
@@ -63,9 +68,9 @@ async function targetArea(activity, regions, message, { relay, hasActions }) {
   const targeting = readTargeting(activity, hasActions(activity));
   if (!targeting) return;
   const caster = activity.getUsageToken();
-  const disposition = caster?.disposition ?? activity.actor.prototypeToken.disposition;
-  const inside = tokensInside(regions).map(token => describe(token, caster, regions));
-  const { targets, unseen, ask } = pickTargets(targeting, inside, disposition);
+  const faction = factionOf(caster ?? activity.actor.prototypeToken);
+  const inside = tokensInside(regions).map(token => describe(token, { caster, faction, regions }));
+  const { targets, unseen, ask } = pickTargets(targeting, inside);
 
   if (unseen.length) tellGM(activity, unseen, relay).catch(err => console.error(`${MODULE_ID} |`, err));
   const chosen = ask ? await chooseTargets(activity, targeting, targets) : targets.map(({ token }) => token);
@@ -100,19 +105,27 @@ export function resetTargetMode(message, changed) {
   if (changed.system?.targets && message._targetState) message._targetState.mode = "";
 }
 
-/** hasActions(activity): whether this module has actions configured for it. */
-export function registerAreaTargets(relay, hasActions) {
+/**
+ * hasActions(activity): whether this module has actions configured for it.
+ * targets, instant: the settings to select targets and to remove instantaneous areas.
+ */
+export function registerAreas(relay, { hasActions, targets, instant }) {
   const onPlaced = async (activity, regions, message) => {
     try {
-      await targetArea(activity, regions, message, { relay, hasActions });
+      if (targets) await targetArea(activity, regions, message, { relay, hasActions });
     } catch (err) {
       // The spell is already cast: a failure here must not stop its rolls.
       console.error(`${MODULE_ID} |`, err);
       ui.notifications.error(`${I18N}.AreaTargets.Failed`, { localize: true });
     }
+    removeLater(regions, relay); // only now: the area stays while the user is choosing
   };
   Hooks.on("dnd5e.postCreateMeasuredTemplate", (activity, regions) => placed.set(activity, regions));
   Hooks.on("updateChatMessage", resetTargetMode);
+  if (instant) {
+    Hooks.on("dnd5e.createMeasuredTemplate", markInstant);
+    removeLeftovers().catch(err => console.error(`${MODULE_ID} |`, err));
+  }
   for (const { documentClass } of Object.values(CONFIG.DND5E.activityTypes)) {
     const activity = documentClass.prototype;
     activity._finalizeUsage = wrapFinalizeUsage(activity._finalizeUsage, onPlaced);

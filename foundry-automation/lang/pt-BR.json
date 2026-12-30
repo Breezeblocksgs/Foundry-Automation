@@ -6,7 +6,35 @@
       "NoGM": "Um Mestre precisa estar online para afetar {target}.",
       "Failed": "A automação não foi concluída para {target}. Verifique o console."
     },
+    "Factions": {
+      "Label": "Facção",
+      "Hint": "Define quem são os aliados e inimigos deste token. Substitui a disposição de token do Foundry.",
+      "SheetDefault": "Padrão desta ficha ({faction})",
+      "SecretLabel": "Secreto",
+      "SecretHint": "Os jogadores não sabem de que lado esta criatura está. Áreas nunca a marcam como alvo: os Mestres são avisados.",
+      "Name": {
+        "players": "Jogadores",
+        "monsters": "Monstros",
+        "default": "Padrão"
+      },
+      "Relation": {
+        "hostile": "Hostil",
+        "neutral": "Neutro",
+        "ally": "Aliado"
+      },
+      "Matrix": "Relações",
+      "MatrixHint": "Cada linha é como aquela facção se sente em relação às facções das colunas. Não precisa ser mútuo, então defina os dois sentidos.",
+      "Feels": "{of} em relação a {toward}",
+      "NameLabel": "Nome da facção",
+      "Add": "Adicionar facção",
+      "New": "Nova facção",
+      "Remove": "Apagar {faction}. Seus tokens voltam ao padrão da ficha",
+      "Defaults": "Facções padrão",
+      "DefaultsHint": "Para todo token sem facção escolhida, novo ou já posicionado. Outros tipos de ficha usam a facção Padrão."
+    },
     "AreaTargets": {
+      "SelfLabel": "Afetar a si mesmo",
+      "SelfHint": "Se o conjurador estiver dentro da área, ele também é afetado?",
       "None": "Nenhum alvo válido na área.",
       "Failed": "Não foi possível selecionar os alvos na área. Verifique o console.",
       "Choose": "Escolha quem é afetado.",
@@ -22,6 +50,19 @@
       "AreaTargets": {
         "Name": "Alvos automáticos em áreas",
         "Hint": "Depois de posicionar uma área de efeito, marca como alvo as criaturas nela que a atividade afeta, conforme a aba Alvo. Requer recarregar."
+      },
+      "RemoveInstantAreas": {
+        "Name": "Remover áreas instantâneas",
+        "Hint": "Apaga sozinho a área de uma magia ou recurso instantâneo, alguns segundos depois de posicionada. Áreas com comportamentos próprios permanecem. Requer recarregar."
+      },
+      "InstantAreaSeconds": {
+        "Name": "Segundos até remover",
+        "Hint": "Quanto tempo uma área instantânea fica na cena, contado depois da escolha dos alvos."
+      },
+      "Factions": {
+        "Name": "Facções",
+        "Hint": "Quem é hostil, neutro ou aliado de quem, e a facção inicial de cada tipo de ficha. As facções substituem a disposição de token do Foundry.",
+        "Label": "Editar facções"
       },
       "WeaponMastery": {
         "Name": "Lembretes de Maestria em Arma",
@@ -912,6 +953,7 @@
     "SettingsTabs": {
       "general": "Geral",
       "automation": "Automação",
+      "factions": "Facções",
       "actions": "Action Keeper",
       "windows": "Janelas",
       "light": "Luz",

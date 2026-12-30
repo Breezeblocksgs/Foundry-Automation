@@ -6,7 +6,35 @@
       "NoGM": "A GM must be online to affect {target}.",
       "Failed": "Automation did not complete for {target}. Check the console."
     },
+    "Factions": {
+      "Label": "Faction",
+      "Hint": "Decides who this token's allies and enemies are. Replaces Foundry's token disposition.",
+      "SheetDefault": "Default for this sheet ({faction})",
+      "SecretLabel": "Secret",
+      "SecretHint": "Players can't tell which side this creature is on. Areas never target it: the GMs are told instead.",
+      "Name": {
+        "players": "Players",
+        "monsters": "Monsters",
+        "default": "Default"
+      },
+      "Relation": {
+        "hostile": "Hostile",
+        "neutral": "Neutral",
+        "ally": "Ally"
+      },
+      "Matrix": "Relations",
+      "MatrixHint": "Each row is how that faction feels about the factions in the columns. It doesn't have to be mutual, so set both directions.",
+      "Feels": "{of} toward {toward}",
+      "NameLabel": "Faction name",
+      "Add": "Add faction",
+      "New": "New faction",
+      "Remove": "Delete {faction}. Its tokens go back to the default of their sheet",
+      "Defaults": "Default factions",
+      "DefaultsHint": "For every token without a chosen faction, new or already placed. Other types of sheet use the Default faction."
+    },
     "AreaTargets": {
+      "SelfLabel": "Target Self",
+      "SelfHint": "If the caster is inside the area, are they affected too?",
       "None": "No valid targets in the area.",
       "Failed": "The targets in the area could not be selected. Check the console.",
       "Choose": "Choose who is affected.",
@@ -22,6 +50,19 @@
       "AreaTargets": {
         "Name": "Automatic targets in areas",
         "Hint": "After an area of effect is placed, target the creatures in it that the activity affects, as set in its Targeting tab. Requires reload."
+      },
+      "RemoveInstantAreas": {
+        "Name": "Remove instantaneous areas",
+        "Hint": "Delete the area of an instantaneous spell or feature by itself, some seconds after it is placed. Areas with their own behaviors stay. Requires reload."
+      },
+      "InstantAreaSeconds": {
+        "Name": "Seconds before removal",
+        "Hint": "How long an instantaneous area stays on the scene, counted after its targets are chosen."
+      },
+      "Factions": {
+        "Name": "Factions",
+        "Hint": "Who is hostile, neutral or an ally to whom, and the faction each type of sheet starts with. Factions replace Foundry's token disposition.",
+        "Label": "Edit factions"
       },
       "WeaponMastery": {
         "Name": "Weapon Mastery reminders",
@@ -912,6 +953,7 @@
     "SettingsTabs": {
       "general": "General",
       "automation": "Automation",
+      "factions": "Factions",
       "actions": "Action Keeper",
       "windows": "Windows",
       "light": "Light",

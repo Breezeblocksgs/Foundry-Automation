@@ -1,10 +1,13 @@
 import { MODULE_ID, I18N } from "./constants.mjs";
 import { ActionKeeperApp } from "./action-keeper/action-keeper-app.mjs";
 import { registerActionKeeperSettings } from "./action-keeper/settings.mjs";
+import { refreshFactions } from "./factions/disposition.mjs";
+import { INITIAL_FACTIONS } from "./factions/factions.mjs";
 import { syncLight } from "./light/auto-light.mjs";
 import { relight } from "./light/light-on-demand.mjs";
 import { syncNotesAccess } from "./notes/notes.mjs";
 import { BetterLevelsConfig } from "./ui/better-levels-config.mjs";
+import { FactionsConfig } from "./ui/factions-config.mjs";
 import { LightSourcesConfig } from "./ui/light-sources-config.mjs";
 import { registerWindowSettings } from "./windows/settings.mjs";
 
@@ -44,6 +47,35 @@ export function registerSettings() {
     type: Boolean,
     default: true,
     requiresReload: true
+  });
+  game.settings.register(MODULE_ID, "removeInstantAreas", {
+    name: `${I18N}.Settings.RemoveInstantAreas.Name`,
+    hint: `${I18N}.Settings.RemoveInstantAreas.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
+  game.settings.register(MODULE_ID, "instantAreaSeconds", {
+    name: `${I18N}.Settings.InstantAreaSeconds.Name`,
+    hint: `${I18N}.Settings.InstantAreaSeconds.Hint`,
+    scope: "world",
+    config: true,
+    type: Number,
+    range: { min: 1, max: 60, step: 1 },
+    default: 5
+  });
+  game.settings.register(MODULE_ID, "factions", {
+    scope: "world", config: false, type: Object, default: INITIAL_FACTIONS, onChange: refreshFactions
+  });
+  game.settings.registerMenu(MODULE_ID, "factions", {
+    name: `${I18N}.Settings.Factions.Name`,
+    hint: `${I18N}.Settings.Factions.Hint`,
+    label: `${I18N}.Settings.Factions.Label`,
+    icon: "fa-solid fa-flag",
+    type: FactionsConfig,
+    restricted: true
   });
   game.settings.register(MODULE_ID, "weaponMastery", {
     name: `${I18N}.Settings.WeaponMastery.Name`,

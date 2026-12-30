@@ -5,6 +5,7 @@ import { actionTypes } from "./actions/registry.mjs";
 import { createWorkflow } from "./engine/workflow.mjs";
 import { registerSocket } from "./engine/socket.mjs";
 import { readActivityActions } from "./engine/validation.mjs";
+import { registerFactions } from "./factions/disposition.mjs";
 import { registerFiles } from "./files/files.mjs";
 import { registerChangeLevel } from "./regions/change-level.mjs";
 import { registerFloorHoles } from "./regions/floor-holes.mjs";
@@ -17,7 +18,8 @@ import { registerHiddenLevels } from "./levels/hidden-levels.mjs";
 import { registerNotes } from "./notes/notes.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
-import { handleUnseenRelay, registerAreaTargets } from "./targeting/area-targets.mjs";
+import { handleUnseenRelay, registerAreas } from "./targeting/area-targets.mjs";
+import { handleExpiredRelay } from "./targeting/instant-areas.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerAutoLightUI } from "./ui/auto-light.mjs";
@@ -27,6 +29,8 @@ import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
 import { registerSettingsTabs } from "./ui/settings-tabs.mjs";
 import { registerStatusNames } from "./ui/status-names.mjs";
+import { registerTargetSelfUI } from "./ui/target-self.mjs";
+import { registerTokenFactionUI } from "./ui/token-faction.mjs";
 import { registerTokenSoundUI } from "./ui/token-sound.mjs";
 import { registerWindows } from "./windows/windows.mjs";
 
@@ -57,7 +61,13 @@ Hooks.once("init", () => {
 
 // The first moment that knows whether the user is a GM, still before the canvas is drawn.
 Hooks.once("setup", () => {
-  if (game.settings.get(MODULE_ID, "enabled")) registerHiddenLevels();
+  if (!game.settings.get(MODULE_ID, "enabled")) return;
+  registerHiddenLevels();
+  // The system has its own classes in place by now, and no token exists yet.
+  if (game.system.id === "dnd5e") {
+    registerFactions();
+    registerTokenFactionUI();
+  }
 });
 
 Hooks.once("ready", () => {
@@ -69,7 +79,7 @@ Hooks.once("ready", () => {
   }
   if (!game.settings.get(MODULE_ID, "enabled")) return;
 
-  const relay = registerSocket(actionTypes, { mastery: handleMasteryRelay, masterySave: handleSaveRelay, areaUnseen: handleUnseenRelay });
+  const relay = registerSocket(actionTypes, { mastery: handleMasteryRelay, masterySave: handleSaveRelay, areaUnseen: handleUnseenRelay, areaExpired: handleExpiredRelay });
   const workflow = createWorkflow({
     actionTypes,
     getTargets: () => game.user.targets,
@@ -81,9 +91,13 @@ Hooks.once("ready", () => {
   Hooks.on("dnd5e.preUseActivity", workflow.preUse);
   Hooks.on("dnd5e.postUseActivity", workflow.postUse);
   Hooks.on("renderActivitySheet", onRenderActivitySheet);
-  if (game.settings.get(MODULE_ID, "areaTargets")) {
-    registerAreaTargets(relay, ({ id, item }) => readActivityActions(item.flags, id, actionTypes).length > 0);
-  }
+  const targets = game.settings.get(MODULE_ID, "areaTargets");
+  registerAreas(relay, {
+    hasActions: ({ id, item }) => readActivityActions(item.flags, id, actionTypes).length > 0,
+    targets,
+    instant: game.settings.get(MODULE_ID, "removeInstantAreas")
+  });
+  if (targets) registerTargetSelfUI();
   if (game.settings.get(MODULE_ID, "weaponMastery")) {
     registerWeaponMastery(relay);
     registerNPCMasteries();
