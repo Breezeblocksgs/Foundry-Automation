@@ -15,6 +15,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | **Combat** | |
 | [Item automation](#item-automation) | Items, spells and features remove conditions from their targets when used. |
 | [Areas of effect](#areas-of-effect) | Placing an area targets the creatures in it that the spell or feature affects. |
+| [Target Tracker](#target-tracker) | A small window with the targets of the selected token. Each token remembers its own. |
 | [Factions](#factions) | A matrix of who is hostile, neutral or an ally to whom, in place of token disposition. |
 | [Weapon Mastery](#weapon-mastery) | A chat button applies the mastery after an attack. All eight 2024 masteries, for characters and NPCs. |
 | [Action Keeper](#action-keeper) | A panel that tracks each token's actions and movement by itself: extra actions from Haste or Action Surge, Extra Attack, Dash and distance walked. |
@@ -121,6 +122,15 @@ Height within a level is not checked, because D&D 5e areas have none: untarget a
 **Effects and saves:** when you apply effects from the card, targets that succeeded on their save only get the ones with *Always Apply* on (in the activity's *Effect* tab). Whoever hasn't rolled yet gets them all, so roll the saves first.
 
 **Effects from before the combat:** an effect that lasts until the start or end of a creature's turn waits for that creature's turn, even when it was applied before the combat began.
+
+### Target Tracker
+
+A small window shows the image of each creature the selected token is targeting, with a button to remove it as a target. It opens when combat starts, closes when combat ends, and can be moved, minimized or closed. Open it again from *Token Controls* on the left.
+
+- **Targets belong to the token**, not to the user as in plain Foundry: select another token and your targets change to the ones it had. They are forgotten when you reload or change scenes.
+- **Several tokens selected:** the first one counts. With none selected, the last one still does.
+- **No names** are shown for the targets, since players may not know them. Point at one to highlight it on the scene.
+- **GMs** who select a player's token see who that player targets with it, and can remove those targets too.
 
 ### Factions
 
@@ -385,6 +395,7 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | **Automation** | Automatic targets in areas ↻ | Targets the creatures an activity affects when its area is placed. | On |
 | | Remove instantaneous areas ↻ | Deletes the area of instantaneous spells and features by itself. | On |
 | | Seconds before removal | How long those areas stay. | 5 |
+| | Target Tracker ↻ | Each token remembers its own targets, shown in a small window. | On |
 | | Weapon Mastery reminders ↻ | Posts the mastery messages and shows the NPC sheet section. | On |
 | | Players can teleport tokens ↻ | Lets players use the Teleport Token key on tokens they own. | Off |
 | **Factions** | Factions | Opens the matrix and the default factions. | Players and Monsters hostile |

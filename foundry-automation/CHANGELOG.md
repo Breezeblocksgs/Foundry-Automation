@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Target Tracker: a small window shows who the selected token is targeting, with a button to remove each target. It opens when combat starts, and from the Token Controls. Each token now remembers its own targets.
+
 ## 0.22.2
 
 - Effects that last until the start or end of a creature's turn now wait for that creature's turn when they were applied before the combat began. D&D 5e ended them all at the first turn of anyone.

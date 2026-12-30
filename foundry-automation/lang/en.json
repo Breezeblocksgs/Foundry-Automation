@@ -35,6 +35,13 @@
     "SaveEffects": {
       "Skipped": "{effects} not applied to those who saved: {names}."
     },
+    "TargetTracker": {
+      "Title": "Target Tracker",
+      "Targeting": "Targeting",
+      "Untarget": "Remove target",
+      "None": "No targets",
+      "NoToken": "Select a token"
+    },
     "AreaTargets": {
       "SelfLabel": "Target Self",
       "SelfHint": "If the caster is inside the area, are they affected too?",
@@ -61,6 +68,10 @@
       "InstantAreaSeconds": {
         "Name": "Seconds before removal",
         "Hint": "How long an instantaneous area stays on the scene, counted after its targets are chosen."
+      },
+      "TargetTracker": {
+        "Name": "Target Tracker",
+        "Hint": "Each token remembers its own targets, and a small window shows those of the selected token. It opens when combat starts. Requires reload."
       },
       "Factions": {
         "Name": "Factions",

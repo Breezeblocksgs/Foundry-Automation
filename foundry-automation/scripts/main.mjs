@@ -21,6 +21,7 @@ import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { handleUnseenRelay, registerAreas } from "./targeting/area-targets.mjs";
 import { handleExpiredRelay } from "./targeting/instant-areas.mjs";
 import { registerSaveEffects } from "./targeting/save-effects.mjs";
+import { registerTargetTracker } from "./targeting/target-tracker.mjs";
 import { registerTurnExpiry } from "./targeting/turn-expiry.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
@@ -57,6 +58,7 @@ Hooks.once("init", () => {
   registerLightOnDemandUI();
   registerWindows();
   registerActionKeeper();
+  if (game.settings.get(MODULE_ID, "targetTracker")) registerTargetTracker();
   registerNotes();
   if (game.settings.get(MODULE_ID, "fileManager")) registerFiles();
   if (game.settings.get(MODULE_ID, "wholeRoofs")) registerWholeRoofs();

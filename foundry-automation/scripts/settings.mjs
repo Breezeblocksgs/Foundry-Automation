@@ -66,6 +66,15 @@ export function registerSettings() {
     range: { min: 1, max: 60, step: 1 },
     default: 5
   });
+  game.settings.register(MODULE_ID, "targetTracker", {
+    name: `${I18N}.Settings.TargetTracker.Name`,
+    hint: `${I18N}.Settings.TargetTracker.Hint`,
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true
+  });
   game.settings.register(MODULE_ID, "factions", {
     scope: "world", config: false, type: Object, default: INITIAL_FACTIONS, onChange: refreshFactions
   });

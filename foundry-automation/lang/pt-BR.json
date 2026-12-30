@@ -35,6 +35,13 @@
     "SaveEffects": {
       "Skipped": "{effects} não aplicado a quem passou no teste: {names}."
     },
+    "TargetTracker": {
+      "Title": "Rastreador de Alvos",
+      "Targeting": "Mirando",
+      "Untarget": "Remover alvo",
+      "None": "Nenhum alvo",
+      "NoToken": "Selecione um token"
+    },
     "AreaTargets": {
       "SelfLabel": "Afetar a si mesmo",
       "SelfHint": "Se o conjurador estiver dentro da área, ele também é afetado?",
@@ -61,6 +68,10 @@
       "InstantAreaSeconds": {
         "Name": "Segundos até remover",
         "Hint": "Quanto tempo uma área instantânea fica na cena, contado depois da escolha dos alvos."
+      },
+      "TargetTracker": {
+        "Name": "Rastreador de Alvos",
+        "Hint": "Cada token lembra os próprios alvos, e uma janela pequena mostra os do token selecionado. Ela abre quando o combate começa. Requer recarregar."
       },
       "Factions": {
         "Name": "Facções",

@@ -4,7 +4,7 @@ const GROUP = `${MODULE_ID}-settings`;
 /** Tabs in order, with their settings. A setting that isn't listed goes to the first tab. */
 export const SETTINGS_TABS = [
   { id: "general", icon: "fa-solid fa-gear", keys: ["enabled", "performance", "debug"] },
-  { id: "automation", icon: "fa-solid fa-wand-magic-sparkles", keys: ["areaTargets", "removeInstantAreas", "instantAreaSeconds", "weaponMastery", "playerTeleport"] },
+  { id: "automation", icon: "fa-solid fa-wand-magic-sparkles", keys: ["areaTargets", "removeInstantAreas", "instantAreaSeconds", "targetTracker", "weaponMastery", "playerTeleport"] },
   { id: "factions", icon: "fa-solid fa-flag", keys: ["factions"] },
   {
     id: "actions", icon: "fa-solid fa-clipboard-clock",
