@@ -199,6 +199,7 @@
       "self": "Self"
     },
     "Sheet": {
+      "EditToken": "Edit token",
       "Legend": "Automation",
       "Empty": "No automation actions.",
       "Add": "Add action",

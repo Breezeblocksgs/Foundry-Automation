@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Character and NPC sheets have a button in the title bar to edit their token: the one on the scene, or the prototype when there is none.
+
 ## 0.21.0
 
 - Factions: each token has a *Faction*, in its *Identity* tab, and a matrix in the settings says who is hostile, neutral or an ally to whom. They replace Foundry's token disposition everywhere: areas of effect, border colors and D&D 5e's rules for movement, auras, summons and Bloodied. Comes with Players and Monsters, hostile to each other. *Secret* is now a checkbox.

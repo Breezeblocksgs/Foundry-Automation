@@ -31,6 +31,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Sound on Demand](#sound-on-demand) | A token has its own sound, played around it or at the press of a button. |
 | [Light on Demand](#light-on-demand) | Right-click a token to light the torch, lantern, lamp or candle it carries. |
 | [Teleport Token](#teleport-token) | Press M to move the selected token to the mouse cursor. |
+| Edit token button | The title bar of character and NPC sheets opens the settings of their token on the scene, or of the prototype when there is none. The sheet of an unlinked actor in the sidebar always opens the prototype. |
 | [Status effect names](#status-effect-names) | The status effects menu shows names, not just icons. |
 | **Files** | |
 | [File manager](#file-manager) | A faster file window with previews, folder uploads and search. Can also move, rename and delete. |

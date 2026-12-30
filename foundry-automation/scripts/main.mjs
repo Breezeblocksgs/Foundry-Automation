@@ -28,6 +28,7 @@ import { registerLightOnDemandUI } from "./ui/light-on-demand.mjs";
 import { registerMountUI } from "./ui/mount.mjs";
 import { registerNPCMasteries } from "./ui/npc-masteries.mjs";
 import { registerSettingsTabs } from "./ui/settings-tabs.mjs";
+import { registerSheetTokenButton } from "./ui/sheet-token-button.mjs";
 import { registerStatusNames } from "./ui/status-names.mjs";
 import { registerTargetSelfUI } from "./ui/target-self.mjs";
 import { registerTokenFactionUI } from "./ui/token-faction.mjs";
@@ -47,6 +48,7 @@ Hooks.once("init", () => {
   registerMountUI();
   registerTeleport();
   registerStatusNames();
+  registerSheetTokenButton();
   registerAutoLight();
   registerAutoLightUI();
   registerLightOnDemand();
