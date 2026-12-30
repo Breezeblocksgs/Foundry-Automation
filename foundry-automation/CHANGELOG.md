@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.22.2
 
 - Effects that last until the start or end of a creature's turn now wait for that creature's turn when they were applied before the combat began. D&D 5e ended them all at the first turn of anyone.
 
