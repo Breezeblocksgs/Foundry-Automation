@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Effects that last until the start or end of a creature's turn now wait for that creature's turn when they were applied before the combat began. D&D 5e ended them all at the first turn of anyone.
+
 ## 0.22.1
 
 - Save activities: applying effects from the chat card now skips the targets that succeeded on their save, except for effects with *Always Apply* on. D&D 5e has the option but ignored it.

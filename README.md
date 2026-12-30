@@ -120,6 +120,8 @@ Height within a level is not checked, because D&D 5e areas have none: untarget a
 
 **Effects and saves:** when you apply effects from the card, targets that succeeded on their save only get the ones with *Always Apply* on (in the activity's *Effect* tab). Whoever hasn't rolled yet gets them all, so roll the saves first.
 
+**Effects from before the combat:** an effect that lasts until the start or end of a creature's turn waits for that creature's turn, even when it was applied before the combat began.
+
 ### Factions
 
 Factions replace Foundry's token disposition, which is hidden and ignored.

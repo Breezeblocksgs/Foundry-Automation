@@ -21,6 +21,7 @@ import { registerTokenSounds } from "./sound/token-sound.mjs";
 import { handleUnseenRelay, registerAreas } from "./targeting/area-targets.mjs";
 import { handleExpiredRelay } from "./targeting/instant-areas.mjs";
 import { registerSaveEffects } from "./targeting/save-effects.mjs";
+import { registerTurnExpiry } from "./targeting/turn-expiry.mjs";
 import { registerTeleport } from "./teleport/teleport.mjs";
 import { onRenderActivitySheet } from "./ui/activity-sheet.mjs";
 import { registerAutoLightUI } from "./ui/auto-light.mjs";
@@ -71,6 +72,7 @@ Hooks.once("setup", () => {
     registerFactions();
     registerTokenFactionUI();
     registerSaveEffects();
+    registerTurnExpiry();
   }
 });
 
