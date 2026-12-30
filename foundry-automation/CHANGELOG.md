@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.18.1
 
 - Whole roofs: the shadow of a wall or building now also cuts the roofs behind it. Before, a roof seen in part was shown whole, even inside the shadow.
 
