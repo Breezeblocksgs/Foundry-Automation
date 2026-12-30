@@ -40,9 +40,14 @@
         "Hint": "A luz criada por vela, lâmpada, lanterna coberta, lanterna furta-fogo e tocha quando um token as acende pelo menu do botão direito.",
         "Label": "Configurar Luzes"
       },
+      "BetterLevels": {
+        "Name": "Better Levels",
+        "Hint": "Opções de telhados e pisos das cenas com níveis.",
+        "Label": "Configurar Níveis"
+      },
       "WholeRoofs": {
         "Name": "Mostrar telhados inteiros",
-        "Hint": "Um token no chão que vê a borda de um telhado vê o telhado inteiro, em vez de um pedaço que muda conforme ele anda. Para telhados feitos com o comportamento de região Definir Superfície com a Exposição ligada."
+        "Hint": "Um token no chão que vê a borda de um telhado vê o telhado inteiro, em vez de um pedaço que muda conforme ele anda. Para telhados feitos com o comportamento de região Definir Superfície com a Exposição ligada. Requer recarregar."
       },
       "Performance": {
         "Name": "Cena mais rápida",
@@ -854,6 +859,10 @@
       "bullseyeLantern": "Lanterna Furta-Fogo",
       "torch": "Tocha"
     },
+    "BetterLevels": {
+      "Hide": "Esconder {level} (só para você)",
+      "Show": "Mostrar {level}"
+    },
     "Teleport": {
       "Name": "Teletransportar Token",
       "Hint": "Move o token selecionado para o cursor do mouse na hora. Funciona com um token por vez.",
@@ -894,6 +903,7 @@
       "actions": "Action Keeper",
       "windows": "Janelas",
       "light": "Luz",
+      "levels": "Better Levels",
       "files": "Arquivos",
       "notes": "Anotações"
     },

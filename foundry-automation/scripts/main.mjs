@@ -12,6 +12,7 @@ import { handleMasteryRelay, handleSaveRelay, registerWeaponMastery } from "./ma
 import { registerAutoLight } from "./light/auto-light.mjs";
 import { registerLightOnDemand } from "./light/light-on-demand.mjs";
 import { registerMounts } from "./mount/mount.mjs";
+import { registerHiddenLevels } from "./levels/hidden-levels.mjs";
 import { registerNotes } from "./notes/notes.mjs";
 import { registerPerformance } from "./performance/performance.mjs";
 import { registerTokenSounds } from "./sound/token-sound.mjs";
@@ -50,6 +51,11 @@ Hooks.once("init", () => {
   if (game.settings.get(MODULE_ID, "fileManager")) registerFiles();
   if (game.settings.get(MODULE_ID, "wholeRoofs")) registerWholeRoofs();
   if (game.settings.get(MODULE_ID, "performance")) registerPerformance();
+});
+
+// The first moment that knows whether the user is a GM, still before the canvas is drawn.
+Hooks.once("setup", () => {
+  if (game.settings.get(MODULE_ID, "enabled")) registerHiddenLevels();
 });
 
 Hooks.once("ready", () => {

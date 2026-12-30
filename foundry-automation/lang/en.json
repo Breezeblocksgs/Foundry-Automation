@@ -40,9 +40,14 @@
         "Hint": "The light made by a candle, lamp, hooded lantern, bullseye lantern and torch when a token lights them from its right-click menu.",
         "Label": "Configure Lights"
       },
+      "BetterLevels": {
+        "Name": "Better Levels",
+        "Hint": "Options for roofs and floors of scenes with levels.",
+        "Label": "Configure Levels"
+      },
       "WholeRoofs": {
         "Name": "Show whole roofs",
-        "Hint": "A token on the ground that sees the edge of a roof sees all of it, instead of a slice that changes as it moves. For roofs made with a Define Surface region behavior that has Exposure on."
+        "Hint": "A token on the ground that sees the edge of a roof sees all of it, instead of a slice that changes as it moves. For roofs made with a Define Surface region behavior that has Exposure on. Requires reload."
       },
       "Performance": {
         "Name": "Faster canvas",
@@ -854,6 +859,10 @@
       "bullseyeLantern": "Bullseye Lantern",
       "torch": "Torch"
     },
+    "BetterLevels": {
+      "Hide": "Hide {level} (only for you)",
+      "Show": "Show {level}"
+    },
     "Teleport": {
       "Name": "Teleport Token",
       "Hint": "Moves the selected token to the mouse cursor at once. Works with one token at a time.",
@@ -894,6 +903,7 @@
       "actions": "Action Keeper",
       "windows": "Windows",
       "light": "Light",
+      "levels": "Better Levels",
       "files": "Files",
       "notes": "Notes"
     },

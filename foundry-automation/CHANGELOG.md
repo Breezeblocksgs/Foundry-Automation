@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Better Levels: GMs have an eye on each level of the scene navigation, which hides everything on that level for them only. Entering a hidden level shows it again.
+- Better Levels: new settings window for roofs and floors. *Show whole roofs* moved there from the *Light* tab.
+
 ## 0.18.1
 
 - Whole roofs: the shadow of a wall or building now also cuts the roofs behind it. Before, a roof seen in part was shown whole, even inside the shadow.

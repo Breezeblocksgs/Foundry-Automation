@@ -20,6 +20,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Better Windows](#better-windows) | Glass or opaque windows that open, close and lock, and can limit who climbs through. |
 | [Automatic Light](#automatic-light) | Scenes get brighter and darker with the calendar's time of day. |
 | [Level changes](#level-changes) | Elevation, denial and drag options for the *Change Level* region behavior. |
+| [Hiding levels](#hiding-levels) | GMs hide a level with one click to work on what is below it. |
 | [Whole roofs](#whole-roofs) | Tokens on the ground see complete roofs, cut only by the shadows of other walls. |
 | [Holes in floors](#holes-in-floors) | Tokens upstairs see who is below through missing floor tiles. |
 | [Faster canvas](#faster-canvas) | Less stutter on scenes with many lights, walls and tokens, with the same looks. |
@@ -184,6 +185,12 @@ If that space is a bad spot, such as inside a wall, set **Return Direction on De
 
 Turn on **Block Drag and Drop** (off by default) to refuse any drag that would enter the region, with a warning. Tokens can still enter with the movement keys. This applies to GMs too.
 
+### Hiding levels
+
+Click the eye beside a level in the scene navigation, at the top left, to hide everything on it: its images, tiles, walls, doors, tokens, lights, drawings, sounds, notes and regions. Click again to show it. Only GMs have the eye, and only their own screen changes. Walls still block, and sounds still play.
+
+Going to a hidden level shows it again, and so does reloading. What stands on a level is decided by its elevation, so a floor also seen from downstairs belongs to the upper level. Walls have no elevation: one shared by several levels disappears when all of them are hidden.
+
 ### Whole roofs
 
 On by default. When a token sees the edge of a roof above it, the whole roof is shown, except the part that other walls hide, such as the building in front of it. Foundry alone shows a slice that changes with every step, tinted dark like explored fog. Walls still hide what is inside and behind the building.
@@ -344,7 +351,7 @@ In **Configure Settings → Foundry Automation**, split into tabs. Players only 
 | **Light** | Minimum / maximum | Light at the darkest and brightest hours, from 0 to 1. | 0.1 / 1 |
 | | Darkest / brightest hour | Times of day with the least and most light. | 00:00 / 12:00 |
 | | Light on Demand: light sources | The light made by each source: radius, angle, color, animation and so on. See [Light on Demand](#light-on-demand). | D&D rules |
-| | Show whole roofs ↻ | See [Whole roofs](#whole-roofs). | On |
+| **Better Levels** | Show whole roofs ↻ | In the *Configure Levels* window. See [Whole roofs](#whole-roofs). | On |
 | **Files** | File manager ↻ | Replaces Foundry's file picker. See [File manager](#file-manager). | On |
 | **Notes** | Players have notes | Gives players their own [notes](#gm-notes). | Off |
 

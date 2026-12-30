@@ -4,6 +4,7 @@ import { registerActionKeeperSettings } from "./action-keeper/settings.mjs";
 import { syncLight } from "./light/auto-light.mjs";
 import { relight } from "./light/light-on-demand.mjs";
 import { syncNotesAccess } from "./notes/notes.mjs";
+import { BetterLevelsConfig } from "./ui/better-levels-config.mjs";
 import { LightSourcesConfig } from "./ui/light-sources-config.mjs";
 import { registerWindowSettings } from "./windows/settings.mjs";
 
@@ -79,10 +80,17 @@ export function registerSettings() {
     name: `${I18N}.Settings.WholeRoofs.Name`,
     hint: `${I18N}.Settings.WholeRoofs.Hint`,
     scope: "world",
-    config: true,
+    config: false, // shown in the Better Levels window
     type: Boolean,
-    default: true,
-    requiresReload: true
+    default: true
+  });
+  game.settings.registerMenu(MODULE_ID, "betterLevels", {
+    name: `${I18N}.Settings.BetterLevels.Name`,
+    hint: `${I18N}.Settings.BetterLevels.Hint`,
+    label: `${I18N}.Settings.BetterLevels.Label`,
+    icon: "fa-solid fa-layer-group",
+    type: BetterLevelsConfig,
+    restricted: true
   });
   game.settings.register(MODULE_ID, "fileManager", {
     name: `${I18N}.Settings.FileManager.Name`,

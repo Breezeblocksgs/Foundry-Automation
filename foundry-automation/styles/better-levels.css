@@ -1,0 +1,17 @@
+#scene-navigation .scene-levels .scene-level {
+  .foundry-automation-hide-level {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    translate: 0 -50%;
+    pointer-events: all;
+  }
+
+  &:has(.foundry-automation-hide-level) {
+    padding-right: 32px;
+  }
+
+  &.foundry-automation-hidden-level > .ellipsis {
+    opacity: 0.5;
+  }
+}
