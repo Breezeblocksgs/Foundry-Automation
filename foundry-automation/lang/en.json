@@ -32,6 +32,9 @@
       "Defaults": "Default factions",
       "DefaultsHint": "For every token without a chosen faction, new or already placed. Other types of sheet use the Default faction."
     },
+    "SaveEffects": {
+      "Skipped": "{effects} not applied to those who saved: {names}."
+    },
     "AreaTargets": {
       "SelfLabel": "Target Self",
       "SelfHint": "If the caster is inside the area, are they affected too?",

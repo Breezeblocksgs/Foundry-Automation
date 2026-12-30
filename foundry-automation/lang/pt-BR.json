@@ -32,6 +32,9 @@
       "Defaults": "Facções padrão",
       "DefaultsHint": "Para todo token sem facção escolhida, novo ou já posicionado. Outros tipos de ficha usam a facção Padrão."
     },
+    "SaveEffects": {
+      "Skipped": "{effects} não aplicado a quem passou no teste: {names}."
+    },
     "AreaTargets": {
       "SelfLabel": "Afetar a si mesmo",
       "SelfHint": "Se o conjurador estiver dentro da área, ele também é afetado?",

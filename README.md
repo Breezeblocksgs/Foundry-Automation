@@ -118,6 +118,8 @@ Height within a level is not checked, because D&D 5e areas have none: untarget a
 
 **Cleaning up:** the area of an activity with an *Instantaneous* duration is removed after 5 seconds, counted from when its targets are chosen. Areas with their own behaviors, such as difficult terrain, stay.
 
+**Effects and saves:** when you apply effects from the card, targets that succeeded on their save only get the ones with *Always Apply* on (in the activity's *Effect* tab). Whoever hasn't rolled yet gets them all, so roll the saves first.
+
 ### Factions
 
 Factions replace Foundry's token disposition, which is hidden and ignored.
