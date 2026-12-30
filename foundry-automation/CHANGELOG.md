@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.22.0
 
 - Character and NPC sheets have a button in the title bar to edit their token: the one on the scene, or the prototype when there is none.
 
