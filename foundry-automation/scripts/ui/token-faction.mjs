@@ -6,13 +6,14 @@ const SECRET = "-2";
 const L = (key, data) => game.i18n.format(`${I18N}.Factions.${key}`, data ?? {});
 
 /** Identity tab: Faction and Secret in place of Token Disposition, which stays in the form to store Secret. */
-function onRenderTokenConfig(app, element) {
+export function onRenderTokenConfig(app, element) {
   const disposition = element.querySelector('select[name="disposition"]');
   const group = disposition?.closest(".form-group");
   if (!group) return;
+  // Still there when only other parts were rendered again. Replacing it would close an open list and lose the choice.
+  if (group.parentElement.querySelector(`.${MODULE_ID}-faction`)) return;
   group.hidden = true;
   group.style.display = "none"; // the sheet's own display would win over hidden
-  element.querySelectorAll(`.${MODULE_ID}-faction`).forEach(old => old.remove()); // still there when only other parts were rendered again
 
   const { createFormGroup, createCheckboxInput, createSelectInput } = foundry.applications.fields;
   const data = readFactions();

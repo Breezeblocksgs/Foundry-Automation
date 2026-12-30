@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Factions: the *Faction* list of a token no longer closes right after it is opened.
+
 ## 0.22.0
 
 - Character and NPC sheets have a button in the title bar to edit their token: the one on the scene, or the prototype when there is none.
