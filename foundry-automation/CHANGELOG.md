@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.23.0
 
 - Target Tracker: a small window shows who the selected token is targeting, with a button to remove each target. It opens when combat starts, and from the Token Controls. Each token now remembers its own targets.
 
