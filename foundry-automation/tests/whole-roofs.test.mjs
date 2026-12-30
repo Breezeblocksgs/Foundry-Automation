@@ -11,11 +11,31 @@ class Tree {
   intersectPolygon(shape) { return this.intersectClipper(shape.cells); }
 }
 class Polygon { constructor(cells) { this.cells = cells; } }
+// A wall stands on the cell `a` = `b` and hides the cells in `hides`. A cell's point is its index in CELLS.
+const CELLS = ["a1", "a2", "a3", "b1", "b2"];
+const point = cell => ({ x: CELLS.indexOf(cell), y: 0 });
+const wall = (cell, hides, type = "wall") => ({ type, a: point(cell), b: point(cell), hides });
+class Sight {
+  initialize(origin, config) { this.config = config; }
+  _testEdgeInclusion() { return true; }
+  compute() {
+    const hidden = this.config.walls.filter(edge => this._testEdgeInclusion(edge)).flatMap(edge => edge.hides);
+    this.cells = CELLS.filter(cell => !hidden.includes(cell));
+    return this;
+  }
+}
+globalThis.CONST = { CLIPPER_SCALING_FACTOR: 1 };
 globalThis.PIXI = { Polygon };
 globalThis.foundry = { data: { PolygonTree: { fromClipperPolyTree: tree => new Tree(tree.cells) } } };
 globalThis.ClipperLib = {
   PolyType: { ptSubject: 0, ptClip: 1 }, ClipType: { ctUnion: 0, ctDifference: 1 }, PolyFillType: {}, PolyTree: class {},
+  JoinType: {}, EndType: {},
+  ClipperOffset: class {
+    AddPaths(paths) { this.paths = paths; }
+    Execute(solution) { solution.push(...this.paths); }
+  },
   Clipper: class {
+    static PointInPolygon({ X }, path) { return path.includes(CELLS[X]) ? 1 : 0; }
     sets = [new Set(), new Set()];
     AddPaths(paths, role) { paths.flat().forEach(cell => this.sets[role].add(cell)); }
     Clear() { this.sets.forEach(set => set.clear()); }
@@ -25,13 +45,13 @@ globalThis.ClipperLib = {
 
 const roof = (elevation, ...cells) => ({ elevation, region: { polygonTree: new Tree(cells) } });
 
-function exposure(core, surfaces, { type = "sight", occluded = [], boundaryShapes = [] } = {}) {
+function exposure(core, surfaces, { type = "sight", occluded = [], boundaryShapes = [], walls = [] } = {}) {
   globalThis.canvas = { masks: { occlusion: { occludedSurfaces: new Set(occluded) } } };
-  const polygon = {
-    config: { type, boundaryShapes },
+  const polygon = Object.assign(new Sight(), {
+    config: { type, boundaryShapes, walls },
     level: { id: "ground", elevation: { base: 0 } },
-    scene: { isView: true, getSurfaces: () => surfaces }
-  };
+    scene: { isView: true, getSurfaces: () => surfaces, grid: { size: 100 } }
+  });
   return wrapCompute(() => core && new Tree(core))(polygon)?.cells ?? null;
 }
 
@@ -39,6 +59,13 @@ test("a roof seen in part is shown whole, and the others stay hidden", () => {
   const roofs = [roof(10, "a1", "a2", "a3"), roof(10, "b1", "b2")];
   assert.deepEqual(exposure(["a1"], roofs), ["a1", "a2", "a3"]);
   assert.equal(exposure(null, roofs), null, "nothing in sight");
+});
+
+test("another building's walls cut the roof behind them, its own walls don't", () => {
+  const roofs = [roof(10, "a1", "a2", "a3"), roof(10, "b1", "b2")];
+  const own = wall("b1", ["b1", "b2"]), front = wall("a1", ["a2", "a3", "b2"]);
+  assert.deepEqual(exposure(["a1", "b1"], roofs, { walls: [own, front] }), ["a1", "a2", "a3", "b1"]);
+  assert.deepEqual(exposure(["b1"], [roofs[1]], { walls: [wall("b1", ["b2"], "source")] }), ["b1"], "darkness still hides");
 });
 
 test("lights, floors and the roof over the token keep the core result", () => {

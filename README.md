@@ -20,7 +20,7 @@ One module, no dependencies: no Midi-QOL, DAE, socketlib or macros. Each part wo
 | [Better Windows](#better-windows) | Glass or opaque windows that open, close and lock, and can limit who climbs through. |
 | [Automatic Light](#automatic-light) | Scenes get brighter and darker with the calendar's time of day. |
 | [Level changes](#level-changes) | Elevation, denial and drag options for the *Change Level* region behavior. |
-| [Whole roofs](#whole-roofs) | Tokens on the ground see complete roofs, not slices that shift as they move. |
+| [Whole roofs](#whole-roofs) | Tokens on the ground see complete roofs, cut only by the shadows of other walls. |
 | [Holes in floors](#holes-in-floors) | Tokens upstairs see who is below through missing floor tiles. |
 | [Faster canvas](#faster-canvas) | Less stutter on scenes with many lights, walls and tokens, with the same looks. |
 | **Tokens** | |
@@ -186,9 +186,11 @@ Turn on **Block Drag and Drop** (off by default) to refuse any drag that would e
 
 ### Whole roofs
 
-On by default. When a token sees the edge of a roof above it, the whole roof is shown. Foundry alone shows a slice that changes with every step, tinted dark like explored fog. Walls still hide what is inside and behind the building.
+On by default. When a token sees the edge of a roof above it, the whole roof is shown, except the part that other walls hide, such as the building in front of it. Foundry alone shows a slice that changes with every step, tinted dark like explored fog. Walls still hide what is inside and behind the building.
 
 It works on roofs made with a region that has the *Define Surface* behavior, with **Exposure** on and sight restricted. A building without **Exposure** stays black behind its walls.
+
+A building's own walls never cut its roof. A wall is its own when both ends are inside the roof's region or at most a quarter of a grid space outside it. If a longer wall hides the roof, split it at the roof's edge.
 
 ### Holes in floors
 

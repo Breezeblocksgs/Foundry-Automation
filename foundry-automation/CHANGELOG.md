@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Whole roofs: the shadow of a wall or building now also cuts the roofs behind it. Before, a roof seen in part was shown whole, even inside the shadow.
+
 ## 0.18.0
 
 - Holes in floors: a token upstairs now sees who is below through the holes drawn in a floor's region. The solid part still hides them, and tokens below can't see up through it.

@@ -1,6 +1,7 @@
 /**
  * From below, core shows a roof only up to a depth that grows with the distance to it, cut by whatever blocks the
- * sight line. The cut slides while the token moves. Here a roof is shown whole as soon as core shows any part of it.
+ * sight line. The cut slides while the token moves. Here, once core shows any part of a roof, all of it is shown except
+ * what other walls hide, so the shadow of a building also cuts the roofs behind it.
  */
 export function wrapCompute(compute) {
   return function (polygon, options) {
@@ -14,8 +15,10 @@ export function wrapCompute(compute) {
     for (const surface of scene.getSurfaces({ type: "sight", level: level.id, exposure: true })) {
       // The same surfaces core skips: floors at or below the token's level, endless ones, and the roof over the token.
       if (surface.elevation <= level.elevation.base || surface.elevation === Infinity || occluded?.has(surface)) continue;
-      const paths = surface.region.polygonTree.clipperPaths;
-      if (paths.some(path => !seen.intersectClipper(path).isEmpty)) clipper.AddPaths(paths, PolyType.ptSubject, true);
+      const tree = surface.region.polygonTree;
+      if (!tree.clipperPaths.some(path => !seen.intersectClipper(path).isEmpty)) continue;
+      const visible = tree.intersectPolygon(sightPastWalls(polygon, tree));
+      clipper.AddPaths(visible.clipperPaths, PolyType.ptSubject, true);
     }
     const whole = new PolyTree();
     clipper.Execute(ClipType.ctUnion, whole, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
@@ -35,6 +38,29 @@ export function wrapCompute(compute) {
     }
     return result.isEmpty ? null : result;
   };
+}
+
+/** The same sight line, ignoring the walls of the building under this roof: they would hide their own roof. */
+function sightPastWalls(polygon, tree) {
+  const { Clipper, ClipperOffset, JoinType, EndType } = ClipperLib;
+  const scale = CONST.CLIPPER_SCALING_FACTOR;
+  // Walls and regions are drawn by hand, so a wall up to a quarter of a grid space outside the roof still belongs to it.
+  const offset = new ClipperOffset();
+  const area = [];
+  offset.AddPaths(tree.clipperPaths, JoinType.jtSquare, EndType.etClosedPolygon);
+  offset.Execute(area, polygon.scene.grid.size / 4 * scale);
+  const isNear = ({ x, y }) => {
+    const point = { X: Math.round(x * scale), Y: Math.round(y * scale) };
+    return area.some(path => Clipper.PointInPolygon(point, path) !== 0);
+  };
+  const sight = new polygon.constructor();
+  sight.initialize(polygon.origin, { ...polygon.config, boundaryShapes: [...polygon.config.boundaryShapes] });
+  const include = sight._testEdgeInclusion;
+  // shortcut: a wall reaching past the roof counts as another building's; split it at the roof edge if it hides the roof.
+  sight._testEdgeInclusion = function (edge, types) {
+    return include.call(this, edge, types) && !(edge.type === "wall" && isNear(edge.a) && isNear(edge.b));
+  };
+  return sight.compute();
 }
 
 /**
